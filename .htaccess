@@ -1,0 +1,14 @@
+# Custom error documents for shared hosting (500, 502, 503, 504)
+# On live shared hosting, files are in public_html root:
+ErrorDocument 500 /downtime.html
+ErrorDocument 502 /downtime.html
+ErrorDocument 503 /downtime.html
+ErrorDocument 504 /downtime.html
+
+# Fallback if running inside /casino100/ subfolder
+<If "%{REQUEST_URI} =~ m#^/casino100/#">
+    ErrorDocument 500 /casino100/downtime.html
+    ErrorDocument 502 /casino100/downtime.html
+    ErrorDocument 503 /casino100/downtime.html
+    ErrorDocument 504 /casino100/downtime.html
+</If>

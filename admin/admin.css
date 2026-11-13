@@ -1,0 +1,312 @@
+/* ========================================================
+   FESTIVE RED & GOLD ADMIN STYLING
+   (Inspired by Chhath Puja Dhamaka Lottery Theme)
+   ======================================================== */
+
+:root {
+  --admin-bg: #f9f6ef;
+  --admin-bg-gradient: linear-gradient(180deg, #fbf7ee 0%, #f3ece0 100%);
+  --admin-red-primary: #B71C1C;
+  --admin-red-dark: #7F0000;
+  --admin-red-bright: #D32F2F;
+  --admin-gold-primary: #FFD700;
+  --admin-gold-light: #FFF8E1;
+  --admin-gold-border: #FFE082;
+  --admin-text-dark: #1F2421;
+  --admin-text-muted: #5A6065;
+  --admin-card-bg: #ffffff;
+  --admin-shadow: 0 8px 24px rgba(183, 28, 28, 0.08);
+}
+
+body {
+  background: var(--admin-bg-gradient) !important;
+  color: var(--admin-text-dark) !important;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 500;
+  min-height: 100vh;
+}
+
+/* ========================================================
+   HEADER & NAVBAR
+   ======================================================== */
+.admin-title-wrap {
+  text-align: center;
+  padding-top: 14px;
+}
+
+.admin-title {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--admin-red-dark) 0%, var(--admin-red-primary) 50%, var(--admin-red-dark) 100%);
+  color: var(--admin-gold-primary) !important;
+  border: 2px solid var(--admin-gold-primary);
+  border-radius: 30px;
+  padding: 8px 36px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 18px rgba(183, 28, 28, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.navbar {
+  background: linear-gradient(135deg, #7F0000 0%, #B71C1C 50%, #8B0000 100%) !important;
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  border-bottom: 3px solid var(--admin-gold-primary) !important;
+  box-shadow: 0 6px 20px rgba(183, 28, 28, 0.2);
+  padding: 8px 0;
+}
+
+.navbar a.nav-link {
+  color: #FFF8E1 !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 8px 20px !important;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  margin: 0 4px;
+}
+
+.navbar a.nav-link:hover,
+.navbar a.nav-link.active {
+  background: rgba(255, 215, 0, 0.22);
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  box-shadow: inset 0 0 0 1px var(--admin-gold-primary);
+}
+
+/* ========================================================
+   CARDS & CONTAINERS
+   ======================================================== */
+.card,
+.box {
+  background: var(--admin-card-bg) !important;
+  border: 2px solid var(--admin-gold-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--admin-shadow), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  color: var(--admin-text-dark) !important;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.heading {
+  background: linear-gradient(135deg, var(--admin-red-dark) 0%, var(--admin-red-primary) 100%) !important;
+  color: var(--admin-gold-primary) !important;
+  border-bottom: 2px solid var(--admin-gold-primary) !important;
+  padding: 12px 16px !important;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.pad {
+  padding: 14px 18px;
+}
+
+/* ========================================================
+   JODI PANEL
+   ======================================================== */
+.slot-label {
+  background: #FFF8E1 !important;
+  color: #856404 !important;
+  border: 1.5px solid var(--admin-gold-border) !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+}
+
+/* ========================================================
+   THREE DIGIT RESULT CARDS
+   ======================================================== */
+.result-card {
+  background: #ffffff !important;
+  border: 1.5px solid #F0E4C8 !important;
+  border-left: 5px solid var(--admin-red-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(183, 28, 28, 0.12) !important;
+  border-color: var(--admin-gold-primary) !important;
+  border-left: 5px solid var(--admin-red-bright) !important;
+}
+
+.time-badge {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--admin-red-primary) !important;
+  letter-spacing: 0.5px;
+}
+
+.location-text {
+  color: #4A5568 !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  font-size: 0.85rem;
+  padding: 0.5em 1em;
+  border-radius: 20px;
+}
+
+/* 3 Digit Input Box */
+.form-control-sm.w-25 {
+  background: #FFF8E1 !important;
+  border: 2px solid var(--admin-gold-primary) !important;
+  color: var(--admin-red-dark) !important;
+  font-size: 1.25rem !important;
+  font-weight: 900 !important;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.form-control-sm.w-25:focus {
+  border-color: var(--admin-red-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(183, 28, 28, 0.2) !important;
+  outline: none;
+}
+
+/* File Upload Button */
+.btn-outline-secondary {
+  border: 1.5px solid var(--admin-red-primary) !important;
+  color: var(--admin-red-primary) !important;
+  font-weight: 600;
+  background: #ffffff !important;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--admin-red-primary) !important;
+  color: #ffffff !important;
+}
+
+.upload-video-pre a {
+  color: var(--admin-red-primary) !important;
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.upload-video-pre a:hover {
+  color: var(--admin-red-dark) !important;
+}
+
+/* ========================================================
+   FORM INPUTS (DATE & GENERAL)
+   ======================================================== */
+.form-control {
+  border: 1.5px solid #dcd3c1;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--admin-text-dark);
+}
+
+.form-control:focus {
+  border-color: var(--admin-red-primary);
+  box-shadow: 0 0 0 0.2rem rgba(183, 28, 28, 0.18);
+}
+
+input[type="date"].form-control {
+  border: 2px solid var(--admin-gold-primary);
+  color: var(--admin-red-dark);
+  font-weight: 800;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ========================================================
+   BUTTONS
+   ======================================================== */
+/* Primary Red Action Buttons (matching Jsbccasino7.com button) */
+.btn-save,
+.btn-success,
+.btn-primary.btn-save {
+  background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 50%, #7F0000 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--admin-gold-primary) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+  padding: 10px 32px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(183, 28, 28, 0.35);
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+
+.btn-save:hover,
+.btn-success:hover,
+.btn-primary.btn-save:hover {
+  background: linear-gradient(135deg, #E53935 0%, #C62828 50%, #8B0000 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(183, 28, 28, 0.5), 0 0 12px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* Golden Display Result Button */
+button.btn-primary:not(.btn-save) {
+  background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #FFA000 100%) !important;
+  color: #5D4037 !important;
+  border: 2px solid #FFD700 !important;
+  font-weight: 800 !important;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(255, 193, 7, 0.35);
+  transition: all 0.25s ease;
+}
+
+button.btn-primary:not(.btn-save):hover {
+  background: linear-gradient(135deg, #FFE082 0%, #FFD54F 100%) !important;
+  color: #3E2723 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.5);
+}
+
+/* ========================================================
+   TABLES
+   ======================================================== */
+table {
+  color: var(--admin-text-dark) !important;
+}
+
+th {
+  background: linear-gradient(135deg, var(--admin-red-dark) 0%, var(--admin-red-primary) 100%) !important;
+  color: var(--admin-gold-primary) !important;
+  border-color: rgba(255, 215, 0, 0.4) !important;
+}
+
+td {
+  border-color: #E2D9C8 !important;
+}
+
+/* ========================================================
+   PAGE HEADINGS & SECONDARY ACTION BUTTONS
+   ======================================================== */
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  color: var(--admin-red-primary) !important;
+  font-weight: 800;
+}
+
+.btn.bg-primary {
+  background: linear-gradient(135deg, #FFD54F 0%, #FFC107 100%) !important;
+  color: #4E342E !important;
+  border: 1.5px solid #FFD700 !important;
+  font-weight: 700 !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(255, 193, 7, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn.bg-primary:hover {
+  background: linear-gradient(135deg, #FFE082 0%, #FFD54F 100%) !important;
+  color: #271202 !important;
+  transform: translateY(-1px);
+}
+

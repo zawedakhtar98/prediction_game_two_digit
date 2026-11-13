@@ -1,0 +1,24 @@
+[13-Jan-2026 23:16:54 Asia/Kolkata] PHP Fatal error:  Uncaught ArgumentCountError: The number of variables must match the number of parameters in the prepared statement in /home3/goacaa2c/public_html/goacasino3215/list.php:154
+Stack trace:
+#0 /home3/goacaa2c/public_html/goacasino3215/list.php(154): mysqli_stmt->bind_param('i', 0)
+#1 {main}
+  thrown in /home3/goacaa2c/public_html/goacasino3215/list.php on line 154
+[13-Jan-2026 23:17:40 Asia/Kolkata] PHP Fatal error:  Uncaught ArgumentCountError: The number of variables must match the number of parameters in the prepared statement in /home3/goacaa2c/public_html/goacasino3215/list.php:154
+Stack trace:
+#0 /home3/goacaa2c/public_html/goacasino3215/list.php(154): mysqli_stmt->bind_param('i', 0)
+#1 {main}
+  thrown in /home3/goacaa2c/public_html/goacasino3215/list.php on line 154
+[13-Jan-2026 23:20:53 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Object of class mysqli_stmt could not be converted to string in /home3/goacaa2c/public_html/goacasino3215/list.php:156
+Stack trace:
+#0 {main}
+  thrown in /home3/goacaa2c/public_html/goacasino3215/list.php on line 156
+[13-Jan-2026 23:21:55 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IS NOT NULL AND video!='' ORDER BY id DESC' at line 1 in /home3/goacaa2c/public_html/goacasino3215/list.php:151
+Stack trace:
+#0 /home3/goacaa2c/public_html/goacasino3215/list.php(151): mysqli->prepare('SELECT id, vide...')
+#1 {main}
+  thrown in /home3/goacaa2c/public_html/goacasino3215/list.php on line 151
+[13-Jan-2026 23:21:59 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IS NOT NULL AND video!='' ORDER BY id DESC' at line 1 in /home3/goacaa2c/public_html/goacasino3215/list.php:151
+Stack trace:
+#0 /home3/goacaa2c/public_html/goacasino3215/list.php(151): mysqli->prepare('SELECT id, vide...')
+#1 {main}
+  thrown in /home3/goacaa2c/public_html/goacasino3215/list.php on line 151

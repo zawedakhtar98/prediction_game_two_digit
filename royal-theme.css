@@ -1,0 +1,1259 @@
+/* ==========================================================================
+   ROYAL LUXURY LOTTERY THEME - PLAYSHREERASHIBHAVISHYA.COM
+   Exact visual match for uploaded user interface design
+   ========================================================================== */
+
+:root {
+  --royal-bg: #030712;
+  --royal-dark: #02050e;
+  --royal-navy: #071026;
+  --royal-gold: #ffd700;
+  --royal-gold-light: #fff3a8;
+  --royal-gold-dark: #b8860b;
+  --royal-gold-gradient: linear-gradient(180deg, #fff5b8 0%, #ffd700 50%, #d49500 100%);
+  --royal-btn-gold: linear-gradient(180deg, #fff3a8 0%, #ffd700 45%, #c68a00 100%);
+  --royal-gold-glow: 0 0 20px rgba(255, 215, 0, 0.45);
+  --royal-red: #d30022;
+  --royal-red-glow: 0 0 15px rgba(255, 30, 60, 0.65);
+}
+
+body.royal-body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 10%, #0d1a38 0%, #060b1c 45%, #02040a 100%) fixed;
+  color: #ffffff;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* App Wrapper */
+.royal-app-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 14px 40px;
+  position: relative;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.royal-header {
+  position: relative;
+  padding: 10px 15px 12px;
+  margin-bottom: 8px;
+}
+
+.header-corner-flourish {
+  position: absolute;
+  top: 0;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flourish-top-left {
+  left: 0;
+}
+
+.flourish-top-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.flourish-bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.flourish-bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+
+.royal-header-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Brand left */
+.royal-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-crown-icon {
+  width: 60px;
+  height: 52px;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.65));
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.brand-play {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brand-rashi {
+  background: var(--royal-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.brand-com {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brand-subtitle {
+  color: #f7e7a8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-top: 3px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* Slogan right */
+.header-slogan-wrap {
+  font-family: 'Great Vibes', 'Dancing Script', cursive;
+  color: #ffe654;
+  font-size: 24px;
+  line-height: 1.15;
+  text-align: right;
+  position: relative;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+  padding-right: 15px;
+}
+
+.slogan-stars {
+  font-size: 12px;
+  color: #fff48d;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR / TOOLBAR
+   ========================================================================== */
+.royal-nav-bar {
+  background: rgba(4, 9, 24, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 14px;
+  padding: 8px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.nav-links-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.royal-nav-link {
+  color: #fce8a2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.royal-nav-link:hover,
+.royal-nav-link.active {
+  background: var(--royal-btn-gold);
+  color: #030814;
+  border-color: #fff3a8;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.nav-tools-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.royal-date-input {
+  background: #020614;
+  border: 1.5px solid #d4af37;
+  color: #ffd700;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.royal-search-btn {
+  background: var(--royal-btn-gold);
+  color: #000;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.royal-search-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.sound-btn {
+  background: #020614;
+  border: 1.5px solid #ffd700;
+  color: #ffd700;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   MAIN DUAL-COLUMN CARD (Frame with gold border)
+   ========================================================================== */
+.royal-main-frame {
+  background: radial-gradient(ellipse at 50% 25%, #0a132e 0%, #050818 55%, #02030a 100%);
+  border: 2px solid #e0ab35;
+  outline: 1.5px solid #ffd700;
+  outline-offset: -4px;
+  border-radius: 22px;
+  padding: 16px 14px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   LEFT SIDEBAR (~25% width)
+   ========================================================================== */
+.royal-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 1. Zodiac Seal Card */
+.sidebar-seal-card {
+  background: #02050f;
+  border: 2px solid #ffd700;
+  outline: 1px solid #b8860b;
+  outline-offset: -3px;
+  border-radius: 18px;
+  padding: 12px 8px 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.15);
+}
+
+.seal-img-wrap {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+}
+
+.seal-brand-title {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+
+.seal-brand-sub {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.seal-brand-domain {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seal-official-text {
+  color: #ffd700;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* 2. Clock / Date Pills */
+.sidebar-pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.royal-pill-widget {
+  background: #000000;
+  border: 1.5px solid #d4af37;
+  border-radius: 35px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.pill-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.pill-info-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: center;
+  flex: 1;
+}
+
+.pill-time-main {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pill-ampm-sub {
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.pill-date-text {
+  color: #ffd700;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* 3. Glowing Red Live Shubhank Broadcast Badge */
+.live-broadcast-pill-badge {
+  background: linear-gradient(180deg, #c4001d 0%, #75000f 100%);
+  border: 2px solid #ff4d61;
+  border-radius: 20px;
+  padding: 8px 10px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(255, 30, 60, 0.65), inset 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.shubhank-live-tag {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.live-radio-dot {
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffffff;
+  animation: pulse-dot 1.2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.shubhank-badge-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.shubhank-badge-sub {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.indicative-text-notice {
+  color: #f7e6a1;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+
+/* 4. Free Gift Promo */
+.free-gift-promo-block {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.coins-promo-img-wrap {
+  width: 120px;
+  margin: 0 auto 6px;
+}
+
+.coins-promo-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+}
+
+.gift-gold-text1 {
+  color: #ffe600;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+}
+
+.gift-gold-text2 {
+  color: #ffe600;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+}
+
+.gift-white-text {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+/* 5. Gift Box & Claim Now */
+.gift-box-claim-section {
+  text-align: center;
+}
+
+.gift-box-img-wrap {
+  width: 70px;
+  margin: 0 auto 6px;
+}
+
+.gift-box-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.5));
+}
+
+.btn-royal-claim {
+  background: var(--royal-btn-gold);
+  color: #000000;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  border: 1.5px solid #fff5b8;
+  border-radius: 30px;
+  padding: 8px 24px;
+  width: 90%;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.45);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-royal-claim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.7);
+}
+
+/* 6. About Us Button */
+.about-us-section {
+  text-align: center;
+  margin-top: 2px;
+}
+
+.btn-royal-about {
+  background: #020717;
+  border: 1.5px solid #0099ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 8px 22px;
+  width: 90%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+}
+
+.btn-royal-about:hover {
+  background: #002b66;
+  border-color: #66ccff;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 153, 255, 0.5);
+}
+
+/* ==========================================================================
+   RIGHT MAIN CONTENT COLUMN (~75% width)
+   ========================================================================== */
+.royal-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 1. Top Announcement Card */
+.prediction-banner-card {
+  background: linear-gradient(180deg, #ffe17d 0%, #ffc83b 50%, #e5a017 100%);
+  border: 2px solid #fff5b8;
+  border-radius: 18px;
+  padding: 10px 16px 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.banner-headline {
+  color: #b80018;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.banner-horn-icon {
+  font-size: 20px;
+}
+
+.banner-divider-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+
+.banner-line {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background: #b8860b;
+}
+
+.banner-gem {
+  color: #b8860b;
+  font-size: 10px;
+}
+
+.banner-subtitle {
+  color: #4a000a;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 2. Results / Time Table */
+.results-table-frame {
+  border: 2px solid #1a56db;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(26, 86, 219, 0.45);
+  background: #04091a;
+}
+
+.royal-results-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.royal-results-table th,
+.royal-results-table td {
+  padding: 10px 8px;
+  vertical-align: middle;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 1st Column: TIME, A, B, JODI */
+.cell-head-time {
+  background: #040a1d !important;
+  color: #ffd700 !important;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  width: 20%;
+}
+
+.cell-label-row {
+  background: #040a1d !important;
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.cell-label-jodi {
+  background: #040a1d !important;
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Col 1: Magenta / Pink / Red */
+.theme-col-pink.th-col-head {
+  background: linear-gradient(180deg, #d3004b 0%, #870028 100%) !important;
+  color: #ffffff !important;
+}
+
+.theme-col-pink.td-col-cell {
+  background: #38000d !important;
+  color: #ffffff !important;
+}
+
+/* Col 2: Emerald Green */
+.theme-col-green.th-col-head {
+  background: linear-gradient(180deg, #00b050 0%, #006629 100%) !important;
+  color: #ffffff !important;
+}
+
+.theme-col-green.td-col-cell {
+  background: #002e11 !important;
+  color: #ffffff !important;
+}
+
+/* Col 3: Royal Blue */
+.theme-col-blue.th-col-head {
+  background: linear-gradient(180deg, #0070f3 0%, #004499 100%) !important;
+  color: #ffffff !important;
+}
+
+.theme-col-blue.td-col-cell {
+  background: #00193d !important;
+  color: #ffffff !important;
+}
+
+/* Col 4: Purple / Violet */
+.theme-col-purple.th-col-head {
+  background: linear-gradient(180deg, #8729e8 0%, #521594 100%) !important;
+  color: #ffffff !important;
+}
+
+.theme-col-purple.td-col-cell {
+  background: #23003d !important;
+  color: #ffffff !important;
+}
+
+/* Table cell Typography */
+.th-time-val {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.th-time-ampm {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.td-digit-num {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.td-jodi-num {
+  color: #ffe600 !important;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+}
+
+/* 3. Action Buttons */
+.action-buttons-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 4px;
+}
+
+.btn-royal-gold-action {
+  flex: 1;
+  background: var(--royal-btn-gold);
+  color: #000000;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  border: 1.5px solid #fff5b8;
+  border-radius: 30px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-royal-gold-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.65);
+  color: #000000;
+}
+
+.action-icon {
+  font-size: 18px;
+}
+
+/* 4. Broadcast Notice */
+.broadcast-schedule-notice {
+  text-align: center;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.notice-star-gold {
+  color: #ffd700;
+  font-size: 16px;
+  margin-right: 4px;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+}
+
+/* 5. Live Broadcast Area */
+.live-broadcast-frame {
+  border: 2.5px solid #ffd700;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000000;
+  position: relative;
+}
+
+.stream-screen-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.5;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stream-screen-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.broadcast-placeholder-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.broadcast-wheel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Live pill badge over video */
+.badge-live-screen {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 10;
+  background: linear-gradient(180deg, #e60021 0%, #a80014 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.live-dot-glow {
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: pulse-dot 1.2s infinite;
+}
+
+/* Bottom bar of Live Broadcast Area */
+.broadcast-bottom-bar {
+  background: #000000;
+  border-top: 1.5px solid #222222;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.broadcast-area-label {
+  color: #ffd700;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.live-indicator-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff0022;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff0022;
+  display: inline-block;
+  animation: pulse-dot 1.2s infinite;
+}
+
+.visitor-pill-box {
+  background: #050d24;
+  border: 1.5px solid #ffd700;
+  border-radius: 20px;
+  padding: 4px 14px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visitor-eye-icon {
+  color: #ffd700;
+}
+
+.visitor-count-num {
+  color: #ffd700;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* 6. Lucky Number For Prediction Card (Bottom Right) */
+.prediction-box-card {
+  background: linear-gradient(135deg, #ffd700 0%, #ffae00 45%, #e68500 100%);
+  border: 2px solid #fff5b8;
+  border-radius: 20px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.prediction-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.swastik-red {
+  color: #d00000;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pred-dash-line {
+  flex: 1;
+  max-width: 80px;
+  height: 1.5px;
+  background: #995500;
+}
+
+.lotus-flower-icon {
+  font-size: 20px;
+}
+
+.prediction-card-title {
+  color: #1a0f00;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+/* Inside Prediction Card: Inputs & Plaque */
+.prediction-inner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.prediction-inputs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.pred-row-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.circle-badge-letter {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.circle-badge-a {
+  background: linear-gradient(135deg, #e60026 0%, #990014 100%);
+}
+
+.circle-badge-b {
+  background: linear-gradient(135deg, #0066ff 0%, #003399 100%);
+}
+
+.pred-boxes-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pred-num-box {
+  width: 46px;
+  height: 44px;
+  background: #ffffff;
+  border: 2px solid #b87800;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pred-num-box:focus {
+  border-color: #0055ff;
+  box-shadow: 0 0 8px rgba(0, 85, 255, 0.5);
+}
+
+/* Right Plaque inside Prediction Card */
+.prediction-plaque-side {
+  flex: 1;
+  min-width: 220px;
+}
+
+.golden-om-plaque {
+  background: linear-gradient(135deg, #180902 0%, #2e1405 50%, #110501 100%);
+  border: 2px solid #ffd700;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.25), 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.plaque-om-symbol-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+  background: radial-gradient(circle, #522606 0%, #1c0902 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.om-symbol-char {
+  color: #ffd700;
+  font-size: 32px;
+  font-weight: 900;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.plaque-details-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.plaque-crown-icon {
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.plaque-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.plaque-subtitle {
+  color: #ffd700;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.plaque-lottery-tag {
+  color: #ffd700;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   BOTTOM FOOTER BAR
+   ========================================================================== */
+.royal-bottom-footer {
+  margin-top: 18px;
+}
+
+.footer-pill-bar {
+  background: #030817;
+  border: 1.5px solid #d4af37;
+  border-radius: 35px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+.footer-item {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-icon-star {
+  color: #ffd700;
+  font-size: 16px;
+}
+
+.footer-icon-shield {
+  font-size: 16px;
+}
+
+.footer-icon-bolt {
+  color: #ffd700;
+  font-size: 16px;
+}
+
+.footer-play-now-btn {
+  color: #ffd700 !important;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.footer-play-now-btn:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+/* ==========================================================================
+   MODAL DIALOG STYLES
+   ========================================================================== */
+.modal-royal-content {
+  background: radial-gradient(ellipse at 50% 20%, #15224a 0%, #060a1c 60%, #02040b 100%);
+  border: 2px solid #ffd700;
+  border-radius: 20px;
+  color: #ffffff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+.modal-royal-header {
+  border-bottom: 1.5px solid rgba(255, 215, 0, 0.4);
+  padding: 16px 20px;
+}
+
+.modal-royal-title {
+  color: #ffd700;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.modal-royal-close {
+  filter: invert(1);
+}
+
+.modal-royal-body {
+  padding: 20px;
+}
+
+/* Rate & Prize List Tables in Modal */
+.prize-rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.prize-rate-table th {
+  background: var(--royal-btn-gold);
+  color: #000;
+  padding: 8px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.prize-rate-table td {
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   RESPONSIVE QUERIES
+   ========================================================================== */
+@media (max-width: 991px) {
+  .brand-title {
+    font-size: 24px;
+  }
+  .brand-crown-icon {
+    width: 45px;
+    height: 38px;
+  }
+  .header-slogan-wrap {
+    font-size: 19px;
+  }
+  .stream-screen-container {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 767px) {
+  .royal-header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  .royal-brand-wrap {
+    justify-content: center;
+  }
+  .header-slogan-wrap {
+    text-align: center;
+    padding-right: 0;
+  }
+  .royal-results-table th,
+  .royal-results-table td {
+    padding: 6px 4px;
+  }
+  .th-time-val {
+    font-size: 15px;
+  }
+  .td-digit-num {
+    font-size: 20px;
+  }
+  .td-jodi-num {
+    font-size: 22px;
+  }
+  .footer-pill-bar {
+    justify-content: center;
+    gap: 15px;
+  }
+  .footer-item {
+    font-size: 12px;
+  }
+}
+
