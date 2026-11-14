@@ -68,18 +68,18 @@ if ($conn) {
     <!-- Left Navigation and Header Container -->
     <?php require('nav.php'); ?>
 
-    <!-- Section 1: Scheduled Broadcast Videos -->
+    <!-- Section 1: Scheduled Videos -->
     <div class="mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
             <div>
-                <h2 class="h5 m-0 fw-bold">Broadcast Videos Library</h2>
+                <h2 class="h5 m-0 fw-bold">Videos Library</h2>
                 <div class="small text-secondary">Videos assigned to time slots for automatic live broadcast</div>
             </div>
             <a class="btn btn-save" href="upload.php">+ Upload Video</a>
         </div>
 
         <?php if (empty($rows)): ?>
-            <div class="alert alert-info">No broadcast videos uploaded yet. Use the "Upload Video" button above to add one.</div>
+            <div class="alert alert-info">No  videos uploaded yet. Use the "Upload Video" button above to add one.</div>
         <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($rows as $r):

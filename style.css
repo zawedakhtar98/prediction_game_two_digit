@@ -43,6 +43,17 @@ body {
   min-height: 100vh;
 }
 
+input[type="date"] {
+    color: #FFE84D;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(35%) sepia(90%) saturate(1500%) hue-rotate(190deg);
+    cursor: pointer;
+}
+
 /* Glassmorphism */
 .glass {
   background: var(--glass);

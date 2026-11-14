@@ -121,7 +121,7 @@ $smt->close();
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h2 class="h5 m-0 fw-bold">Video Upload</h2>
-                    <div class="small text-secondary">Assign draw video broadcast to designated time slots</div>
+                    <div class="small text-secondary">Assign draw video  to designated time slots</div>
                 </div>
                 <a class="btn btn-royal-outline" href="list.php">View Video Library</a>
             </div>
@@ -151,7 +151,7 @@ $smt->close();
                             <option value="">-- Choose Schedule Slot Time --</option>
                             <?php foreach ($slots as $val): ?>
                                 <option value="<?= htmlspecialchars($val['time_slot']) ?>">
-                                    <?= htmlspecialchars($val['label']) ?> (<?= date('h:i A', strtotime($val['time_slot'])) ?>)
+                                    <?= htmlspecialchars($val['label']) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -165,15 +165,9 @@ $smt->close();
                     </div>
 
                     <button class="btn btn-save w-100 py-2 mt-2" type="submit">
-                        Upload &amp; Schedule Broadcast
+                        Upload &amp; Schedule 
                     </button>
                 </form>
-            </div>
-
-            <div class="text-center mt-3">
-                <span class="small text-secondary">
-                    Server Directory: <code>uploads/videos/</code> &bull; Verified upload storage
-                </span>
             </div>
         </div>
     </div>

@@ -170,10 +170,10 @@ if ($conn) {
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Google Fonts: Poppins, Great Vibes, Dancing Script -->
+  <!-- Google Fonts: Poppins, Great Vibes, Dancing Script, Orbitron -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link href="style.css" rel="stylesheet">
   <link href="royal-theme.css" rel="stylesheet">
@@ -207,7 +207,7 @@ if ($conn) {
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
             <div class="seal-img-wrap">
-              <img src="images/zodiac_om.jpg" alt="PlayShree Zodiac Om" class="seal-img">
+              <img src="images/zodiac_om.jpg?v=2" alt="PlayShree Zodiac Om" class="seal-img">
             </div>
             <div class="seal-brand-title">PlayShree</div>
             <div class="seal-brand-sub">RashiBhavishya</div>
@@ -260,9 +260,9 @@ if ($conn) {
           <!-- 4. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
             <div class="coins-promo-img-wrap">
-              <img src="images/gold_coins.jpg" alt="Free Gift Coins" class="coins-promo-img">
+              <img src="images/gold_coins.png" alt="Free Gift Coins" class="coins-promo-img">
             </div>
-            <div class="gift-gold-text1">FREE GIFT...</div>
+            <div class="gift-gold-text1 mt-3">FREE GIFT...</div>
             <div class="gift-gold-text2">FREE GIFT</div>
             <div class="gift-white-text">For First 10 Lucky Voucher Winner</div>
           </div>
@@ -270,7 +270,7 @@ if ($conn) {
           <!-- 5. 3D Gift Box & Claim Now Button -->
           <div class="gift-box-claim-section">
             <div class="gift-box-img-wrap">
-              <img src="images/gift_box.jpg" alt="Gift Box" class="gift-box-img">
+              <img src="images/gift_box.png" alt="Gift Box" class="gift-box-img">
             </div>
             <button type="button" class="btn-royal-claim" data-bs-toggle="modal" data-bs-target="#claimModal">
               CLAIM NOW
@@ -294,16 +294,11 @@ if ($conn) {
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
             <div class="banner-headline">
-              <span class="banner-horn-icon">📣</span>
               <span>🎯 CHECK TODAY'S LUCKY NUMBER PREDICTION</span>
             </div>
-            <div class="banner-divider-line">
-              <span class="banner-line"></span>
-              <span class="banner-gem">◆</span>
-              <span class="banner-line"></span>
-            </div>
-            <div class="banner-subtitle">
-              Your Lucky Number Prediction Slip Will Be Eligible For Lucky Draw
+            <div class="banner-subtitle" id="bannerSubtitle">
+              <span class="banner-hand-icon pe-4" id="bannerHandIcon">👇</span>
+              <span class="banner-subtitle-text">Your Lucky Number Prediction Slip Will Be Eligible For Lucky Draw</span>
             </div>
           </div>
 
@@ -373,9 +368,9 @@ if ($conn) {
 
           <!-- 3. Golden Action Buttons: SHUBHANK & DISCLAIMER -->
           <div class="action-buttons-row">
-            <button type="button" class="btn-royal-gold-action" data-bs-toggle="modal" data-bs-target="#shubhankModal">
+            <a href="shubhank.php" target="__blank" class="btn-royal-gold-action">
               <span class="action-icon">👛</span> SHUBHANK
-            </button>
+            </a>
             <button type="button" class="btn-royal-gold-action" data-bs-toggle="modal" data-bs-target="#disclaimerModal">
               <span class="action-icon">ℹ️</span> DISCLAIMER
             </button>
@@ -411,12 +406,49 @@ if ($conn) {
               </div>
 
               <!-- HUD overlay -->
-              <div class="hud" id="hud" style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
+              <div class="hud" id="hud"  style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
                 <div class="hud-inner">
                   <div class="top-bar">
                     <div class="badge-live">
                       <span class="dot" style="background: #10eb10;"></span>
                       LIVE
+                    </div>
+
+                    <!-- Ajanta Digital LED Wall Clock (Visible during Play Time) -->
+                    <div class="ajanta-led-clock" id="liveAjantaClock">
+                      <div class="led-clock-glass"></div>
+                      <div class="led-upper-row">
+                        <div class="led-ampm-col">
+                          <span class="led-ampm" id="ledClockAmpm">AM</span>
+                        </div>
+                        <div class="led-time-display">
+                          <span class="led-digit-huge" id="ledHours">12</span>
+                          <div class="led-colon-wrap">
+                            <span class="led-colon">:</span>
+                          </div>
+                          <span class="led-digit-huge" id="ledMinutes">08</span>
+                        </div>
+                      </div>
+                      <div class="led-divider-bar">
+                        <div class="led-divider-line"></div>
+                        <div class="led-brand-wrap">
+                          <span class="led-brand-name">Ajanta<sup>&reg;</sup></span>
+                          <span class="led-brand-quartz">QUARTZ</span>
+                        </div>
+                      </div>
+                      <div class="led-lower-row">
+                        <div class="led-date-group">
+                          <span class="led-digit-sm" id="ledDay">14</span>
+                          <span class="led-date-dot">.</span>
+                          <span class="led-digit-sm" id="ledMonth">11</span>
+                          <span class="led-date-dot">.</span>
+                          <span class="led-digit-sm" id="ledYear">26</span>
+                        </div>
+                        <span class="led-sec-dash">--</span>
+                        <div class="led-sec-group">
+                          <span class="led-digit-sm led-sec-val" id="ledSec">30</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -499,86 +531,6 @@ if ($conn) {
 
   </div>
 
-  <!-- ====================================================================
-       PAGE SPECIFIC MODALS: SHUBHANK & CLAIM NOW
-       ==================================================================== -->
-
-  <!-- Shubhank Modal (Rules & Rates) -->
-  <div class="modal fade" id="shubhankModal" tabindex="-1" aria-labelledby="shubhankModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-royal-content">
-        <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="shubhankModalLabel">Shubhank Schedule &amp; Rates</h5>
-          <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body modal-royal-body">
-          <div class="mb-3 p-3 rounded-3" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.3);">
-            <h6 class="text-gold fw-bold">Broadcast Timing:</h6>
-            <p class="small mb-0">
-              Live Shubhank Broadcast will start 2 minutes before the draw time and end 3 minutes after the Shubhank Time.
-            </p>
-          </div>
-
-          <h6 class="text-gold fw-bold mb-2">Game Rates (Two Digit):</h6>
-          <div class="table-responsive mb-2">
-            <table class="prize-rate-table">
-              <thead>
-                <tr>
-                  <th>Game</th>
-                  <th>Ticket Rs.</th>
-                  <th>Prize Money</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>A</td>
-                  <td>100/-</td>
-                  <td class="text-warning">900/-</td>
-                </tr>
-                <tr>
-                  <td>B</td>
-                  <td>100/-</td>
-                  <td class="text-warning">900/-</td>
-                </tr>
-                <tr>
-                  <td>JODI</td>
-                  <td>100/-</td>
-                  <td class="text-warning">9000/-</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Claim Free Gift Modal -->
-  <div class="modal fade" id="claimModal" tabindex="-1" aria-labelledby="claimModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content modal-royal-content">
-        <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="claimModalLabel">Claim Free Gift Voucher</h5>
-          <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body modal-royal-body text-center">
-          <div class="gift-box-img-wrap mb-3" style="width: 80px; margin: 0 auto;">
-            <img src="images/gift_box.jpg" alt="Gift Box" style="width: 100%;">
-          </div>
-          <h5 class="text-gold fw-bold mb-2">First 10 Lucky Voucher Winners!</h5>
-          <p class="small text-white-50 mb-3">
-            Enter your 10-digit Lucky Prediction Slip Number to claim your exclusive lucky draw gift:
-          </p>
-          <div class="mb-3">
-            <input type="text" class="form-control text-center fw-bold fs-5" id="voucherCode" placeholder="Enter Slip / Voucher Code" style="background: #020614; color: #ffd700; border: 2px solid #ffd700; border-radius: 25px;">
-          </div>
-          <button type="button" class="btn-royal-claim w-100" onclick="alert('Voucher submitted successfully! Checking lucky draw eligibility...');">
-            Verify &amp; Claim Now
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Core JavaScript Libraries -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -586,9 +538,11 @@ if ($conn) {
 
   <!-- Live Clock, Schedule Controller, Video Streaming & AJAX Result Polling -->
   <script>
-    // Live Digital Clock (Asia/Kathmandu timezone)
+    // Live Digital Clock (Asia/Kolkata timezone) & Ajanta LED Watch Controller
     function tick() {
       const now = new Date();
+
+      // Sidebar clock
       const timeStr = now.toLocaleTimeString('en-US', {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
@@ -599,11 +553,46 @@ if ($conn) {
 
       const parts = timeStr.split(' ');
       if (parts.length === 2) {
-        document.getElementById('timeNow').textContent = parts[0];
-        document.getElementById('timeAmpm').textContent = parts[1].replace('AM', 'A.M.').replace('PM', 'P.M.');
+        const timeNowEl = document.getElementById('timeNow');
+        const timeAmpmEl = document.getElementById('timeAmpm');
+        if (timeNowEl) timeNowEl.textContent = parts[0];
+        if (timeAmpmEl) timeAmpmEl.textContent = parts[1].replace('AM', 'A.M.').replace('PM', 'P.M.');
       } else {
-        document.getElementById('timeNow').textContent = timeStr;
+        const timeNowEl = document.getElementById('timeNow');
+        if (timeNowEl) timeNowEl.textContent = timeStr;
       }
+
+      // Ajanta LED Wall Watch Controller (IST Accurate)
+      const istDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      let hours = istDate.getHours();
+      const minutes = istDate.getMinutes();
+      const seconds = istDate.getSeconds();
+      const dayOfWeek = istDate.getDay(); // 0 = Sun, 1 = Mon ...
+      const dateNum = istDate.getDate();
+      const monthNum = istDate.getMonth() + 1;
+      const yearNum = istDate.getFullYear() % 100;
+
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      const ledHoursEl = document.getElementById('ledHours');
+      const ledMinutesEl = document.getElementById('ledMinutes');
+      const ledSecEl = document.getElementById('ledSec');
+      const ledAmpmEl = document.getElementById('ledClockAmpm');
+      const ledDayEl = document.getElementById('ledDay');
+      const ledMonthEl = document.getElementById('ledMonth');
+      const ledYearEl = document.getElementById('ledYear');
+
+      if (ledHoursEl) ledHoursEl.textContent = pad(hours);
+      if (ledMinutesEl) ledMinutesEl.textContent = pad(minutes);
+      if (ledSecEl) ledSecEl.textContent = pad(seconds);
+      if (ledAmpmEl) ledAmpmEl.textContent = ampm;
+      if (ledDayEl) ledDayEl.textContent = pad(dateNum);
+      if (ledMonthEl) ledMonthEl.textContent = pad(monthNum);
+      if (ledYearEl) ledYearEl.textContent = pad(yearNum);
     }
     setInterval(tick, 1000);
     tick();
@@ -746,6 +735,7 @@ if ($conn) {
           if (res && res.status) {
             if (res.result_html && res.result_html.trim() !== '') {
               $('#result').html(res.result_html);
+              alignPredictionHand();
             }
           }
         },
@@ -908,7 +898,37 @@ if ($conn) {
       }
     }
 
+    // Auto-align pointing hand with latest live result column
+    function alignPredictionHand() {
+      const firstCol = document.querySelector('.royal-results-table th.th-col-head');
+      const handIcon = document.getElementById('bannerHandIcon');
+      const subtitle = document.getElementById('bannerSubtitle');
+      if (firstCol && handIcon && subtitle) {
+        if (window.innerWidth <= 576) {
+          handIcon.style.marginLeft = '0px';
+          subtitle.style.justifyContent = 'center';
+          return;
+        }
+        const colRect = firstCol.getBoundingClientRect();
+        const subRect = subtitle.getBoundingClientRect();
+        if (colRect.width > 0 && subRect.width > 0) {
+          const colCenter = (colRect.left + (colRect.width / 2)) - subRect.left;
+          const handWidth = handIcon.offsetWidth || 18;
+          const targetMargin = Math.max(10, Math.round(colCenter - (handWidth / 2)));
+          handIcon.style.marginLeft = targetMargin + 'px';
+          subtitle.style.justifyContent = 'flex-start';
+          return;
+        }
+      }
+      if (subtitle && handIcon) {
+        subtitle.style.justifyContent = 'center';
+        handIcon.style.marginLeft = '0px';
+      }
+    }
+
     $(document).ready(function() {
+      alignPredictionHand();
+      $(window).on('resize', alignPredictionHand);
       if (activeVideoKey && video) {
         let offset = parseInt($('#video_start_offset').val(), 10) || 0;
         if (offset > 0) {

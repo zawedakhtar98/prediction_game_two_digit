@@ -101,10 +101,10 @@ $visible_rows = array_values(array_filter($two_digit_results, static function ($
           <table class="royal-daily-table">
             <thead>
               <tr>
-                <th style="width: 25%;">DRAW TIME</th>
-                <th style="width: 25%;">A</th>
-                <th style="width: 25%;">B</th>
-                <th style="width: 25%;">JODI</th>
+                <th class="th-daily-time" style="width: 25%;">DRAW TIME</th>
+                <th class="th-daily-a" style="width: 25%;">A</th>
+                <th class="th-daily-b" style="width: 25%;">B</th>
+                <th class="th-daily-jodi" style="width: 25%;">JODI</th>
               </tr>
             </thead>
             <tbody>
@@ -116,11 +116,17 @@ $visible_rows = array_values(array_filter($two_digit_results, static function ($
                 ?>
                   <tr>
                     <td class="td-daily-time">
-                      <span>🕒 <?= htmlspecialchars($formatted_time, ENT_QUOTES, 'UTF-8') ?></span>
+                      <span class="daily-time-pill">🕒 <?= htmlspecialchars($formatted_time, ENT_QUOTES, 'UTF-8') ?></span>
                     </td>
-                    <td class="td-daily-digit"><?= htmlspecialchars($result_no[0], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td class="td-daily-digit"><?= htmlspecialchars($result_no[1], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td class="td-daily-jodi"><?= htmlspecialchars($result_no, ENT_QUOTES, 'UTF-8') ?></td>
+                    <td class="td-daily-digit td-digit-a">
+                      <span class="daily-badge-a"><?= htmlspecialchars($result_no[0], ENT_QUOTES, 'UTF-8') ?></span>
+                    </td>
+                    <td class="td-daily-digit td-digit-b">
+                      <span class="daily-badge-b"><?= htmlspecialchars($result_no[1], ENT_QUOTES, 'UTF-8') ?></span>
+                    </td>
+                    <td class="td-daily-jodi">
+                      <span class="daily-badge-jodi"><?= htmlspecialchars($result_no, ENT_QUOTES, 'UTF-8') ?></span>
+                    </td>
                   </tr>
                 <?php endforeach; ?>
               <?php else: ?>

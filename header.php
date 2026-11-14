@@ -87,7 +87,7 @@ if (empty($current_page)) {
   <div class="nav-links-group">
     <a href="index.php" class="royal-nav-link <?= ($current_page === 'index.php') ? 'active' : '' ?>">Home</a>
     <a href="daily-result.php" class="royal-nav-link <?= ($current_page === 'daily-result.php') ? 'active' : '' ?>">Daily Result</a>
-    <a href="two-digit-result.php" class="royal-nav-link <?= ($current_page === 'two-digit-result.php') ? 'active' : '' ?>">AB Monthly</a>
+    <a href="shubhank.php" class="royal-nav-link <?= ($current_page === 'shubhank.php') ? 'active' : '' ?>">Shubhank</a>
   </div>
   <div class="nav-tools-group">
     <?php if ($current_page === 'index.php'): ?>

@@ -76,8 +76,8 @@ if ($conn) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AB Monthly Result - PlayShree RashiBhavishya</title>
-  <meta name="description" content="View AB Monthly Result matrix chart for PlayShree RashiBhavishya Official Lottery.">
+  <title>PlayShree RashiBhavishya</title>
+  <meta name="description" content="View  matrix chart for PlayShree RashiBhavishya Official Lottery.">
   
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -102,10 +102,6 @@ if ($conn) {
 
       <!-- Month & Year Filter Card -->
       <div class="royal-filter-card">
-        <div class="text-center mb-3">
-          <h1 class="royal-section-title">AB Monthly Result</h1>
-          <div class="royal-section-sub">Two-Digit Matrix Chart &bull; <?= $month_names[$selected_month] ?> <?= $selected_year ?></div>
-        </div>
 
         <form method="GET" action="two-digit-result.php" class="row g-3 align-items-end justify-content-center">
           <div class="col-md-4 col-sm-6">
@@ -161,7 +157,7 @@ if ($conn) {
                         $val = $monthly_matrix[$gid][$d] ?? '';
                     ?>
                         <td class="<?= !empty($val) ? 'td-matrix-num' : 'td-matrix-empty' ?>">
-                          <?= !empty($val) ? htmlspecialchars($val) : '-' ?>
+                          <?= !empty($val) ? ('<span class="matrix-pill">' . htmlspecialchars($val) . '</span>') : '-' ?>
                         </td>
                       <?php else: ?>
                         <td class="td-matrix-empty">&nbsp;</td>
