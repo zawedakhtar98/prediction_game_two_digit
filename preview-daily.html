@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Result - PlayShree RashiBhavishya</title>
+  <meta name="description" content="View daily lottery draw results for PlayShree RashiBhavishya Official Lottery.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link href="style.css" rel="stylesheet">
+  <link href="royal-theme.css" rel="stylesheet">
+</head>
+
+<body class="royal-body">
+  <div class="royal-app-container">
+
+    <!-- Unified Royal Header & Navigation -->
+    
+    <!-- Main Royal Frame -->
+    <main class="royal-main-frame">
+      
+      <!-- Date Filter Card -->
+      <div class="royal-filter-card">
+        <div class="text-center mb-3">
+          <h1 class="royal-section-title">Daily Result</h1>
+          <div class="royal-section-sub">Official Two-Digit (A, B &amp; Jodi) Draw Results</div>
+        </div>
+
+        <form method="GET" action="daily-result.php" class="row g-3 align-items-end justify-content-center">
+          <div class="col-md-5 col-sm-8">
+            <label for="result-date" class="royal-form-label mb-1">
+              <span>📅</span> Select Draw Date
+            </label>
+            <input id="result-date" type="date" name="date" class="form-control royal-form-date w-100"
+              value="2026-11-14"
+              max="2026-11-14">
+          </div>
+          <div class="col-md-3 col-sm-4">
+            <button type="submit" class="btn-royal-submit w-100">Show Results</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results Table Section -->
+      <div class="results-table-frame">
+        <div class="table-responsive">
+          <table class="royal-daily-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">DRAW TIME</th>
+                <th style="width: 25%;">A</th>
+                <th style="width: 25%;">B</th>
+                <th style="width: 25%;">JODI</th>
+              </tr>
+            </thead>
+            <tbody>
+                              <tr>
+                  <td colspan="4" class="text-center py-5 text-warning fw-bold fs-5">
+                    No results available for 14 Nov 2026.
+                  </td>
+                </tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Unified Royal Footer & Modals -->
+    
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

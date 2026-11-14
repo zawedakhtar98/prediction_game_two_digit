@@ -5,6 +5,157 @@ if ((!$conn || mysqli_connect_errno()) && defined('ENV') && ENV === 'prod') {
   exit;
 }
 $video_path = $base_url . '/admin/uploads/videos/';
+$date = isset($_REQUEST['date']) ? normalizeDate($_REQUEST['date']) : date('Y-m-d');
+$current_time = date('H:i:s');
+
+// 1. Initial Live Video Query (P1: videos, P2: bhutan_3d_result)
+$rows = [];
+if ($conn) {
+  $stmt = $conn->prepare("
+            SELECT * FROM (
+              SELECT 
+                  1 AS source_priority, 
+                  id, 
+                  play_time, 
+                  filename, 
+                  duration_seconds, 
+                  live AS live_status 
+              FROM `videos` 
+              WHERE live = 0 
+              AND play_time <= CURTIME() 
+              AND DATE(created_at) = CURRENT_DATE()
+              AND filename IS NOT NULL AND filename != ''
+
+              UNION ALL
+              SELECT 
+                  2 AS source_priority, 
+                  lr.id, 
+                  lm.time_slot AS play_time, 
+                  lr.video AS filename, 
+                  lr.video_duration AS duration_seconds, 
+                  lr.live_staus AS live_status 
+              FROM `bhutan_3d_result` lr  
+              INNER JOIN bhutan_3d_time_master lm ON lm.id = lr.master_id 
+              WHERE lm.time_slot <= CURTIME() 
+              AND lr.live_staus = 0 
+              AND lr.result_date = CURRENT_DATE()
+              AND lr.video IS NOT NULL AND lr.video != ''
+          ) AS combined_results WHERE play_time <= CURTIME() and live_status = 0
+          ORDER BY play_time DESC LIMIT 1
+  ");
+  if ($stmt) {
+    $stmt->execute();
+    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+  }
+}
+
+$start_offset = 0;
+if (!empty($rows)) {
+  $play_time_unix = strtotime(date('Y-m-d') . ' ' . $rows[0]['play_time']);
+  $current_time_unix = time();
+  $start_offset = $current_time_unix - $play_time_unix;
+  if ($start_offset < 0) {
+    $start_offset = 0;
+  }
+
+  $duration = !empty($rows[0]['duration_seconds']) ? intval($rows[0]['duration_seconds']) : 0;
+  $max_duration = ($duration > 0) ? $duration : 300;
+  if ($start_offset >= $max_duration) {
+    $rows = [];
+  }
+}
+
+// 2. Query Next Available Result Slot
+$next_label = 'Loading...';
+if ($conn) {
+  $next_sql = "SELECT label FROM (
+            SELECT label, time_slot FROM time_master WHERE time_slot > ? AND is_active = 1
+            UNION ALL
+            SELECT time_lable as label, time_slot FROM bhutan_3d_time_master WHERE time_slot > ? AND status = 1
+          ) AS combined_times ORDER BY time_slot ASC LIMIT 1";
+  $stmt_next = $conn->prepare($next_sql);
+  if ($stmt_next) {
+    $stmt_next->bind_param("ss", $current_time, $current_time);
+    $stmt_next->execute();
+    $res_next = $stmt_next->get_result();
+    if ($row_next = $res_next->fetch_assoc()) {
+      $next_label = $row_next['label'];
+    }
+    $stmt_next->close();
+  }
+}
+
+$has_video = (!empty($rows) && !empty($rows[0]['filename']));
+$curr_file = $has_video ? $rows[0]['filename'] : '';
+$curr_duration = ($has_video && !empty($rows[0]['duration_seconds'])) ? $rows[0]['duration_seconds'] : 0;
+$curr_id = $has_video ? $rows[0]['id'] : '';
+$curr_source = isset($rows[0]['source_priority']) ? $rows[0]['source_priority'] : '';
+
+// 3. Query All Schedule Time Slots (for local clock checking)
+$schedule_time = [];
+if ($conn) {
+  $time_slot = $conn->prepare("SELECT time_slot FROM `bhutan_3d_time_master` UNION SELECT time_slot FROM `time_master`");
+  if ($time_slot) {
+    $time_slot->execute();
+    $time_res = $time_slot->get_result()->fetch_all(MYSQLI_ASSOC);
+    foreach ($time_res as $val) {
+      $schedule_time[] = $val['time_slot'];
+    }
+    $time_slot->close();
+  }
+}
+
+// 4. Initial Server-Side Query for Date Results
+$color_classes = ['theme-col-pink', 'theme-col-green', 'theme-col-blue', 'theme-col-purple'];
+$cols = [];
+if ($conn) {
+  $sql_jodi = 'SELECT tm.id AS time_id, tm.time_slot, tm.label as times, twr.input_no, twr.result_no as jori,
+                     SUBSTRING(twr.result_no, 1, 1) AS a_no,
+                     SUBSTRING(twr.result_no, 2, 1) AS b_no
+              FROM time_master tm
+              LEFT JOIN two_digit_result twr
+                ON twr.time_id = tm.id AND twr.slot_date = ?          
+              WHERE tm.is_active = 1 
+                AND twr.slot_date <= CURDATE()
+                AND (
+                    twr.slot_date < CURDATE() 
+                    OR (
+                        tm.time_slot <= CURTIME()
+                        AND NOT EXISTS (
+                            SELECT 1 FROM videos v 
+                            WHERE v.play_time = tm.time_slot 
+                              AND DATE(v.created_at) = twr.slot_date 
+                              AND v.filename IS NOT NULL AND v.filename != "" 
+                              AND v.live = 0
+                        )
+                    )
+                )
+                AND tm.time_slot BETWEEN "09:00:00" AND "21:00:00"
+                AND twr.result_no IS NOT NULL AND twr.result_no != ""
+              ORDER BY tm.time_slot DESC';
+  $stmt_jodi = $conn->prepare($sql_jodi);
+  if ($stmt_jodi) {
+    $stmt_jodi->bind_param('s', $date);
+    $stmt_jodi->execute();
+    $res_jodi = $stmt_jodi->get_result();
+    if ($res_jodi) {
+      while ($row = $res_jodi->fetch_assoc()) {
+        $label = date('h:i A', strtotime($row['times']));
+        [$hmm, $ampm] = explode(' ', $label);
+        $cols[] = [
+          'raw_time' => $row['times'],
+          'line1'    => $hmm,
+          'line2'    => strtoupper(substr($ampm, 0, 1)) . ".M.",
+          'A'        => (int)$row['a_no'],
+          'B'        => (int)$row['b_no'],
+          'JORI'     => $row['jori']
+        ];
+      }
+    }
+    $stmt_jodi->close();
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,20 +166,19 @@ $video_path = $base_url . '/admin/uploads/videos/';
   <title>PlayShree RashiBhavishya - Official Lottery | Play • Predict • Win</title>
   <meta name="description" content="PlayShree RashiBhavishya Official Lottery Game. Play, Predict & Win big prizes daily.">
   <meta name="keywords" content="PlayShree RashiBhavishya, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
-  
+
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  
+
   <!-- Google Fonts: Poppins, Great Vibes, Dancing Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+
   <link href="style.css" rel="stylesheet">
   <link href="royal-theme.css" rel="stylesheet">
-  
+
   <style>
-    /* Inline overrides for pixel perfection */
     #video {
       pointer-events: none;
       -webkit-user-select: none;
@@ -38,121 +188,22 @@ $video_path = $base_url . '/admin/uploads/videos/';
 </head>
 
 <body class="royal-body">
-  <!-- Reusable SVG Definitions for Gold Gradients & Icons -->
-  <svg width="0" height="0" class="d-none">
-    <defs>
-      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff5b8" />
-        <stop offset="50%" stop-color="#ffd700" />
-        <stop offset="100%" stop-color="#c68a00" />
-      </linearGradient>
-      <linearGradient id="crownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#fff9cc" />
-        <stop offset="40%" stop-color="#ffd700" />
-        <stop offset="85%" stop-color="#cc8800" />
-        <stop offset="100%" stop-color="#805500" />
-      </linearGradient>
-    </defs>
-  </svg>
-
   <div class="royal-app-container">
-    
-    <!-- ====================================================================
-         TOP HEADER
-         ==================================================================== -->
-    <header class="royal-header">
-      <!-- Decorative Ornate Gold Flourishes on Top Corners -->
-      <div class="header-corner-flourish flourish-top-left">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,0 Q50,5 75,35 Q95,65 100,100 Q80,60 55,40 Q25,20 0,0 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <path d="M0,15 Q35,22 55,48 Q70,75 75,100 Q58,68 40,48 Q18,28 0,15 Z" fill="url(#goldGrad)" opacity="0.5"/>
-          <circle cx="15" cy="15" r="4" fill="#ffd700"/>
-          <circle cx="35" cy="30" r="3.5" fill="#fff3a8"/>
-          <circle cx="60" cy="55" r="3" fill="#ffd700"/>
-        </svg>
-      </div>
-      <div class="header-corner-flourish flourish-top-right">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,0 Q50,5 75,35 Q95,65 100,100 Q80,60 55,40 Q25,20 0,0 Z" fill="url(#goldGrad)" opacity="0.85"/>
-          <path d="M0,15 Q35,22 55,48 Q70,75 75,100 Q58,68 40,48 Q18,28 0,15 Z" fill="url(#goldGrad)" opacity="0.5"/>
-          <circle cx="15" cy="15" r="4" fill="#ffd700"/>
-          <circle cx="35" cy="30" r="3.5" fill="#fff3a8"/>
-          <circle cx="60" cy="55" r="3" fill="#ffd700"/>
-        </svg>
-      </div>
 
-      <div class="royal-header-content d-flex justify-content-between align-items-center">
-        <!-- Brand Title with 3D Crown -->
-        <div class="royal-brand-wrap">
-          <div class="brand-crown-icon">
-            <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 46H58V40H6V46Z" fill="url(#crownGrad)" stroke="#ffd700" stroke-width="1.5"/>
-              <path d="M4 36L10 14L22 28L32 6L42 28L54 14L60 36H4Z" fill="url(#crownGrad)" stroke="#ffd700" stroke-width="1.5"/>
-              <circle cx="10" cy="12" r="3.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-              <circle cx="32" cy="5" r="4.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-              <circle cx="54" cy="12" r="3.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-              <circle cx="20" cy="43" r="2.5" fill="#ff1744"/>
-              <circle cx="32" cy="43" r="2.5" fill="#00e5ff"/>
-              <circle cx="44" cy="43" r="2.5" fill="#ff1744"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">
-              <span class="brand-play">Play</span><span class="brand-rashi">ShreeRashiBhavishya</span><span class="brand-com">.com</span>
-            </div>
-            <div class="brand-subtitle">
-              PLAY &nbsp;&bull;&nbsp; PREDICT &nbsp;&bull;&nbsp; WIN
-            </div>
-          </div>
-        </div>
-
-        <!-- Script Slogan (Right Side) -->
-        <div class="header-slogan-wrap">
-          <div>Your Lucky</div>
-          <div style="font-size: 26px; padding-right: 8px;">Number</div>
-          <div>
-            Your Future
-            <span class="slogan-stars">✨</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- ====================================================================
-         NAVIGATION / TOOLBAR
-         ==================================================================== -->
-    <div class="royal-nav-bar">
-      <div class="nav-links-group">
-        <a href="index.php" class="royal-nav-link active">Home</a>
-        <a href="daily-result.php" class="royal-nav-link">Daily Result</a>
-        <a href="two-digit-result.php" class="royal-nav-link">AB Monthly</a>
-        <a href="three-digit-result.php" class="royal-nav-link">3 Digit Monthly</a>
-      </div>
-      <div class="nav-tools-group">
-        <form id="search_result" class="d-flex align-items-center gap-2">
-          <?php
-          $date = isset($_REQUEST['date']) ? normalizeDate($_REQUEST['date']) : date('Y-m-d');
-          ?>
-          <input type="date" name="date" id="date" value="<?= htmlspecialchars($date) ?>" class="royal-date-input">
-          <button type="submit" class="royal-search-btn">Search</button>
-        </form>
-        <button id="soundToggleBtn" class="sound-btn" type="button" title="Click to unmute sound">
-          <span id="soundIcon">🔇</span> <span id="soundText">Unmute</span>
-        </button>
-      </div>
-    </div>
+    <!-- Unified Royal Header & Navigation -->
+    <?php require_once('header.php'); ?>
 
     <!-- ====================================================================
          MAIN DUAL-COLUMN FRAME
          ==================================================================== -->
     <main class="royal-main-frame">
       <div class="row g-3">
-        
+
         <!-- ================================================================
              LEFT SIDEBAR COLUMN (~25% width)
              ================================================================ -->
         <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col">
-          
+
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
             <div class="seal-img-wrap">
@@ -183,18 +234,17 @@ $video_path = $base_url . '/admin/uploads/videos/';
               </div>
             </div>
 
-            <!-- Next Result Time Pill -->
+            <!-- Next Result Time Pill (Updated dynamically via get_video.php) -->
             <div class="royal-pill-widget">
               <div class="pill-icon-circle">🕒</div>
               <div class="pill-info-block">
-                <div class="pill-time-main" id="nextResultTime">05:30:00</div>
-                <div class="pill-ampm-sub" id="nextResultAmpm">P.M.</div>
+                <div class="pill-time-main" id="nextResultTime"><?= htmlspecialchars($next_label) ?></div>
               </div>
             </div>
           </div>
 
           <!-- 3. Glowing Red Live Shubhank Broadcast Badge -->
-          <div>
+          <!-- <div>
             <div class="live-broadcast-pill-badge">
               <div class="shubhank-live-tag">
                 <span class="live-radio-dot"></span> ((&bull;)) LIVE
@@ -205,7 +255,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
             <div class="indicative-text-notice">
               This Image Is Just Indicative Image
             </div>
-          </div>
+          </div> -->
 
           <!-- 4. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
@@ -240,7 +290,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
              RIGHT MAIN CONTENT COLUMN (~75% width)
              ================================================================ -->
         <section class="col-lg-9 col-md-8 col-12 royal-content-col">
-          
+
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
             <div class="banner-headline">
@@ -257,58 +307,68 @@ $video_path = $base_url . '/admin/uploads/videos/';
             </div>
           </div>
 
-          <!-- 2. Results / Time Table Grid -->
+          <!-- 2. Results / Time Table Grid (Populated dynamically by get_all_results.php) -->
           <div id="result">
-            <div class="results-table-frame">
-              <div class="table-responsive">
-                <table class="royal-results-table">
-                  <thead>
-                    <tr>
-                      <th class="cell-head-time">TIME</th>
-                      <th class="theme-col-pink th-col-head">
-                        <div class="th-time-val">05:00</div>
-                        <div class="th-time-ampm">PM</div>
-                      </th>
-                      <th class="theme-col-green th-col-head">
-                        <div class="th-time-val">04:45</div>
-                        <div class="th-time-ampm">PM</div>
-                      </th>
-                      <th class="theme-col-blue th-col-head">
-                        <div class="th-time-val">04:30</div>
-                        <div class="th-time-ampm">PM</div>
-                      </th>
-                      <th class="theme-col-purple th-col-head">
-                        <div class="th-time-val">04:15</div>
-                        <div class="th-time-ampm">PM</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="row-a">
-                      <th class="cell-label-row">A</th>
-                      <td class="theme-col-pink td-col-cell"><span class="td-digit-num">5</span></td>
-                      <td class="theme-col-green td-col-cell"><span class="td-digit-num">5</span></td>
-                      <td class="theme-col-blue td-col-cell"><span class="td-digit-num">6</span></td>
-                      <td class="theme-col-purple td-col-cell"><span class="td-digit-num">8</span></td>
-                    </tr>
-                    <tr class="row-b">
-                      <th class="cell-label-row">B</th>
-                      <td class="theme-col-pink td-col-cell"><span class="td-digit-num">9</span></td>
-                      <td class="theme-col-green td-col-cell"><span class="td-digit-num">8</span></td>
-                      <td class="theme-col-blue td-col-cell"><span class="td-digit-num">0</span></td>
-                      <td class="theme-col-purple td-col-cell"><span class="td-digit-num">3</span></td>
-                    </tr>
-                    <tr class="row-jodi">
-                      <th class="cell-label-jodi">JODI</th>
-                      <td class="theme-col-pink td-col-cell"><span class="td-jodi-num">59</span></td>
-                      <td class="theme-col-green td-col-cell"><span class="td-jodi-num">58</span></td>
-                      <td class="theme-col-blue td-col-cell"><span class="td-jodi-num">60</span></td>
-                      <td class="theme-col-purple td-col-cell"><span class="td-jodi-num">83</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <?php if (count($cols) > 0): ?>
+              <div class="results-table-frame">
+                <div class="table-responsive">
+                  <table class="royal-results-table">
+                    <thead>
+                      <tr>
+                        <th class="cell-head-time">TIME</th>
+                        <?php foreach ($cols as $idx => $c):
+                          $col_class = $color_classes[$idx % 4];
+                        ?>
+                          <th class="<?= $col_class ?> th-col-head">
+                            <div class="th-time-val"><?= htmlspecialchars($c['line1']) ?></div>
+                            <div class="th-time-ampm"><?= htmlspecialchars(str_replace('.', '', $c['line2'])) ?></div>
+                          </th>
+                        <?php endforeach; ?>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-a">
+                        <th class="cell-label-row">A</th>
+                        <?php foreach ($cols as $idx => $c):
+                          $col_class = $color_classes[$idx % 4];
+                        ?>
+                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['A'] ?></span></td>
+                        <?php endforeach; ?>
+                      </tr>
+                      <tr class="row-b">
+                        <th class="cell-label-row">B</th>
+                        <?php foreach ($cols as $idx => $c):
+                          $col_class = $color_classes[$idx % 4];
+                        ?>
+                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['B'] ?></span></td>
+                        <?php endforeach; ?>
+                      </tr>
+                      <tr class="row-jodi">
+                        <th class="cell-label-jodi">JODI</th>
+                        <?php foreach ($cols as $idx => $c):
+                          $col_class = $color_classes[$idx % 4];
+                        ?>
+                          <td class="<?= $col_class ?> td-col-cell"><span class="td-jodi-num"><?= htmlspecialchars($c['JORI']) ?></span></td>
+                        <?php endforeach; ?>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
+            <?php else: ?>
+              <div class="results-table-frame">
+                <div class="table-responsive">
+                  <table class="royal-results-table">
+                    <thead>
+                      <tr>
+                        <th class="cell-head-time">TIME</th>
+                        <th colspan="7" class="text-center py-4 text-warning fw-bold fs-5">No result available!</th>
+                      </tr>
+                    </thead>
+                  </table>
+                </div>
+              </div>
+            <?php endif; ?>
           </div>
 
           <!-- 3. Golden Action Buttons: SHUBHANK & DISCLAIMER -->
@@ -322,79 +382,17 @@ $video_path = $base_url . '/admin/uploads/videos/';
           </div>
 
           <!-- 4. Broadcast Schedule Notice -->
-          <div class="broadcast-schedule-notice">
+          <!-- <div class="broadcast-schedule-notice">
             <span class="notice-star-gold">★</span> Live Shubhank Broadcast Will Start 2 Minutes before and will end 3 minutes after the Shubhank Time.
-          </div>
+          </div> -->
 
           <!-- 5. Live Broadcast Video Area -->
-          <?php
-          if ($conn) {
-            $stmt = $conn->prepare("
-                      SELECT * FROM (
-                        SELECT 
-                            1 AS source_priority, 
-                            id, 
-                            play_time, 
-                            filename, 
-                            duration_seconds, 
-                            live AS live_status 
-                        FROM `videos` 
-                        WHERE live = 0 
-                        AND play_time <= CURTIME() 
-                        AND DATE(created_at) = CURRENT_DATE()
-                        AND filename IS NOT NULL AND filename != ''
-
-                        UNION ALL
-                        SELECT 
-                            2 AS source_priority, 
-                            lr.id, 
-                            lm.time_slot AS play_time, 
-                            lr.video AS filename, 
-                            lr.video_duration AS duration_seconds, 
-                            lr.live_staus AS live_status 
-                        FROM `bhutan_3d_result` lr  
-                        INNER JOIN bhutan_3d_time_master lm ON lm.id = lr.master_id 
-                        WHERE lm.time_slot <= CURTIME() 
-                        AND lr.live_staus = 0 
-                        AND lr.result_date = CURRENT_DATE()
-                        AND lr.video IS NOT NULL AND lr.video != ''
-                    ) AS combined_results WHERE play_time <= CURTIME() and live_status = 0
-                    ORDER BY play_time DESC LIMIT 1
-            ");
-            $stmt->execute();
-            $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-            $stmt->close();
-          }
-          $current_time = date('H:i:s');
-          $start_offset = 0;
-          if (!empty($rows)) {
-            $play_time_unix = strtotime(date('Y-m-d') . ' ' . $rows[0]['play_time']);
-            $current_time_unix = time();
-            $start_offset = $current_time_unix - $play_time_unix;
-            if ($start_offset < 0) {
-              $start_offset = 0;
-            }
-
-            $duration = !empty($rows[0]['duration_seconds']) ? intval($rows[0]['duration_seconds']) : 0;
-            $max_duration = ($duration > 0) ? $duration : 300;
-            if ($start_offset >= $max_duration) {
-              $rows = [];
-            }
-          }
-
-          $has_video = (!empty($rows) && !empty($rows[0]['filename']));
-          $curr_file = $has_video ? $rows[0]['filename'] : '';
-          $curr_duration = ($has_video && !empty($rows[0]['duration_seconds'])) ? $rows[0]['duration_seconds'] : 0;
-          $curr_id = $has_video ? $rows[0]['id'] : '';
-          $curr_source = isset($rows[0]['source_priority']) ? $rows[0]['source_priority'] : '';
-          ?>
-
           <div class="live-broadcast-frame">
             <!-- Screen Container -->
             <div class="stream-screen-container" id="video-wrap">
-              <span class="badge-live-screen">
+              <!-- <span class="badge-live-screen">
                 <span class="live-dot-glow"></span> LIVE
-              </span>
+              </span> -->
 
               <!-- Live Video Stream -->
               <video id="video" autoplay="autoplay" muted="muted" playsinline="playsinline" preload="metadata" tabindex="-1" disablePictureInPicture
@@ -424,21 +422,21 @@ $video_path = $base_url . '/admin/uploads/videos/';
                 </div>
               </div>
 
-              <!-- Default Wheel Backdrop Placeholder (Matches uploaded image exactly) -->
+              <!-- Default Wheel Backdrop Placeholder -->
               <div id="no-video-placeholder" class="broadcast-placeholder-wrap" style="<?= $has_video ? 'display:none !important;' : '' ?>">
-                <img src="images/broadcast_wheel.jpg" alt="Live Lottery Broadcast Wheels" class="broadcast-wheel-image">
+                <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="broadcast-wheel-image">
               </div>
             </div>
 
             <!-- Bottom bar of Live Broadcast Area -->
-            <div class="broadcast-bottom-bar">
+            <!-- <div class="broadcast-bottom-bar">
               <div class="broadcast-area-label">
                 <span class="live-indicator-dot"></span> LIVE BROADCAST AREA
               </div>
               <div class="visitor-pill-box">
                 <span class="visitor-eye-icon">👁</span> Visitor: <span id="visitorCount" class="visitor-count-num">78643210</span>
               </div>
-            </div>
+            </div> -->
           </div>
 
           <!-- 6. Lucky Number For Prediction Card (Bottom Right) -->
@@ -496,69 +494,21 @@ $video_path = $base_url . '/admin/uploads/videos/';
       </div>
     </main>
 
-    <!-- ====================================================================
-         BOTTOM FOOTER BAR
-         ==================================================================== -->
-    <footer class="royal-bottom-footer">
-      <div class="footer-pill-bar">
-        <div class="footer-item">
-          <span class="footer-icon-star">★</span> FAST &amp; SECURE
-        </div>
-        <div class="footer-item">
-          <span class="footer-icon-shield">🛡️</span> 100% TRUSTED
-        </div>
-        <div class="footer-item">
-          <span class="footer-icon-bolt">⚡</span> BIG WINNERS
-        </div>
-        <div class="footer-item">
-          <a href="#" class="footer-play-now-btn" data-bs-toggle="modal" data-bs-target="#playNowModal">
-            <span>🎁</span> PLAY NOW &gt;&gt;
-          </a>
-        </div>
-      </div>
-    </footer>
+    <!-- Unified Royal Footer & Modals -->
+    <?php require_once('footer.php'); ?>
 
   </div>
 
   <!-- ====================================================================
-       MODALS: DISCLAIMER, SHUBHANK, CLAIM NOW, ABOUT US, PLAY NOW
+       PAGE SPECIFIC MODALS: SHUBHANK & CLAIM NOW
        ==================================================================== -->
-  
-  <!-- Disclaimer Modal -->
-  <div class="modal fade" id="disclaimerModal" tabindex="-1" aria-labelledby="disclaimerModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content modal-royal-content">
-        <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="disclaimerModalLabel">Official Disclaimer</h5>
-          <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body modal-royal-body">
-          <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.3);">
-            <p class="mb-2 text-warning fw-bold fs-6">Important Notice:</p>
-            <p class="mb-2">
-              Purchase of lottery using this website is strictly prohibited in the states where lottery is banned.
-            </p>
-            <p class="mb-2">
-              You must be above <strong>18 years of age</strong> to play online Lottery. Play responsibly.
-            </p>
-            <p class="mb-0 text-white-50 small">
-              PlayShree RashiBhavishya is strictly for amusement and entertainment purposes. Check your local regulations prior to participation.
-            </p>
-          </div>
-        </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn-royal-claim" data-bs-dismiss="modal">I Understand</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Shubhank Modal (Rules & Prize List) -->
+  <!-- Shubhank Modal (Rules & Rates) -->
   <div class="modal fade" id="shubhankModal" tabindex="-1" aria-labelledby="shubhankModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content modal-royal-content">
         <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="shubhankModalLabel">Shubhank Schedule &amp; Prize Rates</h5>
+          <h5 class="modal-title modal-royal-title" id="shubhankModalLabel">Shubhank Schedule &amp; Rates</h5>
           <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body modal-royal-body">
@@ -570,7 +520,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
           </div>
 
           <h6 class="text-gold fw-bold mb-2">Game Rates (Two Digit):</h6>
-          <div class="table-responsive mb-4">
+          <div class="table-responsive mb-2">
             <table class="prize-rate-table">
               <thead>
                 <tr>
@@ -594,46 +544,6 @@ $video_path = $base_url . '/admin/uploads/videos/';
                   <td>JODI</td>
                   <td>100/-</td>
                   <td class="text-warning">9000/-</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h6 class="text-gold fw-bold mb-2">Three Digit Prize List:</h6>
-          <div class="table-responsive">
-            <table class="prize-rate-table">
-              <thead>
-                <tr>
-                  <th>Ticket Rs.</th>
-                  <th>Prize Money</th>
-                  <th>Ticket Rs.</th>
-                  <th>Prize Money</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>100/-</td>
-                  <td class="text-warning">30,000/-</td>
-                  <td>2,000/-</td>
-                  <td class="text-warning">6,00,000/-</td>
-                </tr>
-                <tr>
-                  <td>200/-</td>
-                  <td class="text-warning">60,000/-</td>
-                  <td>5,000/-</td>
-                  <td class="text-warning">15,00,000/-</td>
-                </tr>
-                <tr>
-                  <td>500/-</td>
-                  <td class="text-warning">1,50,000/-</td>
-                  <td>10,000/-</td>
-                  <td class="text-warning">30,00,000/-</td>
-                </tr>
-                <tr>
-                  <td>1,000/-</td>
-                  <td class="text-warning">3,00,000/-</td>
-                  <td>20,00,000/-</td>
-                  <td class="text-warning">60,00,000/-</td>
                 </tr>
               </tbody>
             </table>
@@ -670,94 +580,23 @@ $video_path = $base_url . '/admin/uploads/videos/';
     </div>
   </div>
 
-  <!-- About Us Modal -->
-  <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content modal-royal-content">
-        <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="aboutModalLabel">About PlayShree RashiBhavishya</h5>
-          <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body modal-royal-body">
-          <p>
-            <strong>PlayShree RashiBhavishya</strong> is a leading online lottery portal providing real-time live draws, fast results, and fair transparent predictions.
-          </p>
-          <ul class="text-warning">
-            <li>100% Trusted and Verified Draw Results</li>
-            <li>Live Stream Wheel Broadcast Every Draw</li>
-            <li>Instant Prediction Checks &amp; Free Gift Vouchers</li>
-          </ul>
-          <div class="mt-4 p-3 rounded-3 text-center" style="background: rgba(0,0,0,0.5); border: 1.5px solid #25D366;">
-            <p class="text-white mb-2">Need Help or Support?</p>
-            <a href="https://wa.me/9779716360357" target="_blank" class="btn btn-success fw-bold px-4 py-2" style="border-radius: 25px;">
-              💬 Join Us On WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Play Now Modal -->
-  <div class="modal fade" id="playNowModal" tabindex="-1" aria-labelledby="playNowModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content modal-royal-content">
-        <div class="modal-header modal-royal-header">
-          <h5 class="modal-title modal-royal-title" id="playNowModalLabel">Play &amp; Predict Now</h5>
-          <button type="button" class="btn-close modal-royal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body modal-royal-body text-center">
-          <h5 class="text-gold fw-bold mb-3">Choose Your Game:</h5>
-          <div class="d-grid gap-2 mb-4">
-            <a href="daily-result.php" class="btn-royal-claim text-decoration-none">View Daily Results</a>
-            <a href="two-digit-result.php" class="btn-royal-claim text-decoration-none">AB Monthly Result Chart</a>
-            <a href="three-digit-result.php" class="btn-royal-claim text-decoration-none">3 Digit Monthly Chart</a>
-          </div>
-          <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.3);">
-            <p class="mb-1 text-white">For Direct Registration &amp; Enquiries:</p>
-            <a href="https://wa.me/9779716360357" target="_blank" class="text-warning fw-bold fs-5 text-decoration-none">
-              📱 WhatsApp: +977 9716360357
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden schedule slots from PHP -->
-  <?php
-  $schedule_time = [];
-  if ($conn) {
-    $time_slot = $conn->prepare("SELECT time_slot FROM `bhutan_3d_time_master` UNION SELECT time_slot FROM `time_master`");
-    if ($time_slot) {
-      $time_slot->execute();
-      $time_res = $time_slot->get_result()->fetch_all(MYSQLI_ASSOC);
-      foreach ($time_res as $val) {
-        $schedule_time[] = $val['time_slot'];
-      }
-      $time_slot->close();
-    }
-  }
-  ?>
-
   <!-- Core JavaScript Libraries -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Live Clock & Video Streaming Controller -->
+  <!-- Live Clock, Schedule Controller, Video Streaming & AJAX Result Polling -->
   <script>
-    // Live Digital Clock
+    // Live Digital Clock (Asia/Kathmandu timezone)
     function tick() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('en-US', {
-        timeZone: 'Asia/Kathmandu',
+        timeZone: 'Asia/Kolkata',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: true
       });
-      
-      // Split time and AM/PM
+
       const parts = timeStr.split(' ');
       if (parts.length === 2) {
         document.getElementById('timeNow').textContent = parts[0];
@@ -769,7 +608,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
     setInterval(tick, 1000);
     tick();
 
-    // Visitor counter natural increment
+    // Visitor Counter
     let visitorCount = 78643210;
     setInterval(function() {
       if (Math.random() > 0.6) {
@@ -778,7 +617,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
       }
     }, 4000);
 
-    // Prediction Input Boxes Auto-advance
+    // Prediction input boxes auto-advance
     $('.pred-num-box').on('input', function() {
       const val = $(this).val();
       if (val.length === 1) {
@@ -789,7 +628,9 @@ $video_path = $base_url . '/admin/uploads/videos/';
       }
     });
 
-    // Video Player & Stream Controller
+    // =======================================================================
+    // VIDEO PLAYER CONTROLLER & PLAYBACK SAFEGUARDS (Original Logic)
+    // =======================================================================
     const video = document.getElementById('video');
     const playBtn = document.getElementById('playBtn');
     const playOverlay = document.querySelector('.play-overlay');
@@ -830,32 +671,19 @@ $video_path = $base_url . '/admin/uploads/videos/';
       });
     }
 
-    function updateSoundButton() {
-      if (!soundToggleBtn || !video) return;
-      if (video.muted) {
-        $('#soundIcon').text('🔇');
-        $('#soundText').text('Unmute');
-        $(soundToggleBtn).attr('title', 'Click to unmute sound');
-      } else {
-        $('#soundIcon').text('🔊');
-        $('#soundText').text('Mute');
-        $(soundToggleBtn).attr('title', 'Click to mute sound');
+    window.addEventListener('keydown', function(e) {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (['input', 'textarea', 'select'].includes(tag) || (e.target && e.target.isContentEditable)) {
+        return;
       }
-    }
+      if ([' ', 'k', 'K', 'ArrowLeft', 'j', 'J', 'Home', 'MediaPlayPause', 'MediaTrackPrevious'].includes(e.key)) {
+        if (video && video.style.display !== 'none' && !video.paused) {
+          e.preventDefault();
+        }
+      }
+    });
 
-    if (soundToggleBtn) {
-      soundToggleBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (!video) return;
-        video.muted = !video.muted;
-        updateSoundButton();
-      });
-    }
-
-    if (video) {
-      video.addEventListener('volumechange', updateSoundButton);
-    }
-
+   
     let currentSlot = null;
     let activeVideoKey = null;
     let videoRequestInProgress = false;
@@ -872,27 +700,29 @@ $video_path = $base_url . '/admin/uploads/videos/';
         await video.play();
         $('.play-overlay').hide();
         $('#hud').show();
-        updateSoundButton();
       } catch (e) {
-        console.warn('Autoplay error, fallback to muted:', e);
+        console.warn('Playback error, enforcing muted autoplay:', e);
         try {
           video.muted = true;
           await video.play();
           $('.play-overlay').hide();
           $('#hud').show();
-          updateSoundButton();
         } catch (err) {
-          console.error('Autoplay blocked completely:', err);
+          console.error('Playback completely blocked:', err);
           $('.play-overlay').show();
         }
       }
     }
 
+    // =======================================================================
+    // RESULT UPDATES & SCHEDULE LOGIC (Based on get_video & get_all_results)
+    // =======================================================================
     const todayDate = '<?= date('Y-m-d') ?>';
     let resultsRequestInProgress = false;
 
     function refreshResults(force = false) {
       if (!force && document.hidden) return;
+
       if (video && video.style.display !== 'none' && !video.paused && !video.ended) {
         return;
       }
@@ -928,34 +758,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
       });
     }
 
-    $(document).ready(function() {
-      if (activeVideoKey && video) {
-        let offset = parseInt($('#video_start_offset').val(), 10) || 0;
-        if (offset > 0) {
-          maxPlayedTime = offset;
-          if (video.readyState >= 1) {
-            video.currentTime = offset;
-          } else {
-            video.addEventListener('loadedmetadata', function onInitialMeta() {
-              video.currentTime = offset;
-            }, { once: true });
-          }
-        }
-        playActiveVideo();
-      }
-
-      refreshResults(true);
-    });
-
-    $('#search_result').on('submit', function(e) {
-      e.preventDefault();
-      refreshResults(true);
-    });
-
-    $('#date').on('change', function() {
-      refreshResults(true);
-    });
-
+    // Check slot schedule every second locally
     function checkSchedule() {
       const now = new Date();
       const currentTime = now.getHours().toString().padStart(2, '0') + ":" +
@@ -965,15 +768,19 @@ $video_path = $base_url . '/admin/uploads/videos/';
 
       if (currentTime !== currentSlot) {
         currentSlot = currentTime;
+
         if (slots.includes(currentTime)) {
+          // Immediately fetch results and video when scheduled slot arrives
           refreshResults(true);
           fetchVideo();
         }
       }
     }
 
+    // Fetch video and next slot label from get_video.php
     function fetchVideo() {
       if (document.hidden) return;
+
       if (activeVideoKey || (video && video.style.display !== 'none' && !video.paused && !video.ended)) {
         return;
       }
@@ -987,10 +794,9 @@ $video_path = $base_url . '/admin/uploads/videos/';
         dataType: 'JSON',
         success: function(res) {
           if (res.next_label) {
-            const cleanLabel = res.next_label.replace(/(AM|PM)/i, '').trim();
-            const ampmPart = res.next_label.match(/(AM|PM)/i) ? res.next_label.match(/(AM|PM)/i)[0] : 'PM';
-            $('#nextResultTime').text(cleanLabel);
-            $('#nextResultAmpm').text(ampmPart.toUpperCase() === 'PM' ? 'P.M.' : 'A.M.');
+            $('#nextResultTime').text(res.next_label);
+          } else {
+            $('#nextResultTime').text("Tomorrow");
           }
 
           if (res.status && res.data && res.data.length > 0) {
@@ -1009,6 +815,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
             $('#no-video-placeholder').attr('style', 'display: none !important');
             if (video) {
               video.style.display = 'block';
+
               const offset = Math.max(0, parseInt(videoData.start_offset, 10) || 0);
               maxPlayedTime = offset;
               video.addEventListener('loadedmetadata', function onLoaded() {
@@ -1016,7 +823,9 @@ $video_path = $base_url . '/admin/uploads/videos/';
                   video.currentTime = offset;
                 }
                 playActiveVideo();
-              }, { once: true });
+              }, {
+                once: true
+              });
 
               video.src = '<?= $video_path ?>' + videoData.filename;
               video.load();
@@ -1058,6 +867,7 @@ $video_path = $base_url . '/admin/uploads/videos/';
         $('.play-overlay').hide();
         video.style.display = 'none';
         $('#no-video-placeholder').removeAttr('style');
+
         updateVideoStatus();
       });
     }
@@ -1099,12 +909,49 @@ $video_path = $base_url . '/admin/uploads/videos/';
     }
 
     $(document).ready(function() {
+      if (activeVideoKey && video) {
+        let offset = parseInt($('#video_start_offset').val(), 10) || 0;
+        if (offset > 0) {
+          maxPlayedTime = offset;
+          if (video.readyState >= 1) {
+            video.currentTime = offset;
+          } else {
+            video.addEventListener('loadedmetadata', function onInitialMeta() {
+              video.currentTime = offset;
+            }, {
+              once: true
+            });
+          }
+        }
+        playActiveVideo();
+      }
+
+      // Initial results and video check on page load
+      refreshResults(true);
+      fetchVideo();
+
+      // Search form and date selector triggers
+      $('#search_result').on('submit', function(e) {
+        e.preventDefault();
+        refreshResults(true);
+      });
+
+      $('#date').on('change', function() {
+        refreshResults(true);
+      });
+
+      // Pure local clock schedule checker
       setInterval(checkSchedule, 1000);
+
+      // Poll for new live video every 10 seconds
       setInterval(fetchVideo, 10000);
+
+      // Poll results every 30 seconds
       setInterval(function() {
         refreshResults(false);
       }, 30000);
 
+      // Pause requests when tab is inactive; immediately refresh on tab return
       document.addEventListener('visibilitychange', function() {
         if (!document.hidden) {
           fetchVideo();

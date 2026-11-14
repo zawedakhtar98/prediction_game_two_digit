@@ -1,7 +1,7 @@
 
 <?php 
-    require_once('connection.php');
-    $date = $_POST['date'];
+    require_once('../connection.php');
+    $date = isset($_POST['date']) ? normalizeDate($_POST['date']) : date('Y-m-d');
     $sql = 'SELECT * FROM evaluate_result where date(created_at)=? ORDER BY created_at DESC, times DESC;';
     $stmt = $conn->prepare($sql);
     $stmt->bind_param('s',$date);

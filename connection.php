@@ -1,6 +1,6 @@
 <?php
-// date_default_timezone_set('Asia/Kolkata');
-date_default_timezone_set('Asia/Kathmandu');
+date_default_timezone_set('Asia/Kolkata');
+// date_default_timezone_set('Asia/Kathmandu');
 // Define database connection constants
 require_once('config.php');
 
@@ -38,7 +38,7 @@ else if (ENV === 'stage') {
 mysqli_report(MYSQLI_REPORT_OFF);
 try {
   $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
-  $conn->query("SET time_zone = '+05:45'");
+  // $conn->query("SET time_zone = '+05:45'");
 } catch (Throwable $e) {
   $conn = false;
 }
@@ -50,9 +50,10 @@ $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
 $base_url = $protocol . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']);
 
 if (!function_exists('normalizeDate')) {
-    function normalizeDate($date) {
-        if (empty($date)) return date('Y-m-d');
-        $d = DateTime::createFromFormat('Y-m-d', $date);
-        return ($d && $d->format('Y-m-d') === $date) ? $date : date('Y-m-d');
-    }
+  function normalizeDate($date)
+  {
+    if (empty($date)) return date('Y-m-d');
+    $d = DateTime::createFromFormat('Y-m-d', $date);
+    return ($d && $d->format('Y-m-d') === $date) ? $date : date('Y-m-d');
+  }
 }

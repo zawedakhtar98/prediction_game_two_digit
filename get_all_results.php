@@ -126,47 +126,9 @@ try {
                     <thead>
                         <tr>
                             <th class="cell-head-time">TIME</th>
-                            <th class="theme-col-pink th-col-head">
-                                <div class="th-time-val">05:00</div>
-                                <div class="th-time-ampm">PM</div>
-                            </th>
-                            <th class="theme-col-green th-col-head">
-                                <div class="th-time-val">04:45</div>
-                                <div class="th-time-ampm">PM</div>
-                            </th>
-                            <th class="theme-col-blue th-col-head">
-                                <div class="th-time-val">04:30</div>
-                                <div class="th-time-ampm">PM</div>
-                            </th>
-                            <th class="theme-col-purple th-col-head">
-                                <div class="th-time-val">04:15</div>
-                                <div class="th-time-ampm">PM</div>
-                            </th>
+                            <th colspan="7" class="text-center py-4 text-warning fw-bold fs-5">No result available!</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="row-a">
-                            <th class="cell-label-row">A</th>
-                            <td class="theme-col-pink td-col-cell"><span class="td-digit-num">5</span></td>
-                            <td class="theme-col-green td-col-cell"><span class="td-digit-num">5</span></td>
-                            <td class="theme-col-blue td-col-cell"><span class="td-digit-num">6</span></td>
-                            <td class="theme-col-purple td-col-cell"><span class="td-digit-num">8</span></td>
-                        </tr>
-                        <tr class="row-b">
-                            <th class="cell-label-row">B</th>
-                            <td class="theme-col-pink td-col-cell"><span class="td-digit-num">9</span></td>
-                            <td class="theme-col-green td-col-cell"><span class="td-digit-num">8</span></td>
-                            <td class="theme-col-blue td-col-cell"><span class="td-digit-num">0</span></td>
-                            <td class="theme-col-purple td-col-cell"><span class="td-digit-num">3</span></td>
-                        </tr>
-                        <tr class="row-jodi">
-                            <th class="cell-label-jodi">JODI</th>
-                            <td class="theme-col-pink td-col-cell"><span class="td-jodi-num">59</span></td>
-                            <td class="theme-col-green td-col-cell"><span class="td-jodi-num">58</span></td>
-                            <td class="theme-col-blue td-col-cell"><span class="td-jodi-num">60</span></td>
-                            <td class="theme-col-purple td-col-cell"><span class="td-jodi-num">83</span></td>
-                        </tr>
-                    </tbody>
                 </table>
             </div>
         </div>
