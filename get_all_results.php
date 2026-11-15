@@ -31,19 +31,16 @@ try {
                   AND (
                       twr.slot_date < CURDATE() 
                       OR (
-                          (
-                              tm.time_slot <= CURTIME()
-                              AND NOT EXISTS (
-                                  SELECT 1 FROM videos v 
-                                  WHERE v.play_time = tm.time_slot 
-                                    AND DATE(v.created_at) = twr.slot_date 
-                                    AND v.filename IS NOT NULL AND v.filename != "" 
-                                    AND v.live = 0
-                              )
+                          tm.time_slot <= CURTIME()
+                          AND NOT EXISTS (
+                              SELECT 1 FROM videos v 
+                              WHERE v.play_time = tm.time_slot 
+                                AND DATE(v.created_at) = twr.slot_date 
+                                AND v.filename IS NOT NULL AND v.filename != "" 
+                                AND v.live = 0
                           )
-                          OR DATE_FORMAT(CURTIME(), "%H:%i:00") > tm.time_slot
-                          OR (DATE_FORMAT(CURTIME(), "%H:%i:00") = tm.time_slot AND SECOND(CURTIME()) >= 45)
                       )
+                      OR CURTIME() >= ADDTIME(tm.time_slot, "00:00:45")
                   )
                   AND tm.time_slot BETWEEN "09:00:00" AND "21:00:00"
                   AND twr.result_no IS NOT NULL AND twr.result_no != ""

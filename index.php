@@ -131,8 +131,7 @@ if ($conn) {
                                   AND v.live = 0
                             )                            
                         )
-                        OR DATE_FORMAT(CURTIME(), "%H:%i:00") > tm.time_slot
-                        OR (DATE_FORMAT(CURTIME(), "%H:%i:00") = tm.time_slot AND SECOND(CURTIME()) >= 45)
+                OR CURTIME() >= ADDTIME(tm.time_slot, "00:00:45")
                     )
                 )
                 AND tm.time_slot BETWEEN "09:00:00" AND "21:00:00"
@@ -361,7 +360,7 @@ if ($conn) {
                     <thead>
                       <tr>
                         <th class="cell-head-time">TIME</th>
-                        <th colspan="7" class="text-center py-4 text-warning fw-bold fs-5">No result available!</th>
+                        <th colspan="7" class="text-center py-4 text-warning fw-bold fs-2">No result available!</th>
                       </tr>
                     </thead>
                   </table>
@@ -410,7 +409,7 @@ if ($conn) {
               </div>
 
               <!-- HUD overlay -->
-              <div class="hud" id="hud"  style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
+              <div class="hud" id="hud">
                 <div class="hud-inner">
                   <div class="top-bar">
                     <div class="badge-live">

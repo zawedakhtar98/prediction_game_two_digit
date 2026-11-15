@@ -37,16 +37,7 @@
   <div class="login-card">
     <div class="login-header">
       <div class="login-crown">
-        <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6 46H58V40H6V46Z" fill="url(#crownGrad)" stroke="#f59e0b" stroke-width="1.2"/>
-          <path d="M4 36L10 14L22 28L32 6L42 28L54 14L60 36H4Z" fill="url(#crownGrad)" stroke="#f59e0b" stroke-width="1.2"/>
-          <circle cx="10" cy="12" r="3" fill="#ffffff"/>
-          <circle cx="32" cy="5" r="3.5" fill="#ffffff"/>
-          <circle cx="54" cy="12" r="3.5" fill="#ffffff"/>
-          <circle cx="20" cy="43" r="2" fill="#ef4444"/>
-          <circle cx="32" cy="43" r="2" fill="#0ea5e9"/>
-          <circle cx="44" cy="43" r="2" fill="#ef4444"/>
-        </svg>
+        <img src="../images/crown.png" alt="login header" class="img-fluid" srcset="">
       </div>
       <h3>Play<span style="color: var(--admin-accent);">Shree</span></h3>
       <div style="font-size: 12px; color: var(--admin-text-muted); font-weight: 600; letter-spacing: 0.5px;">RashiBhavishya</div>
