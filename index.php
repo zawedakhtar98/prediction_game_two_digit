@@ -165,7 +165,7 @@ if ($conn) {
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=1200, user-scalable=yes" />
   <title>PlayShree RashiBhavishya - Official Lottery | Play • Predict • Win</title>
   <meta name="description" content="PlayShree RashiBhavishya Official Lottery Game. Play, Predict & Win big prizes daily.">
   <meta name="keywords" content="PlayShree RashiBhavishya, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
@@ -205,7 +205,7 @@ if ($conn) {
         <!-- ================================================================
              LEFT SIDEBAR COLUMN (~25% width)
              ================================================================ -->
-        <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col order-2 order-md-1">
+        <aside class="col-3 royal-sidebar-col">
 
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
@@ -292,7 +292,7 @@ if ($conn) {
         <!-- ================================================================
              RIGHT MAIN CONTENT COLUMN (~75% width)
              ================================================================ -->
-        <section class="col-lg-9 col-md-8 col-12 royal-content-col order-1 order-md-2">
+        <section class="col-9 royal-content-col">
 
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
@@ -926,11 +926,6 @@ if ($conn) {
       const handIcon = document.getElementById('bannerHandIcon');
       const subtitle = document.getElementById('bannerSubtitle');
       if (firstCol && handIcon && subtitle) {
-        if (window.innerWidth <= 576) {
-          handIcon.style.marginLeft = '0px';
-          subtitle.style.justifyContent = 'center';
-          return;
-        }
         const colRect = firstCol.getBoundingClientRect();
         const subRect = subtitle.getBoundingClientRect();
         if (colRect.width > 0 && subRect.width > 0) {

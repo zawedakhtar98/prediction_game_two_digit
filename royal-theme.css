@@ -24,15 +24,18 @@ body.royal-body {
   color: #ffffff;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
+  min-width: 1200px;
 }
 
 /* App Wrapper */
 .royal-app-container {
-  max-width: 1201px;
+  width: 1200px;
+  max-width: 1200px;
+  min-width: 1200px;
   margin: 0 auto;
   padding: 12px 14px 40px;
   position: relative;
+  z-index: 1;
 }
 
 /* ==========================================================================
@@ -649,44 +652,6 @@ body.royal-body {
   }
 }
 
-@media (max-width: 768px) {
-  .banner-headline {
-    font-size: 15px;
-  }
-
-  .banner-subtitle {
-    font-size: 10px;
-    padding: 6px 14px;
-    font-weight: 400;
-  }
-
-  .banner-hand-icon {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 576px) {
-  .banner-headline {
-    font-size: 13.5px;
-  }
-
-  .banner-subtitle {
-    font-size: 10px;
-    padding: 6px 12px;
-    font-weight: 500;
-    justify-content: center !important;
-    white-space: normal;
-    text-align: center;
-  }
-
-  .banner-hand-icon {
-    margin-left: 0 !important;
-  }
-
-  .banner-subtitle-text {
-    white-space: normal;
-  }
-}
 
 /* 2. Results / Time Table */
 .results-table-frame {
@@ -937,7 +902,7 @@ body.royal-body {
 .stream-screen-container video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: unset !important;
 }
 
 /* ==========================================================================
@@ -957,7 +922,7 @@ body.royal-body {
 .broadcast-wheel-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   display: block;
   animation: wheelAmbientZoom 9s ease-in-out infinite alternate;
 }
@@ -966,6 +931,7 @@ body.royal-body {
   0% {
     transform: scale(1);
   }
+
   100% {
     transform: scale(1.03);
   }
@@ -1001,10 +967,13 @@ body.royal-body {
 }
 
 @keyframes standbyDotBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.35;
     transform: scale(0.85);
@@ -1084,6 +1053,7 @@ body.royal-body {
     opacity: 0.95;
     box-shadow: 0 0 10px rgba(255, 215, 0, 0.9);
   }
+
   100% {
     transform: scale(1.85);
     opacity: 0;
@@ -1128,6 +1098,7 @@ body.royal-body {
   0% {
     background-position: 0% center;
   }
+
   100% {
     background-position: 200% center;
   }
@@ -1176,10 +1147,13 @@ body.royal-body {
 }
 
 @keyframes sparkleTwinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(0.2) rotate(0deg);
     opacity: 0.15;
   }
+
   50% {
     transform: scale(1.25) rotate(45deg);
     opacity: 1;
@@ -1305,9 +1279,11 @@ body.royal-body {
 .ajanta-led-clock {
   position: relative;
   top: -10px;
-  right: -14px;
+  right: -13px;
+  margin-left: auto;
+  flex-shrink: 0;
   width: 165px;
-  padding: 8px 12px 7px 12px;
+  padding: 7px 11px 6px 11px;
   background: #08080a;
   border: 2px solid #282a32;
   border-radius: 12px;
@@ -1339,6 +1315,7 @@ body.royal-body {
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 /* Left AM/PM Column */
@@ -1462,6 +1439,7 @@ body.royal-body {
   justify-content: space-between;
   line-height: 1;
   padding: 0 1px;
+  white-space: nowrap;
 }
 
 .led-date-group {
@@ -1509,75 +1487,314 @@ body.royal-body {
   text-shadow: 0 0 6px #ff151f, 0 0 12px rgba(255, 21, 31, 0.6);
 }
 
-/* Tablet & Mobile Responsiveness */
-@media (max-width: 768px) {
+/* ==========================================================================
+   AJANTA DIGITAL LED CLOCK & LIVE BADGE RESPONSIVE STYLES
+   ========================================================================== */
+
+/* Tablet & Small Desktop (max-width: 991px) */
+@media (max-width: 991px) {
   .ajanta-led-clock {
-    width: 170px;
-    padding: 6px 8px 5px 8px;
+    width: 145px;
+    padding: 5px 9px 5px 9px;
+    border-radius: 10px;
+    top: -8px;
+    right: -10px;
   }
 
   .led-digit-huge {
-    font-size: 34px;
+    font-size: 22px;
   }
 
   .led-colon {
-    font-size: 26px;
-  }
-
-  .led-digit-sm {
-    font-size: 14px;
-  }
-
-  .led-date-dot,
-  .led-sec-dash {
-    font-size: 13px;
+    font-size: 19px;
   }
 
   .led-ampm {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .led-brand-name {
     font-size: 11px;
   }
 
-  .badge-live {
-    padding: 5px 11px !important;
-    font-size: 12px !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .ajanta-led-clock {
-    width: 145px;
-    padding: 5px 6px;
-  }
-
-  .led-digit-huge {
-    font-size: 26px;
-  }
-
-  .led-colon {
-    font-size: 20px;
+  .led-brand-quartz {
+    font-size: 5.5px;
   }
 
   .led-digit-sm {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .led-date-dot,
   .led-sec-dash {
-    font-size: 11px;
+    font-size: 12.5px;
+  }
+
+  .badge-live {
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Mobile Devices & Phablets (max-width: 767px) */
+@media (max-width: 767px) {
+  .hud-inner {
+    padding: 8px 10px !important;
+  }
+
+  .top-bar {
+    gap: 8px !important;
+  }
+
+  .ajanta-led-clock {
+    width: 100px;
+    padding: 4px 7px 4px 7px;
+    border-radius: 9px;
+    border-width: 1.5px;
+    top: -5px;
+    right: -6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .led-upper-row {
+    gap: 4px;
+    margin-bottom: 1px;
+  }
+
+  .led-digit-huge {
+    font-size: 19px;
+    letter-spacing: 0.5px;
+  }
+
+  .led-colon-wrap {
     margin: 0 1px;
+  }
+
+  .led-colon {
+    font-size: 16px;
+  }
+
+  .led-ampm {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .led-divider-bar {
+    gap: 5px;
+    margin: 2px 0 3px 0;
+  }
+
+  .led-divider-line {
+    height: 1.2px;
+  }
+
+  .led-brand-name {
+    font-size: 10px;
+  }
+
+  .led-brand-name sup {
+    font-size: 5px;
+    top: -3px;
+  }
+
+  .led-brand-quartz {
+    font-size: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .led-digit-sm {
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .led-date-dot {
+    font-size: 10.5px;
+    margin: 0 0.5px;
+  }
+
+  .led-sec-dash {
+    font-size: 10px;
+    margin: 0 2px;
+  }
+
+  .badge-live {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    gap: 6px !important;
+  }
+
+  .badge-live .dot {
+    width: 8px !important;
+    height: 8px !important;
+  }
+}
+
+/* Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .hud-inner {
+    padding: 6px 8px !important;
+  }
+
+  .ajanta-led-clock {
+    width: 100px;
+    padding: 2px 9px 3px 12px;
+    border-radius: 8px;
+    border-width: 1.2px;
+  }
+
+  .led-upper-row {
+    gap: 3px;
+  }
+
+  .led-digit-huge {
+    font-size: 14.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .led-colon-wrap {
+    margin: 0 1px;
+  }
+
+  .led-colon {
+    font-size: 14px;
   }
 
   .led-ampm {
     font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .led-divider-bar {
+    gap: 4px;
+    margin: 1.5px 0 2px 0;
+  }
+
+  .led-divider-line {
+    height: 1px;
+  }
+
+  .led-brand-name {
+    font-size: 9px;
+  }
+
+  .led-brand-name sup {
+    font-size: 4px;
+    top: -2px;
+  }
+
+  .led-brand-quartz {
+    font-size: 4.5px;
+    letter-spacing: 0.4px;
+  }
+
+  .led-digit-sm {
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .led-date-dot {
+    font-size: 9px;
+    margin: 0 0.5px;
+  }
+
+  .led-sec-dash {
+    font-size: 8.5px;
+    margin: 0 1.5px;
   }
 
   .badge-live {
-    padding: 4px 9px !important;
-    font-size: 11px !important;
+    padding: 3.5px 8px !important;
+    font-size: 10px !important;
+    gap: 5px !important;
+  }
+
+  .badge-live .dot {
+    width: 7px !important;
+    height: 7px !important;
+  }
+}
+
+/* Extra-Small Mobile Screens (max-width: 380px) */
+@media (max-width: 380px) {
+  .hud-inner {
+    padding: 5px 6px !important;
+  }
+
+  .ajanta-led-clock {
+    width: 98px;
+    padding: 2.5px 5px 2.5px 5px;
+    border-radius: 7px;
+    border-width: 1px;
+  }
+
+  .led-upper-row {
+    gap: 2.5px;
+  }
+
+  .led-digit-huge {
+    font-size: 14.5px;
+    letter-spacing: 0.2px;
+  }
+
+  .led-colon-wrap {
+    margin: 0 0.5px;
+  }
+
+  .led-colon {
+    font-size: 12.5px;
+  }
+
+  .led-ampm {
+    font-size: 7.5px;
+    letter-spacing: 0.2px;
+  }
+
+  .led-divider-bar {
+    gap: 3px;
+    margin: 1px 0 2px 0;
+  }
+
+  .led-divider-line {
+    height: 1px;
+  }
+
+  .led-brand-name {
+    font-size: 8px;
+  }
+
+  .led-brand-name sup {
+    font-size: 3.5px;
+  }
+
+  .led-brand-quartz {
+    font-size: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .led-digit-sm {
+    font-size: 9px;
+    letter-spacing: 0.2px;
+  }
+
+  .led-date-dot {
+    font-size: 8px;
+    margin: 0;
+  }
+
+  .led-sec-dash {
+    font-size: 7.5px;
+    margin: 0 1px;
+  }
+
+  .badge-live {
+    padding: 2.5px 7px !important;
+    font-size: 9px !important;
+    gap: 4px !important;
+  }
+
+  .badge-live .dot {
+    width: 6px !important;
+    height: 6px !important;
   }
 }
 
@@ -2313,759 +2530,4 @@ body.royal-body {
   z-index: 3;
   background: #040a1d !important;
   box-shadow: 2px 0 6px rgba(0, 0, 0, 0.7);
-}
-
-/* --- TABLETS & SMALL LAPTOPS (max-width: 991px) --- */
-@media (max-width: 991px) {
-  .royal-app-container {
-    max-width: 100%;
-    padding: 10px 12px 35px;
-  }
-
-  .brand-title {
-    font-size: 24px;
-  }
-
-  .brand-crown-icon {
-    width: 80px;
-    height: auto;
-  }
-
-  .header-slogan-wrap {
-    font-size: 18px;
-  }
-
-  .stream-screen-container {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-/* --- SMARTPHONES & TABLET PORTRAIT (max-width: 767px) --- */
-@media (max-width: 767px) {
-  body.royal-body {
-    overflow-x: hidden;
-  }
-
-  .royal-app-container {
-    padding: 8px 8px 30px;
-  }
-
-  /* Header scaling */
-  .royal-header {
-    padding: 8px 10px 10px;
-    margin-bottom: 6px;
-  }
-
-  .header-corner-flourish {
-    width: 50px;
-    height: 50px;
-  }
-
-  .royal-header-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 6px;
-  }
-
-  .royal-brand-wrap {
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .brand-crown-icon {
-    width: 75px;
-    height: auto;
-  }
-
-  .brand-title {
-    font-size: clamp(17px, 5vw, 24px);
-    letter-spacing: -0.3px;
-  }
-
-  .brand-subtitle {
-    font-size: 10.5px;
-    letter-spacing: 3px;
-  }
-
-  .header-slogan-wrap {
-    text-align: center;
-    padding-right: 0;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    line-height: 1;
-    margin-top: 2px;
-  }
-
-  .header-slogan-wrap>div {
-    display: inline-block;
-  }
-
-  .header-slogan-wrap>div:nth-child(2) {
-    font-size: 17px !important;
-    padding-right: 0 !important;
-  }
-
-  /* Navigation Bar */
-  .royal-nav-bar {
-    flex-direction: column;
-    padding: 8px 10px;
-    border-radius: 12px;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .nav-links-group {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .royal-nav-link {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    padding: 6px 8px;
-  }
-
-  .nav-tools-group {
-    width: 100%;
-  }
-
-  .nav-tools-group form {
-    width: 100%;
-    display: flex;
-    gap: 6px;
-  }
-
-  .royal-date-input {
-    flex: 1;
-    font-size: 12px;
-    padding: 5px 8px;
-    min-width: 0;
-  }
-
-  .royal-search-btn {
-    font-size: 12px;
-    padding: 5px 14px;
-    white-space: nowrap;
-  }
-
-  /* Live Broadcast Frame: Ensure natural 16:9 on all screens */
-  .live-broadcast-frame {
-    border-radius: 14px;
-    padding: 6px;
-    margin-top: 6px;
-  }
-
-  .stream-screen-container {
-    border-radius: 12px;
-    min-height: unset !important;
-    aspect-ratio: 16 / 9;
-  }
-
-  .hud-inner {
-    padding: 8px 10px !important;
-  }
-
-  /* Standby Non-Video Panel scaling on mobile */
-  .standby-play-circle {
-    width: 58px;
-    height: 58px;
-  }
-  .standby-play-triangle {
-    width: 24px;
-    height: 24px;
-  }
-  .standby-ticker-pill {
-    bottom: 12px;
-    padding: 6px 16px;
-  }
-  .ticker-text-shimmer {
-    font-size: 11px;
-    letter-spacing: 0.4px;
-  }
-  .standby-live-badge {
-    top: 10px;
-    left: 10px;
-    padding: 4px 10px;
-  }
-  .standby-live-text {
-    font-size: 11px;
-  }
-  .standby-sparkle {
-    font-size: 18px;
-  }
-
-  /* Sidebar items when stacked on mobile */
-  .royal-sidebar-col {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-  }
-
-  .sidebar-seal-card {
-    padding: 10px 8px 8px;
-    border-radius: 14px;
-  }
-
-  .seal-img-wrap {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 4px;
-  }
-
-  .seal-brand-title {
-    font-size: 15px;
-  }
-
-  .seal-brand-sub {
-    font-size: 14px;
-  }
-
-  .seal-brand-domain {
-    font-size: 10px;
-  }
-
-  .seal-official-text {
-    font-size: 8px;
-  }
-
-  /* 3 Pills in 1 compact horizontal row on mobile */
-  .sidebar-pills-wrap {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .royal-pill-widget {
-    padding: 6px 6px;
-    gap: 5px;
-    justify-content: center;
-    border-radius: 20px;
-  }
-
-  .pill-icon-circle {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-  }
-
-  .pill-time-main,
-  .pill-date-text {
-    font-size: 11px;
-    font-weight: 800;
-  }
-
-  .pill-ampm-sub {
-    font-size: 8.5px;
-  }
-
-  /* Promo & Claim blocks compact */
-  .free-gift-promo-block {
-    padding: 10px;
-    border-radius: 14px;
-  }
-
-  .coins-promo-img-wrap {
-    width: 100%;
-    height: auto;
-  }
-
-  .gift-gold-text1,
-  .gift-gold-text2 {
-    font-size: 14px;
-  }
-
-  .gift-white-text {
-    font-size: 11px;
-  }
-
-  .gift-box-claim-section {
-    padding: 10px;
-    border-radius: 14px;
-  }
-
-  .gift-box-img-wrap {
-    width: 100%;
-    height: auto;
-  }
-
-  .btn-royal-claim,
-  .btn-royal-about {
-    padding: 8px 16px;
-    font-size: 13.5px;
-    border-radius: 25px;
-  }
-
-  /* Results Table */
-  .royal-results-table th,
-  .royal-results-table td {
-    padding: 6px 3px;
-  }
-
-  .th-time-val {
-    font-size: 14px;
-  }
-
-  .th-time-ampm {
-    font-size: 10px;
-  }
-
-  .td-digit-num {
-    font-size: 18px;
-  }
-
-  .td-jodi-num {
-    font-size: 20px;
-  }
-
-  /* Action Buttons */
-  .action-buttons-row {
-    gap: 8px;
-    margin-top: 6px;
-  }
-
-  .btn-royal-gold-action {
-    padding: 9px 12px;
-    font-size: 13.5px;
-    border-radius: 25px;
-  }
-
-  .action-icon {
-    font-size: 16px;
-  }
-
-  /* Footer */
-  .footer-pill-bar {
-    justify-content: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 25px;
-  }
-
-  .footer-item {
-    font-size: 11.5px;
-  }
-
-  .footer-play-now-btn {
-    font-size: 12px;
-    padding: 5px 12px;
-  }
-}
-
-/* --- MOBILE PORTRAIT (max-width: 576px) --- */
-@media (max-width: 576px) {
-
-  /* Prediction Banner */
-  .prediction-banner-card {
-    padding: 8px 8px 10px;
-    border-radius: 14px;
-  }
-
-  .banner-headline {
-    font-size: 12.5px;
-    padding: 4px 8px;
-  }
-
-  .banner-subtitle {
-    font-size: 10.5px;
-    padding: 6px 40px;
-    justify-content: center !important;
-    white-space: normal;
-    text-align: center;
-    border-radius: 20px;
-  }
-
-  .banner-hand-icon {
-    font-size: 14px;
-    margin-left: 0 !important;
-    padding-right: 4px !important;
-  }
-
-  .banner-subtitle-text {
-    white-space: normal;
-    font-weight: 500;
-    font-size: 10px;
-  }
-
-  /* Results Table Cells */
-  .royal-results-table th,
-  .royal-results-table td {
-    padding: 5px 2px;
-  }
-
-  .cell-head-time {
-    font-size: 13px;
-    min-width: 44px;
-    width: 44px;
-  }
-
-  .cell-label-row,
-  .cell-label-jodi {
-    font-size: 16px;
-    min-width: 44px;
-    width: 44px;
-  }
-
-  .th-col-head {
-    min-width: 48px;
-  }
-
-  .th-time-val {
-    font-size: 12.5px;
-  }
-
-  .th-time-ampm {
-    font-size: 9px;
-  }
-
-  .td-digit-num {
-    font-size: 16px;
-  }
-
-  .td-jodi-num {
-    font-size: 17px;
-  }
-
-  /* Action Buttons */
-  .btn-royal-gold-action {
-    padding: 8px 10px;
-    font-size: 12.5px;
-    gap: 4px;
-  }
-
-  .action-icon {
-    font-size: 14px;
-  }
-
-  /* Prediction Lucky Number Card */
-  .prediction-box-card {
-    padding: 10px 8px;
-    border-radius: 14px;
-    margin-top: 8px;
-  }
-
-  .prediction-card-header {
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-
-  .swastik-red {
-    font-size: 16px;
-  }
-
-  .lotus-flower-icon {
-    font-size: 15px;
-  }
-
-  .pred-dash-line {
-    max-width: 18px;
-  }
-
-  .prediction-card-title {
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-
-  .prediction-inner-row {
-    flex-direction: column;
-    gap: 8px;
-    align-items: stretch;
-  }
-
-  .prediction-inputs-side {
-    min-width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .pred-row-item {
-    gap: 10px;
-  }
-
-  .circle-badge-letter {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-  }
-
-  .pred-boxes-pair {
-    gap: 6px;
-  }
-
-  .pred-num-box {
-    width: 38px;
-    height: 36px;
-    font-size: 18px;
-  }
-
-  .prediction-plaque-side {
-    min-width: 100%;
-  }
-
-  .golden-om-plaque {
-    justify-content: center;
-    padding: 8px 10px;
-    gap: 8px;
-    border-radius: 12px;
-  }
-
-  .plaque-om-symbol-wrap {
-    width: 44px;
-    height: 44px;
-  }
-
-  .om-symbol-char {
-    font-size: 24px;
-  }
-
-  .plaque-title {
-    font-size: 13.5px;
-  }
-
-  .plaque-subtitle {
-    font-size: 12px;
-  }
-
-  .plaque-lottery-tag {
-    font-size: 7.5px;
-  }
-
-  /* Daily Result Table (daily-result.php) */
-  .royal-daily-table thead th {
-    padding: 8px 3px;
-    font-size: 12px;
-  }
-
-  .royal-daily-table thead th.th-daily-a,
-  .royal-daily-table thead th.th-daily-b,
-  .royal-daily-table thead th.th-daily-jodi {
-    font-size: 14px;
-  }
-
-  .royal-daily-table tbody td {
-    padding: 7px 2px;
-  }
-
-  .daily-time-pill {
-    padding: 3px 6px;
-    font-size: 10.5px;
-    gap: 3px;
-  }
-
-  .daily-badge-a,
-  .daily-badge-b {
-    width: 30px;
-    height: 30px;
-    font-size: 15px;
-    border-radius: 6px;
-  }
-
-  .daily-badge-jodi {
-    min-width: 44px;
-    height: 30px;
-    font-size: 15px;
-    padding: 0 6px;
-    border-radius: 6px;
-    letter-spacing: 0.5px;
-  }
-
-  /* Monthly Matrix Table (shubhank.php) */
-  .royal-matrix-table thead th.th-time-fixed,
-  .royal-matrix-table tbody td.td-time-fixed {
-    min-width: 90px;
-    width: 90px;
-    font-size: 11px;
-    padding: 4px 6px;
-  }
-
-  .royal-matrix-table thead th:not(.th-time-fixed) {
-    min-width: 28px;
-    font-size: 11px;
-    padding: 4px 2px;
-  }
-
-  .matrix-pill {
-    min-width: 22px;
-    padding: 1px 3px;
-    font-size: 11px;
-  }
-
-  /* Filter Cards */
-  .royal-filter-card {
-    padding: 12px 10px;
-    border-radius: 14px;
-    margin-bottom: 12px;
-  }
-
-  .royal-section-title {
-    font-size: 19px;
-  }
-
-  .royal-section-sub {
-    font-size: 11.5px;
-  }
-
-  /* Modals */
-  .modal-dialog {
-    margin: 8px;
-  }
-
-  .modal-royal-content {
-    border-radius: 14px;
-  }
-
-  .modal-royal-header {
-    padding: 10px 14px;
-  }
-
-  .modal-royal-title {
-    font-size: 16px;
-  }
-
-  .modal-royal-body {
-    padding: 12px 10px;
-    font-size: 13px;
-  }
-}
-
-/* --- EXTRA-SMALL PHONES (max-width: 420px) --- */
-@media (max-width: 420px) {
-  .brand-title {
-    font-size: 16px;
-  }
-
-  .brand-crown-icon {
-    width: 70px;
-    height: auto;
-  }
-
-  .sidebar-pills-wrap {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-  }
-
-  .royal-pill-widget {
-    padding: 4px 3px;
-    gap: 3px;
-  }
-
-  .pill-icon-circle {
-    width: 18px;
-    height: 18px;
-    font-size: 10px;
-  }
-
-  .pill-time-main,
-  .pill-date-text {
-    font-size: 9.5px;
-  }
-
-  .pill-ampm-sub {
-    font-size: 7.5px;
-  }
-
-  /* Ajanta Clock micro-sizing */
-  .ajanta-led-clock {
-    width: 130px !important;
-    padding: 3px 5px !important;
-  }
-
-  .led-digit-huge {
-    font-size: 22px !important;
-  }
-
-  .led-colon {
-    font-size: 17px !important;
-  }
-
-  .led-digit-sm {
-    font-size: 10px !important;
-  }
-
-  .led-date-dot,
-  .led-sec-dash {
-    font-size: 9px !important;
-    margin: 0 1px !important;
-  }
-
-  .led-ampm {
-    font-size: 8px !important;
-  }
-
-  .badge-live {
-    padding: 3px 6px !important;
-    font-size: 9.5px !important;
-    gap: 4px !important;
-  }
-
-  .badge-live .dot {
-    width: 6px !important;
-    height: 6px !important;
-  }
-
-  /* Standby Non-Video Panel micro-sizing */
-  .standby-play-circle {
-    width: 48px;
-    height: 48px;
-  }
-
-  .standby-play-triangle {
-    width: 20px;
-    height: 20px;
-  }
-
-  .standby-ticker-pill {
-    bottom: 8px;
-    padding: 4px 12px;
-    max-width: 95%;
-  }
-
-  .ticker-text-shimmer {
-    font-size: 9.5px;
-    letter-spacing: 0.3px;
-  }
-
-  .standby-live-badge {
-    top: 8px;
-    left: 8px;
-    padding: 3px 8px;
-    gap: 5px;
-  }
-
-  .standby-live-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  .standby-live-text {
-    font-size: 9.5px;
-    letter-spacing: 0.8px;
-  }
-
-  .standby-sparkle {
-    font-size: 15px;
-  }
-
-  /* Action Buttons */
-  .btn-royal-gold-action {
-    font-size: 11.5px;
-    padding: 7px 8px;
-  }
-
-  /* Footer */
-  .footer-pill-bar {
-    padding: 8px 8px;
-    gap: 6px;
-  }
-
-  .footer-item {
-    font-size: 10px;
-  }
 }

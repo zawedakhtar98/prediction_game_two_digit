@@ -39,16 +39,7 @@ $admin_user = $_SESSION['username'] ?? 'Administrator';
 
       <a href="game.php" class="text-decoration-none">
         <div class="sidebar-crown-icon">
-          <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 46H58V40H6V46Z" fill="url(#crownGrad)" stroke="#f59e0b" stroke-width="1.2"/>
-            <path d="M4 36L10 14L22 28L32 6L42 28L54 14L60 36H4Z" fill="url(#crownGrad)" stroke="#f59e0b" stroke-width="1.2"/>
-            <circle cx="10" cy="12" r="3" fill="#ffffff"/>
-            <circle cx="32" cy="5" r="3.5" fill="#ffffff"/>
-            <circle cx="54" cy="12" r="3" fill="#ffffff"/>
-            <circle cx="20" cy="43" r="2" fill="#ef4444"/>
-            <circle cx="32" cy="43" r="2" fill="#0ea5e9"/>
-            <circle cx="44" cy="43" r="2" fill="#ef4444"/>
-          </svg>
+          <img src="../images/crown.png" class="img-fluid" alt="" srcset="">
         </div>
         <div class="sidebar-brand-name">
           <span class="sidebar-brand-play">Play</span><span class="sidebar-brand-rashi">Shree</span>
