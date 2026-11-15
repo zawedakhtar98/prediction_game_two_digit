@@ -103,7 +103,7 @@ if ($conn) {
       <!-- Month & Year Filter Card -->
       <div class="royal-filter-card">
 
-        <form method="GET" action="two-digit-result.php" class="row g-3 align-items-end justify-content-center">
+        <form method="GET" action="shubhank.php" class="row g-3 align-items-end justify-content-center">
           <div class="col-md-4 col-sm-6">
             <label class="royal-form-label mb-1">
               <span>📅</span> Select Year

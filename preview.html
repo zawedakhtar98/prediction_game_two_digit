@@ -137,7 +137,7 @@
         <!-- ================================================================
              LEFT SIDEBAR COLUMN (~25% width)
              ================================================================ -->
-        <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col">
+        <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col order-2 order-md-1">
           
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
@@ -224,7 +224,7 @@
         <!-- ================================================================
              RIGHT MAIN CONTENT COLUMN (~75% width)
              ================================================================ -->
-        <section class="col-lg-9 col-md-8 col-12 royal-content-col">
+        <section class="col-lg-9 col-md-8 col-12 royal-content-col order-1 order-md-2">
           
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
@@ -342,6 +342,35 @@
               <!-- Default Wheel Backdrop Placeholder -->
               <div id="no-video-placeholder" class="broadcast-placeholder-wrap" style="">
                 <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="broadcast-wheel-image">
+
+                <!-- Standby LIVE Badge (Top Left) -->
+                <div class="standby-live-badge">
+                  <span class="standby-live-dot"></span>
+                  <span class="standby-live-text">LIVE</span>
+                </div>
+
+                <!-- Animated Pulsing Golden Play Button (Center) -->
+                <div class="standby-play-btn-wrap" id="standbyPlayBtn" title="Click to Check Live Stream">
+                  <div class="standby-play-ring ring-1"></div>
+                  <div class="standby-play-ring ring-2"></div>
+                  <div class="standby-play-circle">
+                    <svg class="standby-play-triangle" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Announcement Ticker Pill (Bottom) -->
+                <div class="standby-ticker-pill">
+                  <span class="ticker-text-shimmer">VIDEO IS COMING SOON, UNDER MAINTANANCE</span>
+                </div>
+
+                <!-- Twinkling Golden Sparkle Stars -->
+                <div class="standby-sparkle sparkle-1">✦</div>
+                <div class="standby-sparkle sparkle-2">✦</div>
+                <div class="standby-sparkle sparkle-3">✦</div>
+                <div class="standby-sparkle sparkle-4">✦</div>
+                <div class="standby-sparkle sparkle-5">✦</div>
               </div>
             </div>
 
@@ -886,6 +915,11 @@
           fetchVideo();
         }
       }
+
+      // At 45 seconds mark, refresh results so draw result shows automatically whether video played or not
+      if (now.getSeconds() === 45) {
+        refreshResults(false);
+      }
     }
 
     // Fetch video and next slot label from get_video.php
@@ -1048,6 +1082,12 @@
     $(document).ready(function() {
       alignPredictionHand();
       $(window).on('resize', alignPredictionHand);
+
+      // Standby Golden Play Button click to check live video immediately
+      $('#standbyPlayBtn').on('click', function() {
+        fetchVideo();
+        refreshResults(true);
+      });
       if (activeVideoKey && video) {
         let offset = parseInt($('#video_start_offset').val(), 10) || 0;
         if (offset > 0) {

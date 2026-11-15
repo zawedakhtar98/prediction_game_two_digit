@@ -121,14 +121,18 @@ if ($conn) {
                 AND (
                     twr.slot_date < CURDATE() 
                     OR (
-                        tm.time_slot <= CURTIME()
-                        AND NOT EXISTS (
-                            SELECT 1 FROM videos v 
-                            WHERE v.play_time = tm.time_slot 
-                              AND DATE(v.created_at) = twr.slot_date 
-                              AND v.filename IS NOT NULL AND v.filename != "" 
-                              AND v.live = 0
+                        (
+                            tm.time_slot <= CURTIME()
+                            AND NOT EXISTS (
+                                SELECT 1 FROM videos v 
+                                WHERE v.play_time = tm.time_slot 
+                                  AND DATE(v.created_at) = twr.slot_date 
+                                  AND v.filename IS NOT NULL AND v.filename != "" 
+                                  AND v.live = 0
+                            )                            
                         )
+                        OR DATE_FORMAT(CURTIME(), "%H:%i:00") > tm.time_slot
+                        OR (DATE_FORMAT(CURTIME(), "%H:%i:00") = tm.time_slot AND SECOND(CURTIME()) >= 45)
                     )
                 )
                 AND tm.time_slot BETWEEN "09:00:00" AND "21:00:00"
@@ -202,7 +206,7 @@ if ($conn) {
         <!-- ================================================================
              LEFT SIDEBAR COLUMN (~25% width)
              ================================================================ -->
-        <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col">
+        <aside class="col-lg-3 col-md-4 col-12 royal-sidebar-col order-2 order-md-1">
 
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
@@ -279,7 +283,7 @@ if ($conn) {
 
           <!-- 6. About Us Button -->
           <div class="about-us-section">
-            <button type="button" class="btn-royal-about" data-bs-toggle="modal" data-bs-target="#aboutModal">
+            <button type="button" class="btn-royal-about">
               <span>👤</span> About Us
             </button>
           </div>
@@ -289,7 +293,7 @@ if ($conn) {
         <!-- ================================================================
              RIGHT MAIN CONTENT COLUMN (~75% width)
              ================================================================ -->
-        <section class="col-lg-9 col-md-8 col-12 royal-content-col">
+        <section class="col-lg-9 col-md-8 col-12 royal-content-col order-1 order-md-2">
 
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
@@ -457,6 +461,20 @@ if ($conn) {
               <!-- Default Wheel Backdrop Placeholder -->
               <div id="no-video-placeholder" class="broadcast-placeholder-wrap" style="<?= $has_video ? 'display:none !important;' : '' ?>">
                 <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="broadcast-wheel-image">
+
+                <!-- Animated Pulsing Golden Play Button (Center) -->
+                <div class="standby-play-btn-wrap" id="standbyPlayBtn" title="Click to Check Live Stream">
+                  <div class="standby-play-ring ring-1"></div>
+                  <div class="standby-play-ring ring-2"></div>
+                  
+                </div>
+
+                <!-- Twinkling Golden Sparkle Stars -->
+                <div class="standby-sparkle sparkle-1">✦</div>
+                <div class="standby-sparkle sparkle-2">✦</div>
+                <div class="standby-sparkle sparkle-3">✦</div>
+                <div class="standby-sparkle sparkle-4">✦</div>
+                <div class="standby-sparkle sparkle-5">✦</div>
               </div>
             </div>
 
@@ -765,6 +783,11 @@ if ($conn) {
           fetchVideo();
         }
       }
+
+      // At 45 seconds mark, refresh results so draw result shows automatically whether video played or not
+      if (now.getSeconds() === 45) {
+        refreshResults(false);
+      }
     }
 
     // Fetch video and next slot label from get_video.php
@@ -929,6 +952,12 @@ if ($conn) {
     $(document).ready(function() {
       alignPredictionHand();
       $(window).on('resize', alignPredictionHand);
+
+      // Standby Golden Play Button click to check live video immediately
+      $('#standbyPlayBtn').on('click', function() {
+        fetchVideo();
+        refreshResults(true);
+      });
       if (activeVideoKey && video) {
         let offset = parseInt($('#video_start_offset').val(), 10) || 0;
         if (offset > 0) {

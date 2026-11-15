@@ -25,13 +25,7 @@ if (empty($current_page)) {
 <header class="royal-header">
   <!-- Decorative Ornate Gold Flourishes on Top Corners -->
   <div class="header-corner-flourish flourish-top-left">
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,0 Q50,5 75,35 Q95,65 100,100 Q80,60 55,40 Q25,20 0,0 Z" fill="url(#goldGrad)" opacity="0.85"/>
-      <path d="M0,15 Q35,22 55,48 Q70,75 75,100 Q58,68 40,48 Q18,28 0,15 Z" fill="url(#goldGrad)" opacity="0.5"/>
-      <circle cx="15" cy="15" r="4" fill="#ffd700"/>
-      <circle cx="35" cy="30" r="3.5" fill="#fff3a8"/>
-      <circle cx="60" cy="55" r="3" fill="#ffd700"/>
-    </svg>
+    
   </div>
   <div class="header-corner-flourish flourish-top-right">
     <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -48,16 +42,7 @@ if (empty($current_page)) {
     <a href="index.php" class="text-decoration-none">
       <div class="royal-brand-wrap">
         <div class="brand-crown-icon">
-          <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 46H58V40H6V46Z" fill="url(#crownGrad)" stroke="#ffd700" stroke-width="1.5"/>
-            <path d="M4 36L10 14L22 28L32 6L42 28L54 14L60 36H4Z" fill="url(#crownGrad)" stroke="#ffd700" stroke-width="1.5"/>
-            <circle cx="10" cy="12" r="3.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-            <circle cx="32" cy="5" r="4.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-            <circle cx="54" cy="12" r="3.5" fill="#ffffff" stroke="#ffd700" stroke-width="1"/>
-            <circle cx="20" cy="43" r="2.5" fill="#ff1744"/>
-            <circle cx="32" cy="43" r="2.5" fill="#00e5ff"/>
-            <circle cx="44" cy="43" r="2.5" fill="#ff1744"/>
-          </svg>
+          <img src="images/crown.png" class="img-fluid" alt="crown" srcset="">
         </div>
         <div>
           <div class="brand-title">
