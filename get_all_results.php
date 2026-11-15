@@ -110,8 +110,13 @@ try {
                             <th class="cell-label-jodi">JODI</th>
                             <?php foreach ($cols as $idx => $c): 
                                 $col_class = $color_classes[$idx % 4];
+                                $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
-                                <td class="<?= $col_class ?> td-col-cell"><span class="td-jodi-num"><?= htmlspecialchars($c['JORI']) ?></span></td>
+                                <td class="<?= $col_class ?> td-col-cell jodi-col-cell <?= $is_latest ?>">
+                                    <div class="jodi-cell-badge">
+                                        <span class="td-jodi-num"><?= htmlspecialchars($c['JORI']) ?></span>
+                                    </div>
+                                </td>
                             <?php endforeach; ?>
                         </tr>
                     </tbody>

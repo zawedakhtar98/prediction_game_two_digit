@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Video Placeholder Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Demo Page Container */
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top center, #0d1430 0%, #040714 100%);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: #ffd700;
+      font-size: clamp(20px, 3vw, 28px);
+      margin-bottom: 24px;
+      text-align: center;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       ANIMATED "LIVE VIDEO PLACEHOLDER" COMPONENT (.live-placeholder)
+       ========================================================================== */
+
+    :root {
+      /* Animation speeds - easy to tune */
+      --lp-border-speed: 4s;
+      --lp-spotlight-speed: 5s;
+      --lp-wheel-a-speed: 12s;
+      --lp-wheel-b-speed: 14s;
+      --lp-wheel-bottom-speed: 10s;
+      --lp-play-pulse-speed: 2s;
+      --lp-status-fade-speed: 2s;
+      --lp-sparkle-speed: 1.5s;
+
+      /* Gold palette */
+      --lp-gold-light: #fff3b0;
+      --lp-gold-mid: #ffd700;
+      --lp-gold-dark: #b8860b;
+      --lp-red-live: #e50914;
+    }
+
+    /* Container: 16:10, responsive (max-width ~700px), border-radius ~10px, overflow:hidden */
+    .live-placeholder {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #050814;
+      background-image: url('images/broadcast_wheel.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25);
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    /* Base Layer: Background Studio Image */
+    .lp-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      z-index: 1;
+      /* Subtle ambient pulse on base layer */
+      animation: lpAmbientShimmer 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes lpAmbientShimmer {
+      0% {
+        filter: brightness(1) contrast(1.02);
+      }
+      100% {
+        filter: brightness(1.08) contrast(1.05);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       1. GOLD FRAME BORDER & MARCHING LIGHTS
+       - Thick gold gradient border (#fff3b0, #ffd700, #b8860b)
+       - Thin white inner edge
+       - Animated marching lights (bright yellow/white dashed line, 4s linear infinite)
+       -------------------------------------------------------------------------- */
+    .lp-frame-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 30;
+      box-sizing: border-box;
+      /* Inset thin white edge & outer gold rim shadow */
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+        inset 0 0 0 5px rgba(184, 134, 11, 0.6),
+        0 0 15px rgba(255, 215, 0, 0.35);
+      border: 4px solid transparent;
+      background: linear-gradient(135deg, var(--lp-gold-light) 0%, var(--lp-gold-mid) 50%, var(--lp-gold-dark) 100%) border-box;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* Marching lights overlay traveling around the 10px rounded frame */
+    .lp-marching-lights-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 31;
+    }
+
+    .lp-marching-rect {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      stroke-dasharray: 8 12;
+      filter: drop-shadow(0 0 4px #ffd700) drop-shadow(0 0 2px #ffffff);
+      animation: lpMarchingDash var(--lp-border-speed) linear infinite;
+    }
+
+    @keyframes lpMarchingDash {
+      to {
+        stroke-dashoffset: -100;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       2. LIVE BADGE (Top-Left)
+       - Red rounded badge with blinking white dot and "LIVE" text
+       - Soft red pulsing glow
+       -------------------------------------------------------------------------- */
+    .lp-live-badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--lp-red-live) 0%, #aa060f 100%);
+      color: #ffffff;
+      padding: 4px 10px 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(10px, 1.4vw, 12px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1;
+      animation: lpBadgePulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.7);
+      user-select: none;
+    }
+
+    .lp-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px #ffffff, 0 0 10px var(--lp-red-live);
+      animation: lpDotBlink 1s ease-in-out infinite;
+    }
+
+    @keyframes lpDotBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(0.85);
+      }
+    }
+
+    @keyframes lpBadgePulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(229, 9, 20, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(229, 9, 20, 0.95), 0 0 35px rgba(229, 9, 20, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       3. TITLE BAR (Top, right of the LIVE badge)
+       - Dark translucent pill with gold serif text: "Golden Rashi Bhavishya.com"
+       - Glowing gold dot at left end acting as the spotlight emitter
+       -------------------------------------------------------------------------- */
+    .lp-title-bar {
+      position: absolute;
+      top: 12px;
+      left: clamp(86px, 15vw, 98px);
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 14, 28, 0.85);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 999px;
+      padding: 4px 14px 4px 8px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(255, 215, 0, 0.15);
+      user-select: none;
+    }
+
+    .lp-spotlight-emitter {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px #fff3b0, 0 0 12px #ffd700, 0 0 20px #ffaa00;
+      animation: lpEmitterGlow 2s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes lpEmitterGlow {
+      0% {
+        box-shadow: 0 0 4px #fff3b0, 0 0 8px #ffd700;
+        transform: scale(0.9);
+      }
+      100% {
+        box-shadow: 0 0 8px #ffffff, 0 0 16px #ffd700, 0 0 24px #ff9900;
+        transform: scale(1.15);
+      }
+    }
+
+    .lp-title-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(10px, 1.4vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffd700 65%, #d49500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+      white-space: nowrap;
+    }
+
+    /* --------------------------------------------------------------------------
+       4. SPOTLIGHT BEAM
+       - Semi-transparent yellow light cone spreading downward across wheels
+       - clip-path polygon + linear-gradient, mix-blend-mode: screen
+       - Rotate -12deg <-> +12deg around top origin (5s ease-in-out infinite alternate)
+       - Opacity 0.35 to 0.70
+       -------------------------------------------------------------------------- */
+    .lp-spotlight-anchor {
+      position: absolute;
+      top: 16px;
+      left: clamp(90px, 15.6vw, 102px); /* Emitter point */
+      width: 0;
+      height: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .lp-spotlight-beam {
+      position: absolute;
+      top: 0;
+      left: -160px;
+      width: 320px;
+      height: 480px;
+      transform-origin: 160px 0;
+      clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(180deg, rgba(255, 245, 180, 0.7) 0%, rgba(255, 215, 0, 0.35) 45%, rgba(255, 170, 0, 0.08) 80%, transparent 100%);
+      mix-blend-mode: screen;
+      animation: lpSpotlightSway var(--lp-spotlight-speed) ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes lpSpotlightSway {
+      0% {
+        transform: rotate(-12deg);
+        opacity: 0.35;
+      }
+      100% {
+        transform: rotate(12deg);
+        opacity: 0.70;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       5. ROTATING WHEELS (Wheels A, B, and Bottom Wheel)
+       - Wheel A: clockwise (12s linear infinite)
+       - Wheel B: counter-clockwise (14s linear infinite)
+       - Bottom Wheel: clockwise (10s linear infinite)
+       - Shimmer/brightness pulse on red/orange segments
+       - Transparent PNG / SVG overlay layers
+       -------------------------------------------------------------------------- */
+    .lp-wheel-container {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Precise studio placement over backdrop */
+    .lp-wheel-a {
+      top: 18%;
+      left: 17%;
+      width: 27%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .lp-wheel-b {
+      top: 18%;
+      right: 17%;
+      width: 27%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .lp-wheel-bottom {
+      bottom: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Rotating disk element inside container */
+    .lp-wheel-disk {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      will-change: transform;
+    }
+
+    .lp-wheel-a .lp-wheel-disk {
+      animation:
+        lpRotateCW var(--lp-wheel-a-speed) linear infinite,
+        lpWheelShimmer 4s ease-in-out infinite alternate;
+    }
+
+    .lp-wheel-b .lp-wheel-disk {
+      animation:
+        lpRotateCCW var(--lp-wheel-b-speed) linear infinite,
+        lpWheelShimmer 4s ease-in-out infinite alternate 1s;
+    }
+
+    .lp-wheel-bottom .lp-wheel-disk {
+      animation:
+        lpRotateCW var(--lp-wheel-bottom-speed) linear infinite,
+        lpWheelShimmer 3.5s ease-in-out infinite alternate 0.5s;
+    }
+
+    @keyframes lpRotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes lpRotateCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes lpWheelShimmer {
+      0% {
+        filter: brightness(1) contrast(1);
+      }
+      50% {
+        filter: brightness(1.22) contrast(1.1) drop-shadow(0 0 10px rgba(255, 170, 0, 0.45));
+      }
+      100% {
+        filter: brightness(1.05) contrast(1.02);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       6. CENTER PLAY BUTTON
+       - Dark circle with gold ring and yellow play triangle
+       - Gentle pulse: scale 1 -> 1.08 with expanding gold ring ripple (2s infinite)
+       -------------------------------------------------------------------------- */
+    .lp-play-btn-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lp-play-btn {
+      width: clamp(52px, 8.5vw, 68px);
+      height: clamp(52px, 8.5vw, 68px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a1a2e 0%, #080c18 100%);
+      border: 3px solid var(--lp-gold-mid);
+      box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 8px 24px rgba(0, 0, 0, 0.8),
+        inset 0 0 10px rgba(255, 215, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      animation: lpPlayPulse var(--lp-play-pulse-speed) ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .lp-play-btn-wrap:hover .lp-play-btn {
+      transform: scale(1.12);
+      border-color: #fff6a8;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), 0 10px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .lp-play-triangle {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: clamp(10px, 1.6vw, 13px) 0 clamp(10px, 1.6vw, 13px) clamp(18px, 2.8vw, 23px);
+      border-color: transparent transparent transparent var(--lp-gold-mid);
+      margin-left: clamp(3px, 0.5vw, 5px);
+      filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.85));
+    }
+
+    /* Expanding gold ring ripple */
+    .lp-play-ripple {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 215, 0, 0.85);
+      pointer-events: none;
+      z-index: 1;
+      animation: lpRippleExpand var(--lp-play-pulse-speed) cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+    }
+
+    @keyframes lpPlayPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 16px rgba(255, 215, 0, 0.5), 0 6px 20px rgba(0, 0, 0, 0.7);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 28px rgba(255, 215, 0, 0.85), 0 8px 25px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    @keyframes lpRippleExpand {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(1.95);
+        opacity: 0;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       7. STATUS TEXT PILL (Bottom Center)
+       - "VIDEO IS COMING SOON, UNDER MAINTENANCE"
+       - Rounded translucent dark pill with thin gold border
+       - Text fades (opacity 1 -> 0.25, 2s infinite) with moving shine/light sweep
+       - Outer gold glow (text-shadow + box-shadow) pulsing with fade
+       -------------------------------------------------------------------------- */
+    .lp-status-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      width: max-content;
+      max-width: 90%;
+      background: rgba(8, 12, 24, 0.88);
+      border: 1.5px solid rgba(255, 215, 0, 0.7);
+      border-radius: 30px;
+      padding: 6px clamp(12px, 3vw, 22px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: lpStatusPillPulse var(--lp-status-fade-speed) ease-in-out infinite;
+      pointer-events: none;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .lp-status-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(10px, 1.8vw, 13px);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      /* Moving shine / light sweep across letters */
+      background: linear-gradient(90deg, #ffd700 0%, #fff8c4 25%, #ffffff 50%, #fff8c4 75%, #ffd700 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      animation: lpShineSweep 2.8s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+    }
+
+    @keyframes lpStatusPillPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow:
+          0 4px 18px rgba(0, 0, 0, 0.85),
+          0 0 20px rgba(255, 215, 0, 0.55);
+      }
+      50% {
+        opacity: 0.25;
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.6),
+          0 0 5px rgba(255, 215, 0, 0.15);
+      }
+    }
+
+    @keyframes lpShineSweep {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       8. SPARKLE (Bottom-Right)
+       - Small white 4-point star in bottom-right corner
+       - Twinkles (scale + rotate + opacity, 1.5s infinite)
+       -------------------------------------------------------------------------- */
+    .lp-sparkle-star {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      z-index: 25;
+      width: clamp(16px, 2.5vw, 22px);
+      height: clamp(16px, 2.5vw, 22px);
+      pointer-events: none;
+      animation: lpSparkleTwinkle var(--lp-sparkle-speed) ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    .lp-sparkle-star svg {
+      width: 100%;
+      height: 100%;
+      fill: #ffffff;
+      filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #ffd700);
+    }
+
+    @keyframes lpSparkleTwinkle {
+      0%, 100% {
+        transform: scale(0.25) rotate(0deg);
+        opacity: 0.15;
+      }
+      50% {
+        transform: scale(1.35) rotate(45deg);
+        opacity: 1;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       ACCESSIBILITY & REDUCED MOTION
+       -------------------------------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      .lp-marching-rect,
+      .lp-live-badge,
+      .lp-live-dot,
+      .lp-spotlight-emitter,
+      .lp-spotlight-beam,
+      .lp-wheel-disk,
+      .lp-play-btn,
+      .lp-play-ripple,
+      .lp-status-pill,
+      .lp-status-text,
+      .lp-sparkle-star,
+      .lp-bg-layer {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .lp-spotlight-beam {
+        opacity: 0.5 !important;
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 480px) {
+      .lp-live-badge {
+        top: 8px;
+        left: 8px;
+        padding: 3px 8px;
+      }
+      .lp-title-bar {
+        top: 8px;
+        left: 78px;
+        padding: 3px 10px;
+      }
+      .lp-spotlight-anchor {
+        top: 12px;
+        left: 82px;
+      }
+      .lp-status-pill {
+        bottom: 8px;
+        padding: 4px 12px;
+      }
+      .lp-sparkle-star {
+        bottom: 8px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Live Video Placeholder Preview</h1>
+
+  <!-- Reusable .live-placeholder Component -->
+  <div class="live-placeholder">
+
+    <!-- 1. Gold Frame Border & Marching Lights Effect -->
+    <div class="lp-frame-border"></div>
+    <svg class="lp-marching-lights-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <rect class="lp-marching-rect" x="0.6" y="0.6" width="98.8" height="98.8" rx="2" ry="2" />
+    </svg>
+
+    <!-- 2. LIVE Badge (Top-Left) -->
+    <div class="lp-live-badge">
+      <span class="lp-live-dot"></span>
+      <span>LIVE</span>
+    </div>
+
+    <!-- 3. Title Bar (Top, Right of LIVE Badge) -->
+    <div class="lp-title-bar">
+      <!-- Spotlight Light Source Emitter -->
+      <span class="lp-spotlight-emitter"></span>
+      <span class="lp-title-text">Golden Rashi Bhavishya.com</span>
+    </div>
+
+    <!-- 4. Spotlight Beam (Swaying Cone from Emitter) -->
+    <div class="lp-spotlight-anchor">
+      <div class="lp-spotlight-beam"></div>
+    </div>
+
+    <!-- 5. Rotating Wheels (Wheel A, Wheel B, and Bottom Wheel) -->
+    <!-- Wheel A (Clockwise 12s) -->
+    <div class="lp-wheel-container lp-wheel-a">
+      <svg class="lp-wheel-disk" viewBox="0 0 100 100">
+        <!-- SVG representation of wheel with vibrant segments -->
+        <circle cx="50" cy="50" r="48" fill="#1a0007" stroke="#ffd700" stroke-width="2.5" />
+        <!-- 8 Colored Segments -->
+        <path d="M50 50 L50 2 A48 48 0 0 1 84 16 Z" fill="#d3004b" opacity="0.85"/>
+        <path d="M50 50 L84 16 A48 48 0 0 1 98 50 Z" fill="#ff7700" opacity="0.85"/>
+        <path d="M50 50 L98 50 A48 48 0 0 1 84 84 Z" fill="#d3004b" opacity="0.85"/>
+        <path d="M50 50 L84 84 A48 48 0 0 1 50 98 Z" fill="#ff7700" opacity="0.85"/>
+        <path d="M50 50 L50 98 A48 48 0 0 1 16 84 Z" fill="#d3004b" opacity="0.85"/>
+        <path d="M50 50 L16 84 A48 48 0 0 1 2 50 Z" fill="#ff7700" opacity="0.85"/>
+        <path d="M50 50 L2 50 A48 48 0 0 1 16 16 Z" fill="#d3004b" opacity="0.85"/>
+        <path d="M50 50 L16 16 A48 48 0 0 1 50 2 Z" fill="#ff7700" opacity="0.85"/>
+        <!-- Gold Inner Hub -->
+        <circle cx="50" cy="50" r="16" fill="#ffd700" stroke="#fff" stroke-width="1.5" />
+        <circle cx="50" cy="50" r="7" fill="#b8860b" />
+      </svg>
+    </div>
+
+    <!-- Wheel B (Counter-Clockwise 14s) -->
+    <div class="lp-wheel-container lp-wheel-b">
+      <svg class="lp-wheel-disk" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="#00180a" stroke="#ffd700" stroke-width="2.5" />
+        <!-- 8 Colored Segments -->
+        <path d="M50 50 L50 2 A48 48 0 0 1 84 16 Z" fill="#00a843" opacity="0.85"/>
+        <path d="M50 50 L84 16 A48 48 0 0 1 98 50 Z" fill="#ffd700" opacity="0.85"/>
+        <path d="M50 50 L98 50 A48 48 0 0 1 84 84 Z" fill="#00a843" opacity="0.85"/>
+        <path d="M50 50 L84 84 A48 48 0 0 1 50 98 Z" fill="#ffd700" opacity="0.85"/>
+        <path d="M50 50 L50 98 A48 48 0 0 1 16 84 Z" fill="#00a843" opacity="0.85"/>
+        <path d="M50 50 L16 84 A48 48 0 0 1 2 50 Z" fill="#ffd700" opacity="0.85"/>
+        <path d="M50 50 L2 50 A48 48 0 0 1 16 16 Z" fill="#00a843" opacity="0.85"/>
+        <path d="M50 50 L16 16 A48 48 0 0 1 50 2 Z" fill="#ffd700" opacity="0.85"/>
+        <!-- Gold Inner Hub -->
+        <circle cx="50" cy="50" r="16" fill="#ffd700" stroke="#fff" stroke-width="1.5" />
+        <circle cx="50" cy="50" r="7" fill="#b8860b" />
+      </svg>
+    </div>
+
+    <!-- Bottom Wheel (Clockwise 10s) -->
+    <div class="lp-wheel-container lp-wheel-bottom">
+      <svg class="lp-wheel-disk" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="#120024" stroke="#ffd700" stroke-width="2.5" />
+        <!-- 12 Vibrant Segments -->
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="23.5 1" />
+        <path d="M50 50 L50 4 A46 46 0 0 1 73 10 Z" fill="#e50914" opacity="0.8"/>
+        <path d="M50 50 L73 10 A46 46 0 0 1 89 27 Z" fill="#0070f3" opacity="0.8"/>
+        <path d="M50 50 L89 27 A46 46 0 0 1 96 50 Z" fill="#00b050" opacity="0.8"/>
+        <path d="M50 50 L96 50 A46 46 0 0 1 89 73 Z" fill="#8729e8" opacity="0.8"/>
+        <path d="M50 50 L89 73 A46 46 0 0 1 73 90 Z" fill="#ff9900" opacity="0.8"/>
+        <path d="M50 50 L73 90 A46 46 0 0 1 50 96 Z" fill="#e50914" opacity="0.8"/>
+        <path d="M50 50 L50 96 A46 46 0 0 1 27 90 Z" fill="#0070f3" opacity="0.8"/>
+        <path d="M50 50 L27 90 A46 46 0 0 1 11 73 Z" fill="#00b050" opacity="0.8"/>
+        <path d="M50 50 L11 73 A46 46 0 0 1 4 50 Z" fill="#8729e8" opacity="0.8"/>
+        <path d="M50 50 L4 50 A46 46 0 0 1 11 27 Z" fill="#ff9900" opacity="0.8"/>
+        <path d="M50 50 L11 27 A46 46 0 0 1 27 10 Z" fill="#e50914" opacity="0.8"/>
+        <path d="M50 50 L27 10 A46 46 0 0 1 50 4 Z" fill="#0070f3" opacity="0.8"/>
+        <!-- Gold Inner Hub -->
+        <circle cx="50" cy="50" r="18" fill="#ffd700" stroke="#fff" stroke-width="1.5" />
+        <circle cx="50" cy="50" r="8" fill="#870028" />
+      </svg>
+    </div>
+
+    <!-- 6. Center Play Button -->
+    <div class="lp-play-btn-wrap" id="lpPlayTrigger" title="Play Live Stream">
+      <div class="lp-play-ripple"></div>
+      <div class="lp-play-btn">
+        <div class="lp-play-triangle"></div>
+      </div>
+    </div>
+
+    <!-- 7. Status Text Pill (Bottom Center) -->
+    <div class="lp-status-pill">
+      <span class="lp-status-text">VIDEO IS COMING SOON, UNDER MAINTENANCE</span>
+    </div>
+
+    <!-- 8. Sparkle (Bottom-Right 4-Point Star) -->
+    <div class="lp-sparkle-star">
+      <svg viewBox="0 0 24 24">
+        <!-- Elegant 4-point sparkle star -->
+        <path d="M12 0 Q12 12 24 12 Q12 12 12 24 Q12 12 0 12 Q12 12 12 0 Z" />
+      </svg>
+    </div>
+
+  </div>
+
+</body>
+</html>

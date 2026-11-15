@@ -345,8 +345,13 @@ if ($conn) {
                         <th class="cell-label-jodi">JODI</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
+                          $is_latest = ($idx === 0) ? 'is-latest' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell"><span class="td-jodi-num"><?= htmlspecialchars($c['JORI']) ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell jodi-col-cell <?= $is_latest ?>">
+                            <div class="jodi-cell-badge">
+                              <span class="td-jodi-num"><?= htmlspecialchars($c['JORI']) ?></span>
+                            </div>
+                          </td>
                         <?php endforeach; ?>
                       </tr>
                     </tbody>
@@ -412,10 +417,10 @@ if ($conn) {
               <div class="hud" id="hud">
                 <div class="hud-inner">
                   <div class="top-bar">
-                    <div class="badge-live">
+                    <!-- <div class="badge-live">
                       <span class="dot" style="background: #10eb10;"></span>
                       LIVE
-                    </div>
+                    </div> -->
 
                     <!-- Ajanta Digital LED Wall Clock (Visible during Play Time) -->
                     <div class="ajanta-led-clock" id="liveAjantaClock">
@@ -457,23 +462,41 @@ if ($conn) {
                 </div>
               </div>
 
-              <!-- Default Wheel Backdrop Placeholder -->
-              <div id="no-video-placeholder" class="broadcast-placeholder-wrap" style="<?= $has_video ? 'display:none !important;' : '' ?>">
-                <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="broadcast-wheel-image">
+              <!-- Default Wheel Backdrop Placeholder (Animated Live Video Placeholder) -->
+              <div id="no-video-placeholder" class="live-placeholder broadcast-placeholder-wrap" style="<?= $has_video ? 'display:none !important;' : '' ?>">
+                <!-- Base Layer: Golden Studio Background Scene -->
+                <!-- <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="lp-bg-layer broadcast-wheel-image"> -->
 
-                <!-- Animated Pulsing Golden Play Button (Center) -->
-                <div class="standby-play-btn-wrap" id="standbyPlayBtn" title="Click to Check Live Stream">
-                  <div class="standby-play-ring ring-1"></div>
-                  <div class="standby-play-ring ring-2"></div>
-                  
+                <!-- 1. Gold Frame Border & Marching Lights Effect -->
+                <div class="lp-frame-border"></div>
+                <svg class="lp-marching-lights-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <rect class="lp-marching-rect" x="0.6" y="0.6" width="98.8" height="98.8" rx="2" ry="2" />
+                </svg>
+
+                <!-- 2. LIVE Badge (Top-Left) -->
+                <div class="lp-live-badge">
+                  <span class="lp-live-dot"></span>
+                  <span>LIVE</span>
                 </div>
 
-                <!-- Twinkling Golden Sparkle Stars -->
-                <div class="standby-sparkle sparkle-1">✦</div>
-                <div class="standby-sparkle sparkle-2">✦</div>
-                <div class="standby-sparkle sparkle-3">✦</div>
-                <div class="standby-sparkle sparkle-4">✦</div>
-                <div class="standby-sparkle sparkle-5">✦</div>
+              
+
+                <!-- 4. Spotlight Beam (Swaying Cone from Emitter) -->
+                <div class="lp-spotlight-anchor">
+                  <div class="lp-spotlight-beam"></div>
+                </div>
+
+                <!-- 7. Status Text Pill (Bottom Center) -->
+                <div class="lp-status-pill">
+                  <span class="lp-status-text">VIDEO IS COMING SOON</span>
+                </div>
+
+                <!-- 8. Sparkle (Bottom-Right 4-Point Star) -->
+                <div class="lp-sparkle-star">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 0 Q12 12 24 12 Q12 12 12 24 Q12 12 0 12 Q12 12 12 0 Z" />
+                  </svg>
+                </div>
               </div>
             </div>
 

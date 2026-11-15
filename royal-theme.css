@@ -673,7 +673,7 @@ body.royal-body {
 .royal-results-table td {
   padding: 10px 8px;
   vertical-align: middle;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgb(255 255 255 / 72%);
 }
 
 /* 1st Column: TIME, A, B, JODI */
@@ -704,12 +704,13 @@ body.royal-body {
 
 /* Col 1: Magenta / Pink / Red */
 .theme-col-pink.th-col-head {
-  background: linear-gradient(180deg, #d3004b 0%, #870028 100%) !important;
+  background:linear-gradient(180deg, #d3004b 0%, #eb6945 100%) !important;;
   color: #ffffff !important;
 }
 
+.results-table-frame .theme-col-pink.td-col-cell,
 .theme-col-pink.td-col-cell {
-  background: #38000d !important;
+  background: #d3004b  !important;
   color: #ffffff !important;
 }
 
@@ -720,7 +721,7 @@ body.royal-body {
 }
 
 .theme-col-green.td-col-cell {
-  background: #002e11 !important;
+  background: #00b050 !important;
   color: #ffffff !important;
 }
 
@@ -731,7 +732,7 @@ body.royal-body {
 }
 
 .theme-col-blue.td-col-cell {
-  background: #00193d !important;
+  background: #0070f3 !important;
   color: #ffffff !important;
 }
 
@@ -742,7 +743,7 @@ body.royal-body {
 }
 
 .theme-col-purple.td-col-cell {
-  background: #23003d !important;
+  background: #8729e8!important;
   color: #ffffff !important;
 }
 
@@ -765,12 +766,163 @@ body.royal-body {
   line-height: 1;
 }
 
-.td-jodi-num {
-  color: #ffe600 !important;
-  font-size: 28px;
+/* ==========================================================================
+   JODI RESULT ROW - MODERN LUXURY REDESIGN
+   ========================================================================== */
+
+/* 5. Gold top divider line above JODI row */
+.royal-results-table tr.row-jodi th,
+.royal-results-table tr.row-jodi td {
+  border-top: 2px solid rgba(255, 215, 0, 0.5) !important;
+}
+
+/* 5. Cell container with 2-3px spacing padding */
+.results-table-frame .royal-results-table tr.row-jodi td.td-col-cell,
+.royal-results-table tr.row-jodi td.td-col-cell {
+  background: #060a1a !important;
+  padding: 4px 3px !important;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: visible;
+}
+
+/* 1 & 5. Cell background, thin golden inner border, soft inner glow, 8px border-radius */
+.row-jodi .jodi-cell-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  border-radius: 8px; /* Requirement 5: 8px border radius */
+  border: 1px solid rgba(255, 215, 0, 0.35); /* Requirement 1: thin golden inner border */
+  box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.15); /* Requirement 1: soft inner glow */
+  background: linear-gradient(145deg, #1a1a2e, #0f0f1a); /* Requirement 1: rich gradient background */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* Requirement 5 */
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Match column colors: 15-20% opacity header color overlay */
+/* Red / Pink column tint (~18%) */
+.row-jodi .theme-col-pink .jodi-cell-badge {
+  background: linear-gradient(145deg, rgba(211, 0, 75, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
+              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+}
+
+/* Green column tint (~18%) */
+.row-jodi .theme-col-green .jodi-cell-badge {
+  background: linear-gradient(145deg, rgba(0, 176, 80, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
+              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+}
+
+/* Blue column tint (~18%) */
+.row-jodi .theme-col-blue .jodi-cell-badge {
+  background: linear-gradient(145deg, rgba(0, 112, 243, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
+              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+}
+
+/* Purple column tint (~18%) */
+.row-jodi .theme-col-purple .jodi-cell-badge {
+  background: linear-gradient(145deg, rgba(135, 41, 232, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
+              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+}
+
+/* 2 & 6. Number text: Gold gradient text, bold clamp font, letter-spacing, subtle drop-shadow */
+.row-jodi .td-jodi-num {
+  display: inline-block;
+  font-family: inherit;
+  font-size: clamp(22px, 2.3vw, 29px); /* Requirement 6: responsive scale */
   font-weight: 900;
   line-height: 1;
-  text-shadow: 0 0 10px rgba(255, 230, 0, 0.5);
+  letter-spacing: 1px; /* Requirement 2 */
+  background: linear-gradient(180deg, #fff6a8 0%, #ffd700 50%, #ff9f00 100%); /* Requirement 2 */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.7)); /* Requirement 2: subtle drop shadow without blur */
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 4. Latest result highlight: Pulse glow keyframes */
+@keyframes jodiLatestPulse {
+  0%, 100% {
+    transform: scale(1.05);
+    border-color: rgba(255, 215, 0, 0.85);
+    box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.25),
+                0 0 10px rgba(255, 215, 0, 0.45);
+  }
+  50% {
+    transform: scale(1.08);
+    border-color: #ffe600;
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.45),
+                0 0 18px rgba(255, 215, 0, 0.75);
+  }
+}
+
+/* 4. First/Latest JODI cell highlight */
+.row-jodi td.td-col-cell:first-of-type .jodi-cell-badge,
+.row-jodi td.td-col-cell.is-latest .jodi-cell-badge {
+  border: 1.5px solid rgba(255, 215, 0, 0.85) !important;
+  animation: jodiLatestPulse 2s ease-in-out infinite;
+  transform: scale(1.05);
+  z-index: 5;
+  will-change: transform, box-shadow;
+}
+
+/* 5. Hover and polish: translateY(-2px) and brighter glow (0.25s transition) */
+.row-jodi .jodi-cell-badge:hover,
+.row-jodi td.td-col-cell:hover .jodi-cell-badge {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 16px rgba(255, 215, 0, 0.35),
+              0 6px 16px rgba(255, 215, 0, 0.4);
+  border-color: rgba(255, 215, 0, 0.75);
+}
+
+.row-jodi td.td-col-cell:first-of-type:hover .jodi-cell-badge,
+.row-jodi td.td-col-cell.is-latest:hover .jodi-cell-badge {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: inset 0 0 22px rgba(255, 215, 0, 0.5),
+              0 8px 22px rgba(255, 215, 0, 0.7);
+  border-color: #fff6a8;
+}
+
+/* Fallback styling if cell is rendered without .jodi-cell-badge */
+.row-jodi td.td-col-cell:not(:has(.jodi-cell-badge)) {
+  border-radius: 8px;
+  background: linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+  border: 1px solid rgba(255, 215, 0, 0.35) !important;
+  box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.15) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.row-jodi td.td-col-cell:not(:has(.jodi-cell-badge)):hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 16px rgba(255, 215, 0, 0.35),
+              0 6px 16px rgba(255, 215, 0, 0.4) !important;
+}
+
+/* 6. Mobile adjustments for JODI row */
+@media (max-width: 768px) {
+  .results-table-frame .royal-results-table tr.row-jodi td.td-col-cell,
+  .royal-results-table tr.row-jodi td.td-col-cell {
+    padding: 3px 2px !important;
+  }
+
+  .row-jodi .jodi-cell-badge {
+    min-height: 38px;
+    padding: 2px 4px;
+    border-radius: 6px;
+  }
+
+  .row-jodi .td-jodi-num {
+    font-size: clamp(17px, 4vw, 22px);
+    letter-spacing: 0.5px;
+  }
 }
 
 /* 3. Action Buttons */
@@ -906,258 +1058,442 @@ body.royal-body {
 }
 
 /* ==========================================================================
-   STANDBY NON-VIDEO BROADCAST PANEL (Animated Placeholder Screen)
+   ANIMATED "LIVE VIDEO PLACEHOLDER" COMPONENT (.live-placeholder)
+   Casino live-stream thumbnail panel for non-video standby mode
    ========================================================================== */
-.broadcast-placeholder-wrap {
-  width: 100%;
-  height: 100%;
+
+:root, .live-placeholder {
+  /* Animation Speeds */
+  --lp-border-speed: 4s;
+  --lp-spotlight-speed: 5s;
+  --lp-wheel-a-speed: 12s;
+  --lp-wheel-b-speed: 14s;
+  --lp-wheel-bottom-speed: 10s;
+  --lp-play-pulse-speed: 2s;
+  --lp-status-fade-speed: 2s;
+  --lp-sparkle-speed: 1.5s;
+
+  /* Colors */
+  --lp-gold-light: #fff3b0;
+  --lp-gold-mid: #ffd700;
+  --lp-gold-dark: #b8860b;
+  --lp-red-live: #e50914;
+}
+
+/* Container: 16:10, responsive (width:100%, max-width ~700px), border-radius ~10px, overflow:hidden */
+.live-placeholder {
   position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
   overflow: hidden;
-  background: #000000;
+  background-color: #050814;
+  background-image: url('images/broadcast_wheel.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 215, 0, 0.25);
+  user-select: none;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* When embedded directly inside stream-screen-container */
+.stream-screen-container .live-placeholder {
+  max-width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+/* Base Layer: Golden Studio Background Scene */
+.lp-bg-layer,
 .broadcast-wheel-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
+  object-position: center;
   display: block;
-  animation: wheelAmbientZoom 9s ease-in-out infinite alternate;
+  z-index: 1;
+  animation: lpAmbientShimmer 8s ease-in-out infinite alternate;
 }
 
-@keyframes wheelAmbientZoom {
+@keyframes lpAmbientShimmer {
   0% {
-    transform: scale(1);
+    filter: brightness(1) contrast(1.02);
   }
-
   100% {
-    transform: scale(1.03);
+    filter: brightness(1.08) contrast(1.05);
   }
 }
 
-/* Standby LIVE Badge (Top Left) */
+/* --------------------------------------------------------------------------
+   1. GOLD FRAME BORDER & MARCHING LIGHTS
+   - Thick gold border (#fff3b0, #ffd700, #b8860b) with thin white inner edge
+   - Animated marching lights (bright yellow/white dashed line, 4s linear infinite)
+   -------------------------------------------------------------------------- */
+.lp-frame-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 30;
+  box-sizing: border-box;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 0 0 5px rgba(184, 134, 11, 0.6),
+    0 0 15px rgba(255, 215, 0, 0.35);
+  border: 4px solid transparent;
+  background: linear-gradient(135deg, var(--lp-gold-light) 0%, var(--lp-gold-mid) 50%, var(--lp-gold-dark) 100%) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.lp-marching-lights-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 31;
+}
+
+.lp-marching-rect {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-dasharray: 8 12;
+  filter: drop-shadow(0 0 4px #ffd700) drop-shadow(0 0 2px #ffffff);
+  animation: lpMarchingDash var(--lp-border-speed) linear infinite;
+}
+
+@keyframes lpMarchingDash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. LIVE BADGE (Top-Left)
+   - Red rounded badge with white dot and "LIVE"
+   - White dot blinks (opacity 1 -> 0.3, 1s infinite) + soft red pulsing glow
+   -------------------------------------------------------------------------- */
+.lp-live-badge,
 .standby-live-badge {
   position: absolute;
-  top: 14px;
-  left: 16px;
-  z-index: 6;
+  top: 24px;
+  left: 26px;
+  z-index: 25;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: rgba(220, 20, 50, 0.45);
-  border: 1.5px solid rgba(255, 60, 80, 0.8);
-  border-radius: 999px;
-  padding: 5px 14px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 0 16px rgba(220, 20, 50, 0.5), inset 0 0 6px rgba(255, 50, 70, 0.25);
+  gap: 6px;
+  background: linear-gradient(135deg, var(--lp-red-live) 0%, #aa060f 100%);
+  color: #ffffff;
+  padding: 8px 16px 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(14px, 2.4vw, 15px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+  animation: lpBadgePulse 1.8s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.7);
   user-select: none;
-  pointer-events: none;
+  border: 3px dotted white;
 }
 
+.lp-live-dot,
 .standby-live-dot {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 8px #ffffff, 0 0 14px #ff1744;
-  animation: standbyDotBlink 1.2s infinite;
+  box-shadow: 0 0 6px #ffffff, 0 0 10px var(--lp-red-live);
+  animation: lpDotBlink 1s ease-in-out infinite;
 }
 
-@keyframes standbyDotBlink {
-
-  0%,
-  100% {
+@keyframes lpDotBlink {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
-
   50% {
-    opacity: 0.35;
+    opacity: 0.3;
     transform: scale(0.85);
   }
 }
 
-.standby-live-text {
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 900;
-  font-size: 13px;
-  letter-spacing: 1.2px;
-  line-height: 1;
+@keyframes lpBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.95), 0 0 35px rgba(229, 9, 20, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.6);
+  }
 }
 
-/* Central Pulsating Golden Play Button */
-.standby-play-btn-wrap {
+/* --------------------------------------------------------------------------
+   3. TITLE BAR (Top, right of the LIVE badge)
+   - Dark translucent pill with gold serif text: "Golden Rashi Bhavishya.com"
+   - Glowing gold dot at left end acting as spotlight emitter
+   -------------------------------------------------------------------------- */
+.lp-title-bar {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 6;
-  cursor: pointer;
-  display: flex;
+  top: 12px;
+  left: clamp(86px, 15vw, 98px);
+  z-index: 25;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
+  gap: 8px;
+  background: rgba(10, 14, 28, 0.85);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 999px;
+  padding: 4px 14px 4px 8px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(255, 215, 0, 0.15);
+  user-select: none;
 }
 
-.standby-play-btn-wrap:hover {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.standby-play-circle {
-  width: 72px;
-  height: 72px;
+.lp-spotlight-emitter {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fff5b8 0%, #ffd700 45%, #d49500 100%);
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 0 25px rgba(255, 215, 0, 0.85), 0 6px 20px rgba(0, 0, 0, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
+  background: #ffffff;
+  box-shadow: 0 0 6px #fff3b0, 0 0 12px #ffd700, 0 0 20px #ffaa00;
+  animation: lpEmitterGlow 2s ease-in-out infinite alternate;
+  flex-shrink: 0;
 }
 
-.standby-play-triangle {
-  width: 30px;
-  height: 30px;
-  fill: #000000;
-  margin-left: 5px;
-  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.4));
-}
-
-/* Expanding Wave Rings */
-.standby-play-ring {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(255, 215, 0, 0.85);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.standby-play-ring.ring-1 {
-  animation: playRippleWave 2.2s cubic-bezier(0.1, 0.7, 0.1, 1) infinite;
-}
-
-.standby-play-ring.ring-2 {
-  animation: playRippleWave 2.2s cubic-bezier(0.1, 0.7, 0.1, 1) infinite 1s;
-}
-
-@keyframes playRippleWave {
+@keyframes lpEmitterGlow {
   0% {
-    transform: scale(0.85);
-    opacity: 0.95;
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.9);
+    box-shadow: 0 0 4px #fff3b0, 0 0 8px #ffd700;
+    transform: scale(0.9);
   }
-
   100% {
-    transform: scale(1.85);
-    opacity: 0;
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0);
+    box-shadow: 0 0 8px #ffffff, 0 0 16px #ffd700, 0 0 24px #ff9900;
+    transform: scale(1.15);
   }
 }
 
-/* Bottom Announcement Ticker Pill */
-.standby-ticker-pill {
+.lp-title-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(10px, 1.4vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd700 65%, #d49500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. SPOTLIGHT BEAM
+   - Soft yellow light cone spreading downward across wheels
+   - clip-path polygon + linear-gradient, mix-blend-mode: screen
+   - Slowly sway left <-> right (-12deg to +12deg, 5s ease-in-out alternate)
+   - Opacity 0.35 to 0.70
+   -------------------------------------------------------------------------- */
+.lp-spotlight-anchor {
   position: absolute;
-  bottom: 18px;
+  top: 16px;
+  left: clamp(114px, 27.6vw, 291px);
+  width: 0;
+  height: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.lp-spotlight-beam {
+  position: absolute;
+  top: 0;
+  left: -160px;
+  width: 320px;
+  height: 480px;
+  transform-origin: 160px 0;
+  clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, rgba(255, 245, 180, 0.7) 0%, rgba(255, 215, 0, 0.35) 45%, rgba(255, 170, 0, 0.08) 80%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: lpSpotlightSway var(--lp-spotlight-speed) ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes lpSpotlightSway {
+  0% {
+    transform: rotate(-12deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: rotate(12deg);
+    opacity: 0.70;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. STATUS TEXT PILL (Bottom Center)
+   - "VIDEO IS COMING SOON, UNDER MAINTENANCE"
+   - Rounded translucent dark pill with thin gold border
+   - Text fades (opacity 1 -> 0.25, 2s) with moving shine/light sweep across letters
+   - Outer gold glow pulsing with fade
+   -------------------------------------------------------------------------- */
+.lp-status-pill {
+  position: absolute;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 6;
+  z-index: 25;
+  width: max-content;
   max-width: 90%;
-  background: rgba(3, 7, 20, 0.82);
-  border: 1.5px solid rgba(255, 215, 0, 0.75);
-  border-radius: 35px;
-  padding: 8px 24px;
+  background: rgba(8, 12, 24, 0.88);
+  border: 1.5px solid rgba(255, 215, 0, 0.7);
+  border-radius: 30px;
+  padding: 6px clamp(12px, 3vw, 22px);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 215, 0, 0.4);
-  white-space: nowrap;
+  animation: lpStatusPillPulse var(--lp-status-fade-speed) ease-in-out infinite;
   pointer-events: none;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.ticker-text-shimmer {
+.lp-status-text {
   font-family: 'Poppins', sans-serif;
-  font-size: 13.5px;
+  font-size: clamp(10px, 1.8vw, 13px);
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
+  white-space: nowrap;
   background: linear-gradient(90deg, #ffd700 0%, #fff8c4 25%, #ffffff 50%, #fff8c4 75%, #ffd700 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: textShimmerMove 3.2s linear infinite;
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.7));
+  background-clip: text;
+  color: transparent;
+  animation: lpShineSweep 2.8s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
 }
 
-@keyframes textShimmerMove {
+@keyframes lpStatusPillPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow:
+      0 4px 18px rgba(0, 0, 0, 0.85),
+      0 0 20px rgba(255, 215, 0, 0.55);
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.6),
+      0 0 5px rgba(255, 215, 0, 0.15);
+  }
+}
+
+@keyframes lpShineSweep {
   0% {
     background-position: 0% center;
   }
-
   100% {
     background-position: 200% center;
   }
 }
 
-/* Twinkling 4-Point Golden Sparkle Stars */
-.standby-sparkle {
+/* --------------------------------------------------------------------------
+   8. SPARKLE (Bottom-Right)
+   - Small white 4-point star in bottom-right corner
+   - Twinkles (scale + rotate + opacity, 1.5s infinite)
+   -------------------------------------------------------------------------- */
+.lp-sparkle-star {
   position: absolute;
-  color: #fff5b8;
-  font-size: 24px;
-  line-height: 1;
+  bottom: 14px;
+  right: 16px;
+  z-index: 25;
+  width: clamp(16px, 2.5vw, 22px);
+  height: clamp(16px, 2.5vw, 22px);
   pointer-events: none;
-  z-index: 4;
-  text-shadow: 0 0 10px #ffd700, 0 0 20px rgba(255, 215, 0, 0.9);
-  user-select: none;
+  animation: lpSparkleTwinkle var(--lp-sparkle-speed) ease-in-out infinite;
+  transform-origin: center center;
 }
 
-.standby-sparkle.sparkle-1 {
-  top: 14%;
-  right: 18%;
-  animation: sparkleTwinkle 2.4s infinite ease-in-out;
+.lp-sparkle-star svg {
+  width: 100%;
+  height: 100%;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #ffd700);
 }
 
-.standby-sparkle.sparkle-2 {
-  top: 22%;
-  left: 20%;
-  animation: sparkleTwinkle 3.2s infinite ease-in-out 0.8s;
-}
-
-.standby-sparkle.sparkle-3 {
-  bottom: 24%;
-  right: 26%;
-  animation: sparkleTwinkle 2.7s infinite ease-in-out 1.4s;
-}
-
-.standby-sparkle.sparkle-4 {
-  bottom: 26%;
-  left: 18%;
-  animation: sparkleTwinkle 3.5s infinite ease-in-out 2s;
-}
-
-.standby-sparkle.sparkle-5 {
-  top: 50%;
-  right: 10%;
-  animation: sparkleTwinkle 2.5s infinite ease-in-out 0.4s;
-}
-
-@keyframes sparkleTwinkle {
-
-  0%,
-  100% {
-    transform: scale(0.2) rotate(0deg);
+@keyframes lpSparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.25) rotate(0deg);
     opacity: 0.15;
   }
-
   50% {
-    transform: scale(1.25) rotate(45deg);
+    transform: scale(1.35) rotate(45deg);
     opacity: 1;
-    filter: drop-shadow(0 0 14px #ffffff);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .lp-marching-rect,
+  .lp-live-badge,
+  .lp-live-dot,
+  .lp-spotlight-emitter,
+  .lp-spotlight-beam,
+  .lp-wheel-disk,
+  .lp-play-btn,
+  .lp-play-ripple,
+  .lp-status-pill,
+  .lp-status-text,
+  .lp-sparkle-star,
+  .lp-bg-layer,
+  .broadcast-wheel-image {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .lp-spotlight-beam {
+    opacity: 0.5 !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .lp-live-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+  }
+  .lp-title-bar {
+    top: 8px;
+    left: 78px;
+    padding: 3px 10px;
+  }
+  .lp-spotlight-anchor {
+    top: 12px;
+    left: 82px;
+  }
+  .lp-status-pill {
+    bottom: 8px;
+    padding: 4px 12px;
+  }
+  .lp-sparkle-star {
+    bottom: 8px;
+    right: 10px;
   }
 }
 
