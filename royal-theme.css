@@ -680,7 +680,7 @@ body.royal-body {
 .cell-head-time {
   background: #040a1d !important;
   color: #ffd700 !important;
-  font-size: 18px;
+  font-size: 28px;
   font-weight: 900;
   letter-spacing: 1px;
   width: 20%;
@@ -689,7 +689,7 @@ body.royal-body {
 .cell-label-row {
   background: #040a1d !important;
   color: #ffffff !important;
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: 1px;
 }
@@ -697,20 +697,21 @@ body.royal-body {
 .cell-label-jodi {
   background: #040a1d !important;
   color: #ffffff !important;
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
 /* Col 1: Magenta / Pink / Red */
 .theme-col-pink.th-col-head {
-  background:linear-gradient(180deg, #d3004b 0%, #eb6945 100%) !important;;
+  background: linear-gradient(180deg, #d3004b 0%, #eb6945 100%) !important;
+  ;
   color: #ffffff !important;
 }
 
 .results-table-frame .theme-col-pink.td-col-cell,
 .theme-col-pink.td-col-cell {
-  background: #d3004b  !important;
+  background: #d3004b !important;
   color: #ffffff !important;
 }
 
@@ -743,25 +744,25 @@ body.royal-body {
 }
 
 .theme-col-purple.td-col-cell {
-  background: #8729e8!important;
+  background: #8729e8 !important;
   color: #ffffff !important;
 }
 
 /* Table cell Typography */
 .th-time-val {
-  font-size: 18px;
+  font-size: 26px;
   font-weight: 900;
   line-height: 1.1;
 }
 
 .th-time-ampm {
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
 
 .td-digit-num {
-  font-size: 26px;
+  font-size: 34px;
   font-weight: 900;
   line-height: 1;
 }
@@ -797,11 +798,16 @@ body.royal-body {
   min-height: 48px;
   padding: 4px 6px;
   box-sizing: border-box;
-  border-radius: 8px; /* Requirement 5: 8px border radius */
-  border: 1px solid rgba(255, 215, 0, 0.35); /* Requirement 1: thin golden inner border */
-  box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.15); /* Requirement 1: soft inner glow */
-  background: linear-gradient(145deg, #1a1a2e, #0f0f1a); /* Requirement 1: rich gradient background */
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* Requirement 5 */
+  border-radius: 8px;
+  /* Requirement 5: 8px border radius */
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  /* Requirement 1: thin golden inner border */
+  box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.15);
+  /* Requirement 1: soft inner glow */
+  background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+  /* Requirement 1: rich gradient background */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  /* Requirement 5 */
   position: relative;
   z-index: 1;
 }
@@ -810,58 +816,65 @@ body.royal-body {
 /* Red / Pink column tint (~18%) */
 .row-jodi .theme-col-pink .jodi-cell-badge {
   background: linear-gradient(145deg, rgba(211, 0, 75, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
-              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+    linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
 }
 
 /* Green column tint (~18%) */
 .row-jodi .theme-col-green .jodi-cell-badge {
   background: linear-gradient(145deg, rgba(0, 176, 80, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
-              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+    linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
 }
 
 /* Blue column tint (~18%) */
 .row-jodi .theme-col-blue .jodi-cell-badge {
   background: linear-gradient(145deg, rgba(0, 112, 243, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
-              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+    linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
 }
 
 /* Purple column tint (~18%) */
 .row-jodi .theme-col-purple .jodi-cell-badge {
   background: linear-gradient(145deg, rgba(135, 41, 232, 0.18) 0%, rgba(26, 26, 46, 0.85) 100%),
-              linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
+    linear-gradient(145deg, #1a1a2e, #0f0f1a) !important;
 }
 
 /* 2 & 6. Number text: Gold gradient text, bold clamp font, letter-spacing, subtle drop-shadow */
 .row-jodi .td-jodi-num {
   display: inline-block;
   font-family: inherit;
-  font-size: clamp(22px, 2.3vw, 29px); /* Requirement 6: responsive scale */
+  font-size: clamp(22px, 2.3vw, 29px);
+  /* Requirement 6: responsive scale */
   font-weight: 900;
   line-height: 1;
-  letter-spacing: 1px; /* Requirement 2 */
-  background: linear-gradient(180deg, #fff6a8 0%, #ffd700 50%, #ff9f00 100%); /* Requirement 2 */
+  letter-spacing: 1px;
+  /* Requirement 2 */
+  background: linear-gradient(180deg, #fff6a8 0%, #ffd700 50%, #ff9f00 100%);
+  /* Requirement 2 */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.7)); /* Requirement 2: subtle drop shadow without blur */
+  filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.7));
+  /* Requirement 2: subtle drop shadow without blur */
   pointer-events: none;
   user-select: none;
 }
 
 /* 4. Latest result highlight: Pulse glow keyframes */
 @keyframes jodiLatestPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1.05);
     border-color: rgba(255, 215, 0, 0.85);
     box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.25),
-                0 0 10px rgba(255, 215, 0, 0.45);
+      0 0 10px rgba(255, 215, 0, 0.45);
   }
+
   50% {
     transform: scale(1.08);
     border-color: #ffe600;
     box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.45),
-                0 0 18px rgba(255, 215, 0, 0.75);
+      0 0 18px rgba(255, 215, 0, 0.75);
   }
 }
 
@@ -880,7 +893,7 @@ body.royal-body {
 .row-jodi td.td-col-cell:hover .jodi-cell-badge {
   transform: translateY(-2px);
   box-shadow: inset 0 0 16px rgba(255, 215, 0, 0.35),
-              0 6px 16px rgba(255, 215, 0, 0.4);
+    0 6px 16px rgba(255, 215, 0, 0.4);
   border-color: rgba(255, 215, 0, 0.75);
 }
 
@@ -888,7 +901,7 @@ body.royal-body {
 .row-jodi td.td-col-cell.is-latest:hover .jodi-cell-badge {
   transform: scale(1.08) translateY(-2px);
   box-shadow: inset 0 0 22px rgba(255, 215, 0, 0.5),
-              0 8px 22px rgba(255, 215, 0, 0.7);
+    0 8px 22px rgba(255, 215, 0, 0.7);
   border-color: #fff6a8;
 }
 
@@ -900,14 +913,16 @@ body.royal-body {
   box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.15) !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
 .row-jodi td.td-col-cell:not(:has(.jodi-cell-badge)):hover {
   transform: translateY(-2px);
   box-shadow: inset 0 0 16px rgba(255, 215, 0, 0.35),
-              0 6px 16px rgba(255, 215, 0, 0.4) !important;
+    0 6px 16px rgba(255, 215, 0, 0.4) !important;
 }
 
 /* 6. Mobile adjustments for JODI row */
 @media (max-width: 768px) {
+
   .results-table-frame .royal-results-table tr.row-jodi td.td-col-cell,
   .royal-results-table tr.row-jodi td.td-col-cell {
     padding: 3px 2px !important;
@@ -1062,7 +1077,8 @@ body.royal-body {
    Casino live-stream thumbnail panel for non-video standby mode
    ========================================================================== */
 
-:root, .live-placeholder {
+:root,
+.live-placeholder {
   /* Animation Speeds */
   --lp-border-speed: 4s;
   --lp-spotlight-speed: 5s;
@@ -1127,6 +1143,7 @@ body.royal-body {
   0% {
     filter: brightness(1) contrast(1.02);
   }
+
   100% {
     filter: brightness(1.08) contrast(1.05);
   }
@@ -1223,10 +1240,13 @@ body.royal-body {
 }
 
 @keyframes lpDotBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.3;
     transform: scale(0.85);
@@ -1234,9 +1254,12 @@ body.royal-body {
 }
 
 @keyframes lpBadgePulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 8px rgba(229, 9, 20, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.3);
   }
+
   50% {
     box-shadow: 0 0 20px rgba(229, 9, 20, 0.95), 0 0 35px rgba(229, 9, 20, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.6);
   }
@@ -1280,6 +1303,7 @@ body.royal-body {
     box-shadow: 0 0 4px #fff3b0, 0 0 8px #ffd700;
     transform: scale(0.9);
   }
+
   100% {
     box-shadow: 0 0 8px #ffffff, 0 0 16px #ffd700, 0 0 24px #ff9900;
     transform: scale(1.15);
@@ -1325,7 +1349,11 @@ body.royal-body {
   height: 480px;
   transform-origin: 160px 0;
   clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
-  background: linear-gradient(180deg, rgba(255, 245, 180, 0.7) 0%, rgba(255, 215, 0, 0.35) 45%, rgba(255, 170, 0, 0.08) 80%, transparent 100%);
+  background: linear-gradient(105deg,
+      transparent,
+      rgba(255, 255, 255, 0.75),
+      rgba(255, 215, 0, 0.95),
+      transparent) !important;
   mix-blend-mode: screen;
   animation: lpSpotlightSway var(--lp-spotlight-speed) ease-in-out infinite alternate;
   will-change: transform, opacity;
@@ -1336,6 +1364,7 @@ body.royal-body {
     transform: rotate(-12deg);
     opacity: 0.35;
   }
+
   100% {
     transform: rotate(12deg);
     opacity: 0.70;
@@ -1387,12 +1416,15 @@ body.royal-body {
 }
 
 @keyframes lpStatusPillPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     box-shadow:
       0 4px 18px rgba(0, 0, 0, 0.85),
       0 0 20px rgba(255, 215, 0, 0.55);
   }
+
   50% {
     opacity: 0.25;
     box-shadow:
@@ -1405,6 +1437,7 @@ body.royal-body {
   0% {
     background-position: 0% center;
   }
+
   100% {
     background-position: 200% center;
   }
@@ -1435,10 +1468,13 @@ body.royal-body {
 }
 
 @keyframes lpSparkleTwinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(0.25) rotate(0deg);
     opacity: 0.15;
   }
+
   50% {
     transform: scale(1.35) rotate(45deg);
     opacity: 1;
@@ -1449,6 +1485,7 @@ body.royal-body {
    ACCESSIBILITY & REDUCED MOTION
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+
   .lp-marching-rect,
   .lp-live-badge,
   .lp-live-dot,
@@ -1466,6 +1503,7 @@ body.royal-body {
     transform: none !important;
     opacity: 1 !important;
   }
+
   .lp-spotlight-beam {
     opacity: 0.5 !important;
   }
@@ -1478,19 +1516,23 @@ body.royal-body {
     left: 8px;
     padding: 3px 8px;
   }
+
   .lp-title-bar {
     top: 8px;
     left: 78px;
     padding: 3px 10px;
   }
+
   .lp-spotlight-anchor {
     top: 12px;
     left: 82px;
   }
+
   .lp-status-pill {
     bottom: 8px;
     padding: 4px 12px;
   }
+
   .lp-sparkle-star {
     bottom: 8px;
     right: 10px;

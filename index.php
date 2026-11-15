@@ -246,20 +246,6 @@ if ($conn) {
             </div>
           </div>
 
-          <!-- 3. Glowing Red Live Shubhank Broadcast Badge -->
-          <!-- <div>
-            <div class="live-broadcast-pill-badge">
-              <div class="shubhank-live-tag">
-                <span class="live-radio-dot"></span> ((&bull;)) LIVE
-              </div>
-              <div class="shubhank-badge-title">SHUBHANK</div>
-              <div class="shubhank-badge-sub">BROADCAST</div>
-            </div>
-            <div class="indicative-text-notice">
-              This Image Is Just Indicative Image
-            </div>
-          </div> -->
-
           <!-- 4. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
             <div class="coins-promo-img-wrap">
@@ -499,16 +485,6 @@ if ($conn) {
                 </div>
               </div>
             </div>
-
-            <!-- Bottom bar of Live Broadcast Area -->
-            <!-- <div class="broadcast-bottom-bar">
-              <div class="broadcast-area-label">
-                <span class="live-indicator-dot"></span> LIVE BROADCAST AREA
-              </div>
-              <div class="visitor-pill-box">
-                <span class="visitor-eye-icon">👁</span> Visitor: <span id="visitorCount" class="visitor-count-num">78643210</span>
-              </div>
-            </div> -->
           </div>
 
           <!-- 6. Lucky Number For Prediction Card (Bottom Right) -->
