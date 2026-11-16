@@ -165,7 +165,7 @@ if ($conn) {
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200, user-scalable=yes" />
   <title>PlayShree RashiBhavishya - Official Lottery | Play • Predict • Win</title>
   <meta name="description" content="PlayShree RashiBhavishya Official Lottery Game. Play, Predict & Win big prizes daily.">
   <meta name="keywords" content="PlayShree RashiBhavishya, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
@@ -303,9 +303,13 @@ if ($conn) {
                         <th class="cell-head-time">TIME</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest = ($idx === 0) ? 'is-latest' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
                         ?>
-                          <th class="<?= $col_class ?> th-col-head <?= $is_latest ?>">
+                          <th class="<?= $col_class ?> th-col-head">
+                          <th class="<?= $col_class ?> th-col-head <?= $is_latest_col ?>">
+                            <?php if ($idx === 0): ?>
+                              <div class="live-col-beacon-pill"><span class="beacon-dot"></span> LIVE</div>
+                            <?php endif; ?>
                             <div class="th-time-val"><?= htmlspecialchars($c['line1']) ?></div>
                             <div class="th-time-ampm"><?= htmlspecialchars(str_replace('.', '', $c['line2'])) ?></div>
                           </th>
@@ -317,18 +321,20 @@ if ($conn) {
                         <th class="cell-label-row">A</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest = ($idx === 0) ? 'is-latest' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['A'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['A'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest_col ?>"><span class="td-digit-num"><?= $c['A'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
                       <tr class="row-b">
                         <th class="cell-label-row">B</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest = ($idx === 0) ? 'is-latest' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['B'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['B'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest_col ?>"><span class="td-digit-num"><?= $c['B'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
                       <tr class="row-jodi">
@@ -336,6 +342,7 @@ if ($conn) {
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
                           $is_latest = ($idx === 0) ? 'is-latest' : '';
+                          $is_latest = ($idx === 0) ? 'is-latest is-latest-col' : '';
                         ?>
                           <td class="<?= $col_class ?> td-col-cell jodi-col-cell <?= $is_latest ?>">
                             <div class="jodi-cell-badge">

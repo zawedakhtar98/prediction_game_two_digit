@@ -1287,10 +1287,7 @@ body.royal-body {
     letter-spacing: 0.5px;
   }
   .royal-nav-link{
-    font-size: 26px !important;
-  }
-  .cell-head-time{
-    font-size: 55px;
+    font-size: 26px;
   }
 }
 
@@ -1352,7 +1349,7 @@ body.royal-body {
 .live-broadcast-frame {
   position: relative;
   border-radius: 20px;
-  padding: 10px;
+  padding: 3px;
   background: #000000;
   overflow: hidden;
   box-shadow: 0 0 25px rgba(255, 215, 0, 0.45), 0 0 50px rgba(255, 0, 85, 0.2);
@@ -1688,7 +1685,7 @@ body.royal-body {
 .lp-spotlight-anchor {
   position: absolute;
   top: 16px;
-  left: clamp(114px, 27.6vw, 291px);
+  left: clamp(131px, 53.6vw, 420px);
   width: 0;
   height: 0;
   z-index: 12;
@@ -1906,9 +1903,6 @@ body.royal-body {
   .lp-sparkle-star {
     bottom: 8px;
     right: 10px;
-  }
-  .royal-nav-link{
-    font-size: 26px !important;
   }
 }
 
@@ -3284,569 +3278,681 @@ body.royal-body {
 }
 
 /* ==========================================================================
-   COMPREHENSIVE MOBILE RESPONSIVE SYSTEM (FULL DUAL-COLUMN PRESERVATION)
-   Maintains the exact same visual layout while ensuring all fonts are crisp & visible
+   USER LEFT PANEL & BUTTONS RESPONSIVE SCALING (MOBILE & TABLET)
    ========================================================================== */
 
-/* Tablet Screens (max-width: 991px) */
+/* Tablet & Medium Screens (max-width: 991px) */
 @media (max-width: 991px) {
-  .royal-app-container {
-    padding: 10px 10px 30px;
+  .royal-sidebar-col {
+    gap: 10px;
   }
 
-  .brand-title {
-    font-size: 24px;
+  .seal-brand-title {
+    font-size: 16.5px;
+    font-weight: 900;
   }
 
-  .brand-crown-icon {
-    width: 60px;
-  }
-
-  .header-slogan-wrap {
-    font-size: 20px;
+  .seal-brand-sub {
+    font-size: 15.5px;
+    font-weight: 900;
   }
 
   .btn-royal-claim {
-    font-size: 14.5px;
-    padding: 8px 14px;
+    font-size: 15.5px;
+    font-weight: 900;
+    padding: 8px 16px;
+    width: 95%;
   }
 
   .btn-royal-about {
-    font-size: 13.5px;
-    padding: 8px 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 8px 16px;
+    width: 95%;
   }
 
   .btn-royal-gold-action {
-    font-size: 15px;
-    padding: 9px 14px;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 9px 16px;
   }
 }
 
-/* Mobile Screens (max-width: 768px) */
+/* Mobile Devices & Phones (max-width: 768px) */
 @media (max-width: 768px) {
-  /* 1. App Container & Global Frame */
-  .royal-app-container {
-    padding: 6px 4px 24px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
+  /* Frame & Layout proportions */
   .royal-main-frame {
-    padding: 8px 4px 10px !important;
-    border-radius: 14px !important;
-    outline-width: 1px !important;
+    padding: 10px 6px !important;
+    border-radius: 16px !important;
   }
 
   .royal-main-frame > .row {
-    --bs-gutter-x: 5px !important;
-    --bs-gutter-y: 6px !important;
+    --bs-gutter-x: 6px !important;
+    --bs-gutter-y: 8px !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
 
-  /* Dual-Column side-by-side proportions for mobile */
+  /* Optimize left sidebar and main content width to keep side-by-side UI legible */
   .royal-sidebar-col {
     width: 32% !important;
-    padding-left: 2px !important;
-    padding-right: 2px !important;
-    gap: 6px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    gap: 8px !important;
   }
 
   .royal-content-col {
     width: 68% !important;
-    padding-left: 2px !important;
-    padding-right: 2px !important;
-    gap: 6px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    gap: 8px !important;
   }
 
-  /* 2. Top Header */
-  .royal-header {
-    padding: 4px 4px 6px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .header-corner-flourish {
-    width: 50px !important;
-    height: 50px !important;
-  }
-
-  .brand-crown-icon {
-    width: 36px !important;
-    height: auto !important;
-  }
-
-  .brand-title {
-    font-size: 15px !important;
-    line-height: 1.1 !important;
-    letter-spacing: -0.3px !important;
-  }
-
-  .brand-subtitle {
-    font-size: 8.5px !important;
-    letter-spacing: 1.5px !important;
-    margin-top: 1px !important;
-  }
-
-  .header-slogan-wrap {
-    font-size: 13.5px !important;
-    line-height: 1.1 !important;
-    padding-right: 2px !important;
-  }
-
-  .header-slogan-wrap > div:nth-child(2) {
-    font-size: 15px !important;
-    padding-right: 2px !important;
-  }
-
-  .slogan-stars {
-    font-size: 10px !important;
-  }
-
-  /* 3. Navigation Bar */
-  .royal-nav-bar {
-    padding: 5px 6px !important;
-    margin-bottom: 6px !important;
-    border-radius: 10px !important;
-    gap: 4px !important;
-  }
-
-  .nav-links-group {
-    gap: 3px !important;
-  }
-
-  .royal-nav-link {
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    padding: 3.5px 7px !important;
-    border-radius: 14px !important;
-  }
-
-  .nav-tools-group {
-    gap: 3px !important;
-  }
-
-  .royal-date-input {
-    font-size: 11.5px !important;
-    padding: 3.5px 5px !important;
-    max-width: 110px !important;
-    border-radius: 14px !important;
-  }
-
-  .royal-search-btn {
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    padding: 3.5px 7px !important;
-    border-radius: 14px !important;
-  }
-
-  /* 4. Left Sidebar Components */
-  /* 4a. Zodiac Seal Card */
+  /* 1. Zodiac Seal Card Mobile Enhancement */
   .sidebar-seal-card {
-    padding: 6px 3px 5px !important;
-    border-radius: 10px !important;
+    padding: 8px 4px 6px !important;
+    border-radius: 12px !important;
   }
 
   .seal-img-wrap {
-    width: 52px !important;
-    height: 52px !important;
-    margin: 0 auto 3px !important;
+    width: clamp(52px, 15vw, 75px) !important;
+    height: clamp(52px, 15vw, 75px) !important;
+    margin: 0 auto 4px !important;
   }
 
   .seal-brand-title {
-    font-size: 13px !important;
+    font-size: clamp(14.5px, 3.6vw, 17px) !important;
     font-weight: 900 !important;
-    line-height: 1.1 !important;
+    letter-spacing: -0.2px;
+    line-height: 1.15 !important;
   }
 
   .seal-brand-sub {
-    font-size: 12px !important;
+    font-size: clamp(13.5px, 3.4vw, 16px) !important;
     font-weight: 900 !important;
-    line-height: 1.1 !important;
+    line-height: 1.15 !important;
   }
 
   .seal-brand-domain {
-    font-size: 9.5px !important;
+    font-size: clamp(11px, 2.7vw, 13px) !important;
     font-weight: 800 !important;
   }
 
   .seal-official-text {
-    font-size: 8px !important;
+    font-size: clamp(9.5px, 2.3vw, 11px) !important;
     font-weight: 800 !important;
-    letter-spacing: 0.3px !important;
-    margin-top: 2px !important;
+    letter-spacing: 0.5px !important;
+    margin-top: 3px !important;
   }
 
-  /* 4b. Clock, Date & Next Result Pills */
+  /* 2. Clock & Date Pills Mobile Enhancement */
   .sidebar-pills-wrap {
-    gap: 4px !important;
+    gap: 6px !important;
   }
 
   .royal-pill-widget {
-    padding: 4px 4px !important;
-    gap: 4px !important;
-    border-radius: 18px !important;
+    padding: 6px 5px !important;
+    gap: 5px !important;
+    border-radius: 25px !important;
   }
 
   .pill-icon-circle {
-    width: 20px !important;
-    height: 20px !important;
-    font-size: 12px !important;
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 15px !important;
   }
 
   .pill-time-main {
-    font-size: 12.5px !important;
+    font-size: clamp(14px, 3.4vw, 16.5px) !important;
     font-weight: 900 !important;
-    letter-spacing: 0px !important;
-    line-height: 1.1 !important;
+    letter-spacing: 0.2px !important;
   }
 
   .pill-ampm-sub {
-    font-size: 9.5px !important;
+    font-size: clamp(11.5px, 2.7vw, 13px) !important;
     font-weight: 800 !important;
-    line-height: 1 !important;
   }
 
   .pill-date-text {
-    font-size: 11.5px !important;
+    font-size: clamp(13.5px, 3.2vw, 15.5px) !important;
     font-weight: 900 !important;
-    letter-spacing: 0px !important;
-    line-height: 1.1 !important;
+    letter-spacing: 0.2px !important;
   }
 
-  /* 4c. Free Gift Promo Block */
+  /* 4. Free Gift Promo Block Mobile Enhancement */
   .free-gift-promo-block {
-    padding-top: 1px !important;
+    padding-top: 2px !important;
   }
 
   .coins-promo-img-wrap {
-    max-width: 70px !important;
-    margin: 0 auto !important;
+    max-width: 85px;
+    margin: 0 auto;
+  }
+
+  .gift-gold-text1 {
+    font-size: clamp(14.5px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+  }
+
+  .gift-gold-text2 {
+    font-size: clamp(14.5px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+  }
+
+  .gift-white-text {
+    font-size: clamp(11px, 2.6vw, 13px) !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    margin-top: 2px !important;
+  }
+
+  /* 5. Claim Now Button (Left Panel) */
+  .gift-box-img-wrap {
+    max-width: 75px;
+    margin: 0 auto 3px;
+  }
+
+  .btn-royal-claim {
+    width: 100% !important;
+    padding: 9px 4px !important;
+    font-size: clamp(13.5px, 3.3vw, 16px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 25px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 6. About Us Button (Left Panel) */
+  .btn-royal-about {
+    width: 100% !important;
+    padding: 8px 4px !important;
+    font-size: clamp(13px, 3.2vw, 15px) !important;
+    font-weight: 800 !important;
+    border-radius: 25px !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Action Buttons (Right Section): SHUBHANK & DISCLAIMER */
+  .action-buttons-row {
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+
+  .btn-royal-gold-action {
+    font-size: clamp(14px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+    padding: 9px 8px !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 25px !important;
+    gap: 6px !important;
+  }
+
+  .btn-royal-gold-action .action-icon {
+    font-size: clamp(16px, 4vw, 19px) !important;
+  }
+
+  /* Navigation Bar Buttons */
+  .royal-nav-bar {
+    padding: 6px 10px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .royal-nav-link {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 6px 11px !important;
+  }
+
+  .royal-search-btn {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 6px 12px !important;
+  }
+
+  .royal-date-input {
+    font-size: 13.5px !important;
+    padding: 5px 8px !important;
+  }
+
+  /* Footer & Modal Action Buttons */
+  .footer-play-now-btn {
+    font-size: 14px !important;
+    font-weight: 900 !important;
+  }
+
+  .btn-royal-submit {
+    font-size: 16px !important;
+    padding: 10px 24px !important;
+    font-weight: 900 !important;
+  }
+}
+
+/* Extra-Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .royal-sidebar-col {
+    width: 33% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    gap: 7px !important;
+  }
+
+  .royal-content-col {
+    width: 67% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .sidebar-seal-card {
+    padding: 7px 3px 5px !important;
+  }
+
+  .seal-brand-title {
+    font-size: 14.5px !important;
+  }
+
+  .seal-brand-sub {
+    font-size: 13.5px !important;
+  }
+
+  .seal-brand-domain {
+    font-size: 10.5px !important;
+  }
+
+  .seal-official-text {
+    font-size: 9px !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  .royal-pill-widget {
+    padding: 5px 3px !important;
+    gap: 4px !important;
+  }
+
+  .pill-icon-circle {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 13px !important;
+  }
+
+  .pill-time-main {
+    font-size: 14px !important;
+  }
+
+  .pill-ampm-sub {
+    font-size: 11px !important;
+  }
+
+  .pill-date-text {
+    font-size: 13px !important;
   }
 
   .gift-gold-text1,
   .gift-gold-text2 {
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    line-height: 1.1 !important;
-    margin-top: 2px !important;
+    font-size: 14px !important;
   }
 
   .gift-white-text {
-    font-size: 9px !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    margin-top: 2px !important;
-  }
-
-  /* 4d. Gift Box & CLAIM NOW Button */
-  .gift-box-img-wrap {
-    max-width: 60px !important;
-    margin: 0 auto 2px !important;
+    font-size: 10.5px !important;
   }
 
   .btn-royal-claim {
-    width: 100% !important;
-    padding: 7px 2px !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.3px !important;
-    border-radius: 18px !important;
-    white-space: nowrap !important;
+    font-size: 13.5px !important;
+    padding: 8px 2px !important;
   }
 
-  /* 4e. About Us Button */
   .btn-royal-about {
-    width: 100% !important;
-    padding: 6px 2px !important;
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    border-radius: 18px !important;
-    gap: 3px !important;
-    white-space: nowrap !important;
-  }
-
-  /* 5. Right Content Components */
-  /* 5a. Top Announcement Banner Card */
-  .prediction-banner-card {
-    padding: 6px 8px !important;
-    border-radius: 12px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .banner-headline {
-    font-size: 11px !important;
-    font-weight: 900 !important;
-    gap: 4px !important;
-    letter-spacing: 0.3px !important;
-  }
-
-  .banner-target-icon {
-    font-size: 12px !important;
-  }
-
-  .banner-subtitle {
-    font-size: 9.5px !important;
-    font-weight: 700 !important;
-    padding: 3px 6px !important;
-    border-radius: 12px !important;
-    margin-top: 4px !important;
-  }
-
-  .banner-hand-icon {
-    font-size: 13px !important;
-  }
-
-  /* 5b. Results Table */
-  .results-table-frame {
-    border-radius: 12px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .royal-results-table th,
-  .royal-results-table td {
-    padding: 5px 3px !important;
-  }
-
-  .cell-head-time {
-    font-size: 14px !important;
-    letter-spacing: 0.5px !important;
-    min-width: 54px !important;
-    max-width: 58px !important;
-    padding: 6px 2px !important;
-  }
-
-  .cell-label-row {
-    font-size: 16px !important;
-    padding: 6px 2px !important;
-  }
-
-  .cell-label-jodi {
-    font-size: 13px !important;
-    letter-spacing: 0.5px !important;
-    padding: 6px 2px !important;
-  }
-
-  .royal-results-table th.th-col-head {
-    min-width: 44px !important;
-    padding: 4px 2px !important;
-  }
-
-  .th-time-val {
     font-size: 12.5px !important;
-    line-height: 1.1 !important;
-  }
-
-  .th-time-ampm {
-    font-size: 9.5px !important;
-  }
-
-  .td-digit-num {
-    font-size: 16px !important;
-    line-height: 1 !important;
-  }
-
-  .row-jodi .jodi-cell-badge {
-    min-height: 28px !important;
-    padding: 2px 2px !important;
-    border-radius: 6px !important;
-  }
-
-  .row-jodi .td-jodi-num {
-    font-size: 14.5px !important;
-    letter-spacing: 0.3px !important;
-  }
-
-  /* 5c. Action Buttons (SHUBHANK & DISCLAIMER) */
-  .action-buttons-row {
-    gap: 6px !important;
-    margin-top: 4px !important;
-    margin-bottom: 6px !important;
+    padding: 7px 2px !important;
   }
 
   .btn-royal-gold-action {
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    padding: 7px 4px !important;
-    border-radius: 18px !important;
-    gap: 4px !important;
-    letter-spacing: 0.3px !important;
+    font-size: 14px !important;
+    padding: 8px 4px !important;
   }
 
   .btn-royal-gold-action .action-icon {
-    font-size: 14px !important;
-  }
-
-  /* 5d. Live Broadcast Area */
-  .live-broadcast-frame {
-    border-radius: 12px !important;
-    padding: 6px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .lp-live-badge {
-    padding: 2px 6px !important;
-    font-size: 9px !important;
-    top: 6px !important;
-    left: 6px !important;
-  }
-
-  .lp-status-pill {
-    padding: 3px 8px !important;
-    border-radius: 15px !important;
-    bottom: 8px !important;
-  }
-
-  .lp-status-text {
-    font-size: 8.5px !important;
-    letter-spacing: 0.3px !important;
-  }
-
-  /* 5e. Lucky Number For Prediction Card */
-  .prediction-box-card {
-    padding: 8px 6px !important;
-    border-radius: 12px !important;
-  }
-
-  .prediction-card-header {
-    gap: 4px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .swastik-red {
-    font-size: 13px !important;
-  }
-
-  .prediction-card-title {
-    font-size: 11px !important;
-    font-weight: 900 !important;
-  }
-
-  .lotus-flower-icon {
-    font-size: 13px !important;
-  }
-
-  .pred-row-item {
-    gap: 4px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .circle-badge-letter {
-    width: 20px !important;
-    height: 20px !important;
-    font-size: 11px !important;
-  }
-
-  .pred-num-box {
-    width: 24px !important;
-    height: 24px !important;
-    font-size: 13px !important;
-    border-radius: 4px !important;
-  }
-
-  .golden-om-plaque {
-    padding: 4px 6px !important;
-    border-radius: 8px !important;
-    gap: 4px !important;
-  }
-
-  .om-symbol-char {
-    font-size: 18px !important;
-  }
-
-  .plaque-crown-icon {
-    font-size: 10px !important;
-  }
-
-  .plaque-title {
-    font-size: 10.5px !important;
-    font-weight: 900 !important;
-  }
-
-  .plaque-subtitle {
-    font-size: 9.5px !important;
-    font-weight: 800 !important;
-  }
-
-  .plaque-lottery-tag {
-    font-size: 6.5px !important;
-  }
-
-  /* 6. Royal Bottom Footer */
-  .royal-bottom-footer {
-    margin-top: 10px !important;
-  }
-
-  .footer-pill-bar {
-    padding: 5px 6px !important;
-    border-radius: 12px !important;
-    gap: 4px !important;
-  }
-
-  .footer-item {
-    font-size: 8.5px !important;
-    font-weight: 800 !important;
-    gap: 3px !important;
-  }
-
-  .footer-play-now-btn {
-    font-size: 9px !important;
-    font-weight: 900 !important;
-    gap: 3px !important;
+    font-size: 15px !important;
   }
 }
 
-/* Extra-Small Mobile Screens (max-width: 380px) */
-@media (max-width: 380px) {
-  .brand-title {
-    font-size: 13px !important;
-  }
+/* ==========================================================================
+   USER LEFT PANEL & BUTTONS RESPONSIVE SCALING (MOBILE & TABLET)
+   ========================================================================== */
 
-  .brand-crown-icon {
-    width: 30px !important;
-  }
-
-  .header-slogan-wrap {
-    font-size: 12px !important;
+/* Tablet & Medium Screens (max-width: 991px) */
+@media (max-width: 991px) {
+  .royal-sidebar-col {
+    gap: 10px;
   }
 
   .seal-brand-title {
-    font-size: 11.5px !important;
+    font-size: 16.5px;
+    font-weight: 900;
   }
 
   .seal-brand-sub {
-    font-size: 11px !important;
-  }
-
-  .pill-time-main {
-    font-size: 11px !important;
+    font-size: 15.5px;
+    font-weight: 900;
   }
 
   .btn-royal-claim {
-    font-size: 11px !important;
+    font-size: 15.5px;
+    font-weight: 900;
+    padding: 8px 16px;
+    width: 95%;
   }
 
   .btn-royal-about {
-    font-size: 10.5px !important;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 8px 16px;
+    width: 95%;
   }
 
   .btn-royal-gold-action {
+    font-size: 16px;
+    font-weight: 900;
+    padding: 9px 16px;
+  }
+}
+
+/* Mobile Devices & Phones (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Frame & Layout proportions */
+  .royal-main-frame {
+    padding: 10px 6px !important;
+    border-radius: 16px !important;
+  }
+
+  .royal-main-frame > .row {
+    --bs-gutter-x: 6px !important;
+    --bs-gutter-y: 8px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Optimize left sidebar and main content width to keep side-by-side UI legible */
+  .royal-sidebar-col {
+    width: 32% !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    gap: 8px !important;
+  }
+
+  .royal-content-col {
+    width: 68% !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    gap: 8px !important;
+  }
+
+  /* 1. Zodiac Seal Card Mobile Enhancement */
+  .sidebar-seal-card {
+    padding: 8px 4px 6px !important;
+    border-radius: 12px !important;
+  }
+
+  .seal-img-wrap {
+    width: clamp(52px, 15vw, 75px) !important;
+    height: clamp(52px, 15vw, 75px) !important;
+    margin: 0 auto 4px !important;
+  }
+
+  .seal-brand-title {
+    font-size: clamp(14.5px, 3.6vw, 17px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.2px;
+    line-height: 1.15 !important;
+  }
+
+  .seal-brand-sub {
+    font-size: clamp(13.5px, 3.4vw, 16px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+  }
+
+  .seal-brand-domain {
+    font-size: clamp(11px, 2.7vw, 13px) !important;
+    font-weight: 800 !important;
+  }
+
+  .seal-official-text {
+    font-size: clamp(9.5px, 2.3vw, 11px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    margin-top: 3px !important;
+  }
+
+  /* 2. Clock & Date Pills Mobile Enhancement */
+  .sidebar-pills-wrap {
+    gap: 6px !important;
+  }
+
+  .royal-pill-widget {
+    padding: 6px 5px !important;
+    gap: 5px !important;
+    border-radius: 25px !important;
+  }
+
+  .pill-icon-circle {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 15px !important;
+  }
+
+  .pill-time-main {
+    font-size: clamp(14px, 3.4vw, 16.5px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  .pill-ampm-sub {
+    font-size: clamp(11.5px, 2.7vw, 13px) !important;
+    font-weight: 800 !important;
+  }
+
+  .pill-date-text {
+    font-size: clamp(13.5px, 3.2vw, 15.5px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  /* 4. Free Gift Promo Block Mobile Enhancement */
+  .free-gift-promo-block {
+    padding-top: 2px !important;
+  }
+
+  .coins-promo-img-wrap {
+    max-width: 85px;
+    margin: 0 auto;
+  }
+
+  .gift-gold-text1 {
+    font-size: clamp(14.5px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+  }
+
+  .gift-gold-text2 {
+    font-size: clamp(14.5px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+  }
+
+  .gift-white-text {
+    font-size: clamp(11px, 2.6vw, 13px) !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    margin-top: 2px !important;
+  }
+
+  /* 5. Claim Now Button (Left Panel) */
+  .gift-box-img-wrap {
+    max-width: 75px;
+    margin: 0 auto 3px;
+  }
+
+  .btn-royal-claim {
+    width: 100% !important;
+    padding: 9px 4px !important;
+    font-size: clamp(13.5px, 3.3vw, 16px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 25px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 6. About Us Button (Left Panel) */
+  .btn-royal-about {
+    width: 100% !important;
+    padding: 8px 4px !important;
+    font-size: clamp(13px, 3.2vw, 15px) !important;
+    font-weight: 800 !important;
+    border-radius: 25px !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Action Buttons (Right Section): SHUBHANK & DISCLAIMER */
+  .action-buttons-row {
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+
+  .btn-royal-gold-action {
+    font-size: clamp(14px, 3.5vw, 17px) !important;
+    font-weight: 900 !important;
+    padding: 9px 8px !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 25px !important;
+    gap: 6px !important;
+  }
+
+  .btn-royal-gold-action .action-icon {
+    font-size: clamp(16px, 4vw, 19px) !important;
+  }
+
+  /* Navigation Bar Buttons */
+  .royal-nav-bar {
+    padding: 6px 10px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .royal-nav-link {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 6px 11px !important;
+  }
+
+  .royal-search-btn {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    padding: 6px 12px !important;
+  }
+
+  .royal-date-input {
+    font-size: 13.5px !important;
+    padding: 5px 8px !important;
+  }
+
+  /* Footer & Modal Action Buttons */
+  .footer-play-now-btn {
+    font-size: 14px !important;
+    font-weight: 900 !important;
+  }
+
+  .btn-royal-submit {
+    font-size: 16px !important;
+    padding: 10px 24px !important;
+    font-weight: 900 !important;
+  }
+}
+
+/* Extra-Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .royal-sidebar-col {
+    width: 33% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    gap: 7px !important;
+  }
+
+  .royal-content-col {
+    width: 67% !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .sidebar-seal-card {
+    padding: 7px 3px 5px !important;
+  }
+
+  .seal-brand-title {
+    font-size: 14.5px !important;
+  }
+
+  .seal-brand-sub {
+    font-size: 13.5px !important;
+  }
+
+  .seal-brand-domain {
+    font-size: 10.5px !important;
+  }
+
+  .seal-official-text {
+    font-size: 9px !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  .royal-pill-widget {
+    padding: 5px 3px !important;
+    gap: 4px !important;
+  }
+
+  .pill-icon-circle {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 13px !important;
+  }
+
+  .pill-time-main {
+    font-size: 14px !important;
+  }
+
+  .pill-ampm-sub {
     font-size: 11px !important;
   }
 
-  .cell-head-time {
-    font-size: 12px !important;
-    min-width: 48px !important;
-  }
-
-  .cell-label-row {
-    font-size: 14px !important;
-  }
-
-  .td-digit-num {
-    font-size: 14px !important;
-  }
-
-  .row-jodi .td-jodi-num {
+  .pill-date-text {
     font-size: 13px !important;
+  }
+
+  .gift-gold-text1,
+  .gift-gold-text2 {
+    font-size: 14px !important;
+  }
+
+  .gift-white-text {
+    font-size: 10.5px !important;
+  }
+
+  .btn-royal-claim {
+    font-size: 13.5px !important;
+    padding: 8px 2px !important;
+  }
+
+  .btn-royal-about {
+    font-size: 12.5px !important;
+    padding: 7px 2px !important;
+  }
+
+  .btn-royal-gold-action {
+    font-size: 14px !important;
+    padding: 8px 4px !important;
+  }
+
+  .btn-royal-gold-action .action-icon {
+    font-size: 15px !important;
   }
 }
