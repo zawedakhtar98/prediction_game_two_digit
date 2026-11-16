@@ -81,8 +81,9 @@ try {
                             <th class="cell-head-time">TIME</th>
                             <?php foreach ($cols as $idx => $c): 
                                 $col_class = $color_classes[$idx % 4];
+                                $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
-                                <th class="<?= $col_class ?> th-col-head">
+                                <th class="<?= $col_class ?> th-col-head <?= $is_latest ?>">
                                     <div class="th-time-val"><?= htmlspecialchars($c['line1']) ?></div>
                                     <div class="th-time-ampm"><?= htmlspecialchars(str_replace('.', '', $c['line2'])) ?></div>
                                 </th>
@@ -94,16 +95,18 @@ try {
                             <th class="cell-label-row">A</th>
                             <?php foreach ($cols as $idx => $c): 
                                 $col_class = $color_classes[$idx % 4];
+                                $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
-                                <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['A'] ?></span></td>
+                                <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['A'] ?></span></td>
                             <?php endforeach; ?>
                         </tr>
                         <tr class="row-b">
                             <th class="cell-label-row">B</th>
                             <?php foreach ($cols as $idx => $c): 
                                 $col_class = $color_classes[$idx % 4];
+                                $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
-                                <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['B'] ?></span></td>
+                                <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['B'] ?></span></td>
                             <?php endforeach; ?>
                         </tr>
                         <tr class="row-jodi">

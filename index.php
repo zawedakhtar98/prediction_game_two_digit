@@ -165,7 +165,7 @@ if ($conn) {
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=1200, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PlayShree RashiBhavishya - Official Lottery | Play • Predict • Win</title>
   <meta name="description" content="PlayShree RashiBhavishya Official Lottery Game. Play, Predict & Win big prizes daily.">
   <meta name="keywords" content="PlayShree RashiBhavishya, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
@@ -283,7 +283,8 @@ if ($conn) {
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
             <div class="banner-headline">
-              <span>🎯 CHECK TODAY'S LUCKY NUMBER PREDICTION</span>
+              <span class="banner-target-icon">🎯</span>
+              <span class="banner-headline-text">CHECK TODAY'S LUCKY NUMBER PREDICTION</span>
             </div>
             <div class="banner-subtitle" id="bannerSubtitle">
               <span class="banner-hand-icon pe-4" id="bannerHandIcon">👇</span>
@@ -302,8 +303,9 @@ if ($conn) {
                         <th class="cell-head-time">TIME</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
+                          $is_latest = ($idx === 0) ? 'is-latest' : '';
                         ?>
-                          <th class="<?= $col_class ?> th-col-head">
+                          <th class="<?= $col_class ?> th-col-head <?= $is_latest ?>">
                             <div class="th-time-val"><?= htmlspecialchars($c['line1']) ?></div>
                             <div class="th-time-ampm"><?= htmlspecialchars(str_replace('.', '', $c['line2'])) ?></div>
                           </th>
@@ -315,16 +317,18 @@ if ($conn) {
                         <th class="cell-label-row">A</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
+                          $is_latest = ($idx === 0) ? 'is-latest' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['A'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['A'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
                       <tr class="row-b">
                         <th class="cell-label-row">B</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
+                          $is_latest = ($idx === 0) ? 'is-latest' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['B'] ?></span></td>
+                          <td class="<?= $col_class ?> td-col-cell <?= $is_latest ?>"><span class="td-digit-num"><?= $c['B'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
                       <tr class="row-jodi">
@@ -400,13 +404,13 @@ if ($conn) {
               </div>
 
               <!-- HUD overlay -->
-              <div class="hud" id="hud">
+              <div class="hud" id="hud" style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
                 <div class="hud-inner">
                   <div class="top-bar">
-                    <!-- <div class="badge-live">
-                      <span class="dot" style="background: #10eb10;"></span>
-                      LIVE
-                    </div> -->
+                    <div class="lp-live-badge">
+                      <span class="lp-live-dot"></span>
+                      <span>LIVE</span>
+                    </div>
 
                     <!-- Ajanta Digital LED Wall Clock (Visible during Play Time) -->
                     <div class="ajanta-led-clock" id="liveAjantaClock">
@@ -458,14 +462,6 @@ if ($conn) {
                 <svg class="lp-marching-lights-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
                   <rect class="lp-marching-rect" x="0.6" y="0.6" width="98.8" height="98.8" rx="2" ry="2" />
                 </svg>
-
-                <!-- 2. LIVE Badge (Top-Left) -->
-                <div class="lp-live-badge">
-                  <span class="lp-live-dot"></span>
-                  <span>LIVE</span>
-                </div>
-
-              
 
                 <!-- 4. Spotlight Beam (Swaying Cone from Emitter) -->
                 <div class="lp-spotlight-anchor">
@@ -579,7 +575,9 @@ if ($conn) {
       }
 
       // Ajanta LED Wall Watch Controller (IST Accurate)
-      const istDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const istDate = new Date(now.toLocaleString('en-US', {
+        timeZone: 'Asia/Kolkata'
+      }));
       let hours = istDate.getHours();
       const minutes = istDate.getMinutes();
       const seconds = istDate.getSeconds();
@@ -688,7 +686,7 @@ if ($conn) {
       }
     });
 
-   
+
     let currentSlot = null;
     let activeVideoKey = null;
     let videoRequestInProgress = false;

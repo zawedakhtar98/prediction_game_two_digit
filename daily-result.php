@@ -48,7 +48,7 @@ $visible_rows = array_values(array_filter($two_digit_results, static function ($
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=1200, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Result - PlayShree RashiBhavishya</title>
   <meta name="description" content="View daily lottery draw results for PlayShree RashiBhavishya Official Lottery.">
   
