@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Server Maintenance - PlayShree RashiBhavishya</title>
+  <title>Server Maintenance - JaiShambhu.com</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,7 +198,7 @@
 
 <body>
   <div class="downtime-card">
-    <div class="brand-title">PlayShree RashiBhavishya</div>
+    <div class="brand-title">JaiShambhu.com</div>
     <div class="brand-sub">Official Lottery &bull; Live Prediction &amp; Draw Portal</div>
 
     <div class="pulse-icon-wrap">

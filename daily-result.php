@@ -49,8 +49,8 @@ $visible_rows = array_values(array_filter($two_digit_results, static function ($
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Result - PlayShree RashiBhavishya</title>
-  <meta name="description" content="View daily lottery draw results for PlayShree RashiBhavishya Official Lottery.">
+  <title>Daily Result - JaiShambhu.com</title>
+  <meta name="description" content="View daily lottery draw results for JaiShambhu.com Official Lottery.">
   
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

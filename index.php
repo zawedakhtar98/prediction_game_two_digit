@@ -166,9 +166,9 @@ if ($conn) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1200, user-scalable=yes" />
-  <title>PlayShree RashiBhavishya - Official Lottery | Play • Predict • Win</title>
-  <meta name="description" content="PlayShree RashiBhavishya Official Lottery Game. Play, Predict & Win big prizes daily.">
-  <meta name="keywords" content="PlayShree RashiBhavishya, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
+  <title>Jaishambhu.com - Official Lottery | Play • Predict • Win</title>
+  <meta name="description" content="Jaishambhu.com Official Lottery Game. Play, Predict & Win big prizes daily.">
+  <meta name="keywords" content="Jaishambhu.com, Jaishambhu, lottery, lottery game, shubhank, jodi, lucky draw, win prizes">
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -191,7 +191,7 @@ if ($conn) {
 </head>
 
 <body class="royal-body">
-  <div class="royal-app-container">
+  <div class="container">
 
     <!-- Unified Royal Header & Navigation -->
     <?php require_once('header.php'); ?>
@@ -210,10 +210,9 @@ if ($conn) {
           <!-- 1. Zodiac ॐ Seal Card -->
           <div class="sidebar-seal-card">
             <div class="seal-img-wrap">
-              <img src="images/zodiac_om.jpg?v=2" alt="PlayShree Zodiac Om" class="seal-img">
+              <img src="images/zodiac_om.jpg?v=2" alt="JaiShambhu Zodiac Om" class="seal-img">
             </div>
-            <div class="seal-brand-title">PlayShree</div>
-            <div class="seal-brand-sub">RashiBhavishya</div>
+            <div class="seal-brand-title">JaiShambhu</div>
             <div class="seal-brand-domain">.com</div>
             <div class="seal-official-text">&mdash; OFFICIAL LOTTERY &mdash;</div>
           </div>
@@ -247,12 +246,38 @@ if ($conn) {
           </div>
 
           <!-- 4. Free Gift Promo Block -->
+          <div class="free-gift-promo-block mt-5">
+            <div class="coins-promo-img-wrap">
+              <img src="images/silver-kra.png" alt="Silver Coins" class="coins-promo-img">
+            </div>
+            <div class="gift-gold-text1 mt-3">FREE GIFT... FREE GIFT</div>
+            <div class="gift-white-text">For First 60 Lucky Voucher Winner</div>
+          </div>
+
+          <!-- 5. Free Gift Promo Block -->
+          <div class="free-gift-promo-block">
+            <div class="coins-promo-img-wrap">
+              <img src="images/silver-kra2.png" alt="Silver Coins" class="coins-promo-img">
+            </div>
+            <div class="gift-gold-text1 mt-3">FREE GIFT... FREE GIFT</div>
+            <div class="gift-white-text">For First 70 Lucky Voucher Winner</div>
+          </div>
+
+          <!--6. Free Gift Promo Block -->
+          <div class="free-gift-promo-block">
+            <div class="coins-promo-img-wrap">
+              <img src="images/gold-chain.png" alt="Silver Coins" class="coins-promo-img">
+            </div>
+            <div class="gift-gold-text1 mt-3">FREE GIFT... FREE GIFT</div>
+            <div class="gift-white-text">For First 10 Lucky Voucher Winner</div>
+          </div>
+
+           <!-- 5. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
             <div class="coins-promo-img-wrap">
               <img src="images/gold_coins.png" alt="Free Gift Coins" class="coins-promo-img">
             </div>
-            <div class="gift-gold-text1 mt-3">FREE GIFT...</div>
-            <div class="gift-gold-text2">FREE GIFT</div>
+            <div class="gift-gold-text1 mt-3">FREE GIFT... FREE GIFT</div>
             <div class="gift-white-text">For First 10 Lucky Voucher Winner</div>
           </div>
 
@@ -261,7 +286,7 @@ if ($conn) {
             <div class="gift-box-img-wrap">
               <img src="images/gift_box.png" alt="Gift Box" class="gift-box-img">
             </div>
-            <button type="button" class="btn-royal-claim" data-bs-toggle="modal" data-bs-target="#claimModal">
+            <button type="button" class="mt-3 btn-royal-claim" data-bs-toggle="modal" data-bs-target="#claimModal">
               CLAIM NOW
             </button>
           </div>
@@ -283,11 +308,11 @@ if ($conn) {
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
             <div class="banner-headline">
-              <span class="banner-target-icon">🎯</span>
+              <!-- <span class="banner-target-icon">🎯</span> -->
               <span class="banner-headline-text">CHECK TODAY'S LUCKY NUMBER PREDICTION</span>
             </div>
             <div class="banner-subtitle" id="bannerSubtitle">
-              <span class="banner-hand-icon pe-4" id="bannerHandIcon">👇</span>
+              <span class="banner-hand-icon" id="bannerHandIcon">👇</span>
               <span class="banner-subtitle-text">Your Lucky Number Prediction Slip Will Be Eligible For Lucky Draw</span>
             </div>
           </div>
@@ -303,9 +328,8 @@ if ($conn) {
                         <th class="cell-head-time">TIME</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest is-latest-col' : '';
                         ?>
-                          <th class="<?= $col_class ?> th-col-head">
                           <th class="<?= $col_class ?> th-col-head <?= $is_latest_col ?>">
                             <?php if ($idx === 0): ?>
                               <div class="live-col-beacon-pill"><span class="beacon-dot"></span> LIVE</div>
@@ -321,9 +345,8 @@ if ($conn) {
                         <th class="cell-label-row">A</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest is-latest-col' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['A'] ?></span></td>
                           <td class="<?= $col_class ?> td-col-cell <?= $is_latest_col ?>"><span class="td-digit-num"><?= $c['A'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
@@ -331,9 +354,8 @@ if ($conn) {
                         <th class="cell-label-row">B</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest_col = ($idx === 0) ? 'is-latest-col' : '';
+                          $is_latest_col = ($idx === 0) ? 'is-latest is-latest-col' : '';
                         ?>
-                          <td class="<?= $col_class ?> td-col-cell"><span class="td-digit-num"><?= $c['B'] ?></span></td>
                           <td class="<?= $col_class ?> td-col-cell <?= $is_latest_col ?>"><span class="td-digit-num"><?= $c['B'] ?></span></td>
                         <?php endforeach; ?>
                       </tr>
@@ -341,7 +363,6 @@ if ($conn) {
                         <th class="cell-label-jodi">JODI</th>
                         <?php foreach ($cols as $idx => $c):
                           $col_class = $color_classes[$idx % 4];
-                          $is_latest = ($idx === 0) ? 'is-latest' : '';
                           $is_latest = ($idx === 0) ? 'is-latest is-latest-col' : '';
                         ?>
                           <td class="<?= $col_class ?> td-col-cell jodi-col-cell <?= $is_latest ?>">
@@ -401,14 +422,7 @@ if ($conn) {
                 Your browser does not support the video tag.
               </video>
               <input type="hidden" id="video_duration" value="<?= $curr_duration ?>" data-id="<?= $curr_id ?>" data-source="<?= $curr_source ?>">
-              <input type="hidden" id="video_start_offset" value="<?= $start_offset ?>">
-
-              <!-- Pre-play overlay (to allow sound) -->
-              <div class="play-overlay" style="<?= $has_video ? '' : 'display:none;' ?>">
-                <h3 class="text-white mb-2">Live Stream Preview</h3>
-                <p class="text-secondary mb-3">Click Play to enable audio</p>
-                <button id="playBtn" class="btn btn-royal-claim shadow-smooth">▶ Play Sound</button>
-              </div>
+              <input type="hidden" id="video_start_offset" value="<?= $start_offset ?>"> 
 
               <!-- HUD overlay -->
               <div class="hud" id="hud" style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
@@ -462,7 +476,7 @@ if ($conn) {
               <!-- Default Wheel Backdrop Placeholder (Animated Live Video Placeholder) -->
               <div id="no-video-placeholder" class="live-placeholder broadcast-placeholder-wrap" style="<?= $has_video ? 'display:none !important;' : '' ?>">
                 <!-- Base Layer: Golden Studio Background Scene -->
-                <!-- <img src="images/playshreerashibhavishya_wheel.jpg" alt="PlayShreeRashiBhavishya Live Lottery Wheels" class="lp-bg-layer broadcast-wheel-image"> -->
+                <!-- <img src="images/playshreerashibhavishya_wheel.jpg" alt="JaiShambhu.com Live Lottery Wheels" class="lp-bg-layer broadcast-wheel-image"> -->
 
                 <!-- 1. Gold Frame Border & Marching Lights Effect -->
                 <div class="lp-frame-border"></div>
@@ -506,19 +520,19 @@ if ($conn) {
               <div class="prediction-inputs-side">
                 <!-- Row A -->
                 <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-a">A</div>
+                  <div class="circle-badge-letter circle-badge-a me-3"><span class="badge-char">A</span></div>
                   <div class="pred-boxes-pair">
-                    <input type="text" maxlength="1" class="pred-num-box" id="pred_a1" autocomplete="off" inputmode="numeric">
-                    <input type="text" maxlength="1" class="pred-num-box" id="pred_a2" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_a1" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_a2" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
 
                 <!-- Row B -->
                 <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-b">B</div>
+                  <div class="circle-badge-letter circle-badge-b me-3"><span class="badge-char">B</span></div>
                   <div class="pred-boxes-pair">
-                    <input type="text" maxlength="1" class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
-                    <input type="text" maxlength="1" class="pred-num-box" id="pred_b2" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b2" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
               </div>
@@ -530,9 +544,9 @@ if ($conn) {
                     <span class="om-symbol-char">ॐ</span>
                   </div>
                   <div class="plaque-details-wrap">
-                    <div class="plaque-crown-icon">👑</div>
-                    <div class="plaque-title">PlayShree</div>
-                    <div class="plaque-subtitle">RashiBhavishya</div>
+                    <!-- <div class="plaque-crown-icon">👑</div> -->
+                    <div class="plaque-title">JaiShambhu</div>
+                    <div class="plaque-subtitle">.com</div>
                     <div class="plaque-lottery-tag">&mdash; OFFICIAL LOTTERY &mdash;</div>
                   </div>
                 </div>
@@ -935,7 +949,7 @@ if ($conn) {
         if (colRect.width > 0 && subRect.width > 0) {
           const colCenter = (colRect.left + (colRect.width / 2)) - subRect.left;
           const handWidth = handIcon.offsetWidth || 18;
-          const targetMargin = Math.max(10, Math.round(colCenter - (handWidth / 2)));
+          const targetMargin = Math.max(0, Math.round(colCenter - (handWidth / 2)) - 60);
           handIcon.style.marginLeft = targetMargin + 'px';
           subtitle.style.justifyContent = 'flex-start';
           return;
@@ -955,6 +969,12 @@ if ($conn) {
       $('#standbyPlayBtn').on('click', function() {
         fetchVideo();
         refreshResults(true);
+      });
+
+      // Click on results table frame to trigger the left-to-right scroll demo immediately
+      $(document).on('click', '.results-table-frame', function(e) {
+        if ($(e.target).closest('a, button, input, select').length) return;
+        
       });
       if (activeVideoKey && video) {
         let offset = parseInt($('#video_start_offset').val(), 10) || 0;
@@ -989,9 +1009,10 @@ if ($conn) {
 
       // Pure local clock schedule checker
       setInterval(checkSchedule, 1000);
+      checkSchedule();
 
-      // Poll for new live video every 10 seconds
-      setInterval(fetchVideo, 10000);
+      // Poll for new live video every 12 seconds
+      setInterval(fetchVideo, 12000);
 
       // Poll results every 30 seconds
       setInterval(function() {

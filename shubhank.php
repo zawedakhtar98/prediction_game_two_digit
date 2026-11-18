@@ -76,8 +76,8 @@ if ($conn) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlayShree RashiBhavishya</title>
-  <meta name="description" content="View  matrix chart for PlayShree RashiBhavishya Official Lottery.">
+  <title>JaiShambhu.com - Shubhank Matrix</title>
+  <meta name="description" content="View matrix chart for JaiShambhu.com Official Lottery.">
   
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

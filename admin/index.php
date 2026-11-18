@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Login | PlayShree RashiBhavishya</title>
+  <title>Admin Login | JaiShambhu.com</title>
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -40,8 +40,7 @@
       <div class="login-crown">
         <img src="../images/crown.png" alt="login header" class="img-fluid" srcset="">
       </div>
-      <h3>Play<span style="color: var(--admin-accent);">Shree</span></h3>
-      <div style="font-size: 12px; color: var(--admin-text-muted); font-weight: 600; letter-spacing: 0.5px;">RashiBhavishya</div>
+      <h3>Jai<span style="color: var(--admin-accent);">Shambhu</span><span style="color: var(--admin-text-main);">.com</span></h3>
       <div class="brand-sub">Admin Portal Login</div>
     </div>
 

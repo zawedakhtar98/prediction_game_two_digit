@@ -31,7 +31,7 @@
           <h6 class="text-warning fw-bold fs-5 mb-3">Dear Patron,</h6>
 
           <p class="mb-3">
-            We welcome you to the world of <strong>Play Shree Rashi Bhavishya</strong> and would like to become a bridge to your pursuit of true/unbiased as well as competent astrological advise. There is however, a method to be followed to get best results:
+            We welcome you to the world of <strong>Jaishambhu.com</strong> and would like to become a bridge to your pursuit of true/unbiased as well as competent astrological advise. There is however, a method to be followed to get best results:
           </p>
 
           <ul class="ps-3 mb-3" style="list-style-type: disc;">
@@ -51,16 +51,16 @@
 
           <div class="p-2 px-3 my-3 rounded-2" style="background: rgba(255, 215, 0, 0.12); border-left: 3px solid #ffd700;">
             <p class="mb-0 fw-bold text-warning">
-              ⚠️ The Person must be 18 year old to use the Services of Play Shree Rashi Bhavishya.
+              ⚠️ The Person must be 18 year old to use the Services of Jaishambhu.com.
             </p>
           </div>
 
           <p class="mb-3">
-            Play Shree Rashi Bhavishya Consultants do not take any responsibility for the horoscopes created based on the time and date of birth so provided which we have no means to verify. Further the terms of service are at any time at discretion of India Net Consultants. Any changes to the terms of services shall be effective immediately for new users of the site or associated services to the extent permitted by applicable law.
+            Jaishambhu.com Consultants do not take any responsibility for the horoscopes created based on the time and date of birth so provided which we have no means to verify. Further the terms of service are at any time at discretion of India Net Consultants. Any changes to the terms of services shall be effective immediately for new users of the site or associated services to the extent permitted by applicable law.
           </p>
 
           <p class="mb-3">
-            Play Shree Rashi Bhavishya Consultants, its officers, partners, employees, and associates shall not be liable for any indirect, incidental, special, consequential or punitive damages of any kind, including but not limited to damages for loss of profits and the cost of procurement of substitute goods and services (collectively, &ldquo;indirect damages&rdquo;) arising out of or in connection with the site, the site content, the services, our privacy policy, or these terms of services.
+            Jaishambhu.com Consultants, its officers, partners, employees, and associates shall not be liable for any indirect, incidental, special, consequential or punitive damages of any kind, including but not limited to damages for loss of profits and the cost of procurement of substitute goods and services (collectively, &ldquo;indirect damages&rdquo;) arising out of or in connection with the site, the site content, the services, our privacy policy, or these terms of services.
           </p>
 
           <p class="mb-0 text-warning fw-semibold fst-italic">

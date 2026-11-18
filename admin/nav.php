@@ -43,9 +43,8 @@ $admin_user = $_SESSION['username'] ?? 'Administrator';
           <img src="../images/crown.png" class="img-fluid" alt="" srcset="">
         </div>
         <div class="sidebar-brand-name">
-          <span class="sidebar-brand-play">Play</span><span class="sidebar-brand-rashi">Shree</span>
+          <span class="sidebar-brand-play">Jai</span><span class="sidebar-brand-rashi">Shambhu</span><span style="color: var(--admin-text-main); font-weight: 800;">.com</span>
         </div>
-        <div style="font-size: 11px; color: var(--admin-text-muted); font-weight: 600; letter-spacing: 0.5px;">RashiBhavishya</div>
       </a>
       <div class="sidebar-brand-badge">ADMIN PORTAL</div>
     </div>
@@ -125,7 +124,7 @@ $admin_user = $_SESSION['username'] ?? 'Administrator';
     <header class="admin-topbar">
       <div class="d-flex align-items-center gap-3">
         <!-- Mobile Toggle Button -->
-        <button class="btn btn-sm d-lg-none border-0 p-1" id="sidebarToggleBtn" aria-label="Toggle menu" style="color: var(--admin-text-main); background: rgba(255,255,255,0.08); border-radius: 6px;">
+        <button class="btn btn-sm d-lg-none border-0 p-1" id="sidebarToggleBtn" aria-label="Toggle menu" style="color: var(--admin-text-main); background: rgba(0,0,0,0.08); border-radius: 6px;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
         </button>
 

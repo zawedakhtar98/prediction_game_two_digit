@@ -46,7 +46,7 @@ if (empty($current_page)) {
         </div>
         <div>
           <div class="brand-title">
-            <span class="brand-play">Play</span><span class="brand-rashi">ShreeRashiBhavishya</span><span class="brand-com">.com</span>
+            <span class="brand-play">Jai</span><span class="brand-rashi">Shambhu</span><span class="brand-com">.com</span>
           </div>
           <div class="brand-subtitle">
             PLAY &nbsp;&bull;&nbsp; PREDICT &nbsp;&bull;&nbsp; WIN
