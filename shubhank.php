@@ -75,7 +75,7 @@ if ($conn) {
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200, user-scalable=yes" />
   <title>JaiShambhu.com - Shubhank Matrix</title>
   <meta name="description" content="View matrix chart for JaiShambhu.com Official Lottery.">
   
@@ -92,7 +92,7 @@ if ($conn) {
 </head>
 
 <body class="royal-body">
-  <div class="royal-app-container">
+  <div class="container">
 
     <!-- Unified Royal Header & Navigation -->
     <?php require_once('header.php'); ?>

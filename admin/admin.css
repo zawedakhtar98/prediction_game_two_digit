@@ -9,7 +9,7 @@
 :root {
   /* Balanced Warm Sandstone Mid-Tone Palette */
   --admin-bg: #d2c8b8;
-  --admin-bg-gradient: radial-gradient(circle at 50% 12%, #ddd6c9 0%, #d0c5b4 55%, #c2b6a3 100%) fixed;
+  --admin-bg-gradient: radial-gradient(circle at 50% 12%, #22097e 0%, #230b8c 55%, #230b8c 100%) fixed;
   --admin-bg-subtle: #c7bcab;
   --admin-surface: #ded7cb;
   --admin-surface-card: #e4ddcf;
@@ -464,7 +464,7 @@ body {
    ========================================================================== */
 .card,
 .box {
-  background: #e4ddcf !important;
+  background: #ffffff !important;
   border: 2px solid var(--admin-border) !important;
   outline: none !important;
   border-radius: 14px !important;
@@ -833,14 +833,14 @@ td,
 /* Headings */
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
-  color: #1c1813 !important;
+  color: #fff  !important;
   font-weight: 800;
   letter-spacing: -0.2px;
 }
 
 .text-secondary,
 .text-muted {
-  color: #574c3e !important;
+  color: #fff !important;
 }
 
 /* ==========================================================================

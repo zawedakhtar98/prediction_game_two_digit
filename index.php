@@ -255,13 +255,13 @@ if ($conn) {
           </div>
 
           <!-- 5. Free Gift Promo Block -->
-          <div class="free-gift-promo-block">
+          <!-- <div class="free-gift-promo-block">
             <div class="coins-promo-img-wrap">
               <img src="images/silver-kra2.png" alt="Silver Coins" class="coins-promo-img">
             </div>
             <div class="gift-gold-text1 mt-3">FREE GIFT... FREE GIFT</div>
             <div class="gift-white-text">For First 70 Lucky Voucher Winner</div>
-          </div>
+          </div> -->
 
           <!--6. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
@@ -520,19 +520,24 @@ if ($conn) {
               <div class="prediction-inputs-side">
                 <!-- Row A -->
                 <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-a me-3"><span class="badge-char">A</span></div>
+                  <div class="circle-badge-letter circle-badge-a me-3 mb-3"><span class="badge-char">A</span></div>
                   <div class="pred-boxes-pair">
                     <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_a1" autocomplete="off" inputmode="numeric">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_a2" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
 
                 <!-- Row B -->
                 <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-b me-3"><span class="badge-char">B</span></div>
+                  <div class="circle-badge-letter circle-badge-b me-3 mb-3"><span class="badge-char">B</span></div>
                   <div class="pred-boxes-pair">
                     <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b2" autocomplete="off" inputmode="numeric">
+                  </div>
+                </div>
+                 <div class="pred-row-item">
+                  <div class="circle-badge-letter circle-badge-b me-3"><span class="badge-char">JODI</span></div>
+                  <div class="pred-boxes-pair">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
+                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
               </div>
