@@ -79,7 +79,7 @@ try {
                     <thead>
                         <tr>
                             <th class="cell-head-time">TIME</th>
-                            <?php foreach ($cols as $idx => $c): 
+                            <?php foreach ($cols as $idx => $c):
                                 $col_class = $color_classes[$idx % 4];
                                 $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
@@ -93,7 +93,7 @@ try {
                     <tbody>
                         <tr class="row-a">
                             <th class="cell-label-row">A</th>
-                            <?php foreach ($cols as $idx => $c): 
+                            <?php foreach ($cols as $idx => $c):
                                 $col_class = $color_classes[$idx % 4];
                                 $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
@@ -102,7 +102,7 @@ try {
                         </tr>
                         <tr class="row-b">
                             <th class="cell-label-row">B</th>
-                            <?php foreach ($cols as $idx => $c): 
+                            <?php foreach ($cols as $idx => $c):
                                 $col_class = $color_classes[$idx % 4];
                                 $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
@@ -111,7 +111,7 @@ try {
                         </tr>
                         <tr class="row-jodi">
                             <th class="cell-label-jodi">JODI</th>
-                            <?php foreach ($cols as $idx => $c): 
+                            <?php foreach ($cols as $idx => $c):
                                 $col_class = $color_classes[$idx % 4];
                                 $is_latest = ($idx === 0) ? 'is-latest' : '';
                             ?>
@@ -131,11 +131,17 @@ try {
     ?>
         <div class="results-table-frame">
             <div class="table-responsive">
-                <table class="royal-results-table">
+                <table class="royal-results-table py-5">
                     <thead>
                         <tr>
                             <th class="cell-head-time">TIME</th>
-                            <th colspan="7" class="text-center py-4 text-warning fw-bold fs-5">No result available!</th>
+                            <th colspan="7" rowspan="3" class="text-center py-4 text-warning fw-bold fs-5" style="height: 410px;">No result available!</th>
+                        </tr>
+                        <tr>
+                            <th class="cell-label-row">A</th>
+                        </tr>
+                        <tr>
+                            <th class="cell-label-jodi">JODI</th>
                         </tr>
                     </thead>
                 </table>

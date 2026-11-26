@@ -272,7 +272,7 @@ if ($conn) {
             <div class="gift-white-text">For First 10 Lucky Voucher Winner</div>
           </div>
 
-           <!-- 5. Free Gift Promo Block -->
+          <!-- 5. Free Gift Promo Block -->
           <div class="free-gift-promo-block">
             <div class="coins-promo-img-wrap">
               <img src="images/gold_coins.png" alt="Free Gift Coins" class="coins-promo-img">
@@ -282,17 +282,17 @@ if ($conn) {
           </div>
 
           <!-- 5. 3D Gift Box & Claim Now Button -->
-          <div class="gift-box-claim-section">
+          <div class="gift-box-claim-section mt-4">
             <div class="gift-box-img-wrap">
               <img src="images/gift_box.png" alt="Gift Box" class="gift-box-img">
             </div>
-            <button type="button" class="mt-3 btn-royal-claim" data-bs-toggle="modal" data-bs-target="#claimModal">
+            <button type="button" class="mt-5 btn-royal-claim" data-bs-toggle="modal" data-bs-target="#claimModal">
               CLAIM NOW
             </button>
           </div>
 
           <!-- 6. About Us Button -->
-          <div class="about-us-section">
+          <div class="about-us-section mt-3">
             <button type="button" class="btn-royal-about">
               <span>👤</span> About Us
             </button>
@@ -303,7 +303,7 @@ if ($conn) {
         <!-- ================================================================
              RIGHT MAIN CONTENT COLUMN (~75% width)
              ================================================================ -->
-        <section class="col-9 royal-content-col">
+        <section class="col-9 royal-content-col mt-4">
 
           <!-- 1. Top Announcement Card / Lucky Number Prediction Banner -->
           <div class="prediction-banner-card">
@@ -385,6 +385,12 @@ if ($conn) {
                         <th class="cell-head-time">TIME</th>
                         <th colspan="7" class="text-center py-4 text-warning fw-bold fs-2">No result available!</th>
                       </tr>
+                      <tr>
+                        <th class="cell-label-row">A</th>
+                      </tr>
+                      <tr>
+                        <th class="cell-label-jodi">JODI</th>
+                      </tr>
                     </thead>
                   </table>
                 </div>
@@ -422,7 +428,7 @@ if ($conn) {
                 Your browser does not support the video tag.
               </video>
               <input type="hidden" id="video_duration" value="<?= $curr_duration ?>" data-id="<?= $curr_id ?>" data-source="<?= $curr_source ?>">
-              <input type="hidden" id="video_start_offset" value="<?= $start_offset ?>"> 
+              <input type="hidden" id="video_start_offset" value="<?= $start_offset ?>">
 
               <!-- HUD overlay -->
               <div class="hud" id="hud" style="<?= $has_video ? 'display:block;' : 'display:none;' ?>">
@@ -506,7 +512,7 @@ if ($conn) {
 
           <!-- 6. Lucky Number For Prediction Card (Bottom Right) -->
           <div class="prediction-box-card">
-            <div class="prediction-card-header">
+            <div class="prediction-card-header mt-3">
               <span class="swastik-red">卐</span>
               <span class="pred-dash-line"></span>
               <span class="lotus-flower-icon">🪷</span>
@@ -515,46 +521,97 @@ if ($conn) {
               <span class="swastik-red">卐</span>
             </div>
 
-            <div class="prediction-inner-row">
-              <!-- Left: Inputs for A and B -->
-              <div class="prediction-inputs-side">
+            <div class="prediction-main-content  pt-4 pb-4">
+              <!-- Left: Inputs Table -->
+              <div class="prediction-table-side">
+                <!-- Header row with red boxes -->
+                <div class="pred-grid-row pred-grid-header">
+                  <div class="pred-col-badge-spacer"></div>
+                  <div class="pred-col-header red-header-box">
+                    <span class="hdr-line1">Choice</span>
+                    <span class="hdr-line2">Number</span>
+                  </div>
+                  <div class="pred-col-header red-header-box">
+                    <span class="hdr-line1">Ticket</span>
+                    <span class="hdr-line2">Qty.</span>
+                  </div>
+                </div>
+
                 <!-- Row A -->
-                <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-a me-3 mb-3"><span class="badge-char">A</span></div>
-                  <div class="pred-boxes-pair">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_a1" autocomplete="off" inputmode="numeric">
+                <div class="pred-grid-row">
+                  <div class="pred-col-badge">
+                    <div class="circle-badge-letter circle-badge-a"><span class="badge-char">A</span></div>
+                  </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="2" class="pred-num-box pred-choice-box" id="pred_a_num" autocomplete="off" inputmode="numeric">
+                  </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="4" class="pred-num-box pred-qty-box" id="pred_a_qty" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
 
                 <!-- Row B -->
-                <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-b me-3 mb-3"><span class="badge-char">B</span></div>
-                  <div class="pred-boxes-pair">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
+                <div class="pred-grid-row">
+                  <div class="pred-col-badge">
+                    <div class="circle-badge-letter circle-badge-b"><span class="badge-char">B</span></div>
+                  </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="2" class="pred-num-box pred-choice-box" id="pred_b_num" autocomplete="off" inputmode="numeric">
+                  </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="4" class="pred-num-box pred-qty-box" id="pred_b_qty" autocomplete="off" inputmode="numeric">
                   </div>
                 </div>
-                 <div class="pred-row-item">
-                  <div class="circle-badge-letter circle-badge-b me-3"><span class="badge-char">JODI</span></div>
-                  <div class="pred-boxes-pair">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
-                    <input type="text" maxlength="1" disabled class="pred-num-box" id="pred_b1" autocomplete="off" inputmode="numeric">
+
+                <!-- Row JODI -->
+                <div class="pred-grid-row">
+                  <div class="pred-col-badge">
+                    <div class="circle-badge-letter circle-badge-jodi"><span class="badge-char">JODI</span></div>
                   </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="2" class="pred-num-box pred-choice-box" id="pred_jodi_num" autocomplete="off" inputmode="numeric">
+                  </div>
+                  <div class="pred-col-input">
+                    <input type="text" maxlength="4" class="pred-num-box pred-qty-box" id="pred_jodi_qty" autocomplete="off" inputmode="numeric">
+                  </div>
+                </div>
+                <div class="pred-grid-row ms-5 ps-3">
+                  <button class="btn btn-royal-about w-100 ms-4 me-4" style="font-size: 41px; font-weight: 700;">Save</button>
                 </div>
               </div>
 
-              <!-- Right: Golden Om Seal Plaque -->
-              <div class="prediction-plaque-side">
+              <!-- Right: Plaque and Goddess Lakshmi Picture -->
+              <div class="prediction-right-side">
                 <div class="golden-om-plaque">
                   <div class="plaque-om-symbol-wrap">
                     <span class="om-symbol-char">ॐ</span>
                   </div>
                   <div class="plaque-details-wrap">
-                    <!-- <div class="plaque-crown-icon">👑</div> -->
                     <div class="plaque-title">JaiShambhu</div>
                     <div class="plaque-subtitle">.com</div>
                     <div class="plaque-lottery-tag">&mdash; OFFICIAL LOTTERY &mdash;</div>
                   </div>
                 </div>
+
+                <div class="lakshmi-img-card">
+                  <img src="images/GoddessLakshmi.png" alt="Maa Lakshmi" class="lakshmi-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Name, Mobile No., Email, Submit -->
+            <div class="prediction-footer-bar">
+              <div class="pred-footer-col">
+                <input type="text" name="pred_name" placeholder="Name" class="form-control" autocomplete="name">
+              </div>
+              <div class="pred-footer-col">
+                <input type="tel" name="pred_mobile" placeholder="Mobile No." class="form-control" autocomplete="tel">
+              </div>
+              <div class="pred-footer-col">
+                <input type="email" name="pred_email" placeholder="Email" class="form-control" autocomplete="email">
+              </div>
+              <div class="pred-footer-col">
+                <button type="button" class="btn btn-primary w-100">Submit</button>
               </div>
             </div>
           </div>
@@ -979,7 +1036,7 @@ if ($conn) {
       // Click on results table frame to trigger the left-to-right scroll demo immediately
       $(document).on('click', '.results-table-frame', function(e) {
         if ($(e.target).closest('a, button, input, select').length) return;
-        
+
       });
       if (activeVideoKey && video) {
         let offset = parseInt($('#video_start_offset').val(), 10) || 0;

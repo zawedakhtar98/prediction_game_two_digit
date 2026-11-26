@@ -97,7 +97,7 @@ body.royal-body {
 }
 
 .brand-title {
-  font-size: 50px;
+  font-size: 40px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.5px;
@@ -128,6 +128,60 @@ body.royal-body {
   letter-spacing: 5px;
   margin-top: 3px;
   text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* WhatsApp Header Icon (Before header-slogan-wrap) */
+.header-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  margin-left: auto;
+  margin-right: 22px;
+  cursor: pointer;
+  user-select: none;
+  z-index: 5;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-whatsapp-btn:hover {
+  transform: scale(1.12);
+}
+
+.header-whatsapp-btn:active {
+  transform: scale(0.96);
+}
+
+.whatsapp-icon-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #2fe675 0%, #25d366 55%, #128c7e 100%);
+  border: 2px solid #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(37, 211, 102, 0.65), 0 0 6px rgba(255, 215, 0, 0.5);
+  animation: whatsappPulse 2.8s infinite ease-in-out;
+  position: relative;
+}
+
+.whatsapp-svg {
+  width: 150px;
+  height: 70px;
+  fill: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes whatsappPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(37, 211, 102, 0.5), 0 0 5px rgba(255, 215, 0, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.85), 0 0 10px rgba(255, 215, 0, 0.7);
+    transform: scale(1.05);
+  }
 }
 
 /* Slogan right */
@@ -532,7 +586,7 @@ body.royal-body {
 .btn-royal-claim {
   background: var(--royal-btn-gold);
   color: #000000;
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 800;
   letter-spacing: 0.5px;
   border: 1.5px solid #fff5b8;
@@ -1827,6 +1881,7 @@ body.royal-body {
   .row-jodi td.td-col-cell.is-latest .jodi-cell-badge::before,
   .royal-pill-widget,
   .pill-icon-circle,
+  .whatsapp-icon-circle,
   .circle-badge-letter::before {
     animation: none !important;
     transform: none !important;
@@ -2565,82 +2620,142 @@ body.royal-body {
 
 /* 6. Lucky Number For Prediction Card (Bottom Right) */
 .prediction-box-card {
-  background: linear-gradient(135deg, #ffd700 0%, #ffae00 45%, #e68500 100%);
-  border: 2px solid #fff5b8;
-  border-radius: 20px;
-  padding: 14px 18px;
+  background: #fab005;
+  border: 3px solid #000000;
+  border-radius: 14px;
+  padding: 12px 14px 0 14px;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
   position: relative;
-  margin-top: 72px;
+  overflow: hidden;
+  margin-top: 36px;
 }
 
 .prediction-card-header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
   margin-bottom: 12px;
 }
 
 .swastik-red {
-  color: #d00000;
-  font-size: 30px;
+  color: #e00000;
+  font-size: 28px;
   font-weight: 900;
   line-height: 1;
 }
 
 .pred-dash-line {
   flex: 1;
-  max-width: 80px;
-  height: 1.5px;
-  background: #995500;
+  max-width: 60px;
+  height: 2px;
+  background: #5c3500;
 }
 
 .lotus-flower-icon {
-  font-size: 30px;
+  font-size: 26px;
+  line-height: 1;
 }
 
 .prediction-card-title {
-  color: #1a0f00;
-  font-size: 26px;
-  font-weight: 800;
+  color: #000000;
+  font-size: 22px;
+  font-weight: 900;
   letter-spacing: 0.3px;
+  text-shadow: none;
 }
 
-/* Inside Prediction Card: Inputs & Plaque */
-.prediction-inner-row {
+/* Inside Prediction Card: Table Side & Right Media Side */
+.prediction-main-content {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 8px;
+  margin-top: 30px;
 }
 
-.prediction-inputs-side {
+/* Left: Table Side */
+.prediction-table-side {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  flex: 1;
-  min-width: 220px;
+  min-width: 0;
 }
 
-.pred-row-item {
+.pred-grid-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+}
+
+.pred-col-badge-spacer {
+  width: 74px;
+  min-width: 66px;
+  flex-shrink: 0;
+}
+
+.pred-col-header {
+  flex: 1;
+}
+
+.pred-col-header:nth-child(2),
+.pred-grid-row .pred-col-input:nth-child(2) {
+  flex: 1;
+  min-width: 100px;
+  max-width: 215px;
+}
+
+.pred-col-header:nth-child(3),
+.pred-grid-row .pred-col-input:nth-child(3) {
+  flex: 1.35;
+  min-width: 105px;
+  max-width: 170px;
+}
+
+.red-header-box {
+  background: #e60000;
+  color: #ffffff;
+  border: 1.5px solid #a80000;
+  border-radius: 4px;
+  padding: 30px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.red-header-box .hdr-line1,
+.red-header-box .hdr-line2 {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
+.pred-col-badge {
+  width: 66px;
+  min-width: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .circle-badge-letter {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 900;
   line-height: 1;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5);
@@ -2699,9 +2814,25 @@ body.royal-body {
 }
 
 .circle-badge-a,
-.circle-badge-b {
+.circle-badge-b,
+.circle-badge-jodi {
   background: transparent !important;
   border: none !important;
+  margin-left: 8px;
+}
+
+.prediction-footer-bar .form-control{
+  font-size: 2rem !important;
+}
+
+.prediction-footer-bar .btn-primary{
+  font-size: 2rem !important;
+}
+
+.circle-badge-jodi .badge-char {
+  font-size: 33px !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 @keyframes rotateBadgeBorder {
@@ -2713,25 +2844,24 @@ body.royal-body {
   }
 }
 
-.pred-boxes-pair {
+.pred-col-input {
   display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .pred-num-box {
-  width: 90px;
+  width: 100%;
   height: 90px;
   background: #ffffff;
-  border: 2px solid #b87800;
-  border-radius: 8px;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
-  font-size: 22px;
+  border: 2.5px solid #000000;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-size: 34px;
   font-weight: 900;
   text-align: center;
-  color: #111111;
+  color: #000000;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-left: 12px;
 }
 
 .pred-num-box:focus {
@@ -2739,41 +2869,45 @@ body.royal-body {
   box-shadow: 0 0 8px rgba(0, 85, 255, 0.5);
 }
 
-/* Right Plaque inside Prediction Card */
-.prediction-plaque-side {
+/* Right Side: Om Plaque + Goddess Lakshmi Image */
+.prediction-right-side {
   flex: 1;
-  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+  max-width: 400px;
 }
 
 .golden-om-plaque {
   background: linear-gradient(135deg, #180902 0%, #2e1405 50%, #110501 100%);
   border: 2px solid #ffd700;
-  border-radius: 16px;
-  padding: 10px 14px;
+  border-radius: 10px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.25), 0 4px 15px rgba(0, 0, 0, 0.5);
+  gap: 10px;
+  box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.25), 0 3px 8px rgba(0, 0, 0, 0.4);
 }
 
 .plaque-om-symbol-wrap {
-  width: 115px;
-  height: 115px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
-  border: 2px solid #ffd700;
+  border: 1.5px solid #ffd700;
   background: radial-gradient(circle, #522606 0%, #1c0902 70%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
   flex-shrink: 0;
 }
 
 .om-symbol-char {
   color: #ffd700;
   font-size: 60px;
-  font-weight: 900;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
 }
 
 .plaque-details-wrap {
@@ -2782,30 +2916,210 @@ body.royal-body {
   line-height: 1.15;
 }
 
-.plaque-crown-icon {
-  font-size: 18px;
-  line-height: 1;
-  margin-bottom: 2px;
-}
-
 .plaque-title {
   color: #ffffff;
-  font-size: 26px;
+  font-size: 35px;
   font-weight: 800;
+  display: inline;
 }
 
 .plaque-subtitle {
   color: #ffd700;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 800;
+  display: inline;
 }
 
 .plaque-lottery-tag {
   color: #ffd700;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.6px;
   margin-top: 2px;
+}
+
+.lakshmi-img-card {
+  width: 100%;
+  flex: 1;
+  min-height: 200px;
+  max-height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+}
+
+.modal-royal-body p{
+  font-size: 22px !important;
+}
+.modal-royal-body li{
+  font-size: 22px !important;
+}
+
+.lakshmi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Bottom Footer Bar: Name, Mobile No., Email, Submit */
+.prediction-footer-bar {
+  background: #000000;
+  margin: 12px -14px 0 -14px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 2px solid #000000;
+}
+
+.pred-footer-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.pred-footer-input {
+  width: 100%;
+  height: 42px;
+  background: #ffffff !important;
+  border: 2.5px solid #d40000 !important;
+  border-radius: 4px !important;
+  color: #000000 !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  padding: 4px 8px !important;
+  text-align: center !important;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.pred-footer-input::placeholder {
+  color: #000000 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.pred-footer-submit {
+  width: 100%;
+  height: 42px;
+  background: #ffffff !important;
+  border: 2.5px solid #d40000 !important;
+  border-radius: 4px !important;
+  color: #000000 !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  padding: 4px 8px !important;
+  text-align: center !important;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-sizing: border-box;
+}
+
+.pred-footer-submit:hover {
+  background: #ffebeb !important;
+}
+
+.pred-footer-submit:active {
+  transform: scale(0.98);
+}
+
+/* Responsive adjustments for Prediction Card */
+@media (max-width: 991px) {
+  .prediction-main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .prediction-table-side {
+    width: 100%;
+  }
+
+  .prediction-right-side {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .golden-om-plaque {
+    flex: 1;
+  }
+
+  .lakshmi-img-card {
+    flex: 1;
+    min-height: 140px;
+    max-height: 160px;
+  }
+}
+
+@media (max-width: 576px) {
+  .prediction-box-card {
+    padding: 10px 10px 0 10px;
+    margin-top: 24px;
+  }
+
+  .prediction-card-title {
+    font-size: 18px;
+  }
+
+  .swastik-red {
+    font-size: 22px;
+  }
+
+  .lotus-flower-icon {
+    font-size: 20px;
+  }
+
+  .circle-badge-letter {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .circle-badge-jodi .badge-char {
+    font-size: 14px !important;
+  }
+
+  .pred-col-badge,
+  .pred-col-badge-spacer {
+    width: 52px;
+    min-width: 52px;
+  }
+
+  .red-header-box .hdr-line1,
+  .red-header-box .hdr-line2 {
+    font-size: 15px;
+  }
+
+  .pred-num-box {
+    height: 48px;
+    font-size: 26px;
+  }
+
+  .prediction-right-side {
+    flex-direction: column;
+  }
+
+  .lakshmi-img-card {
+    min-height: 180px;
+    max-height: 200px;
+  }
+
+  .prediction-footer-bar {
+    margin: 10px -10px 0 -10px;
+    padding: 8px 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pred-footer-col {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .pred-footer-input,
+  .pred-footer-submit {
+    font-size: 16px !important;
+    height: 38px;
+  }
 }
 
 /* ==========================================================================
@@ -3198,7 +3512,7 @@ body.royal-body {
 .royal-matrix-table thead th {
   background: linear-gradient(180deg, #10214a 0%, #070e24 100%);
   color: #ffd700;
-  font-size: 24px;
+  font-size: 33px;
   font-weight: 800;
   padding: 12px 6px;
   border: 1px solid rgba(255, 215, 0, 0.35);
@@ -3219,7 +3533,7 @@ body.royal-body {
   z-index: 5;
   background: linear-gradient(180deg, #0e1e44 0%, #050d22 100%) !important;
   color: #ffd700 !important;
-  font-size: 28px;
+  font-size: 33px;
   font-weight: 900;
   border-right: 3px solid #ffd700;
   border-bottom: 3px solid #ffd700;
@@ -3256,7 +3570,7 @@ body.royal-body {
   background: #050d24 !important;
   color: #fce8a2 !important;
   font-weight: 800;
-  font-size: 25px;
+  font-size: 35px;
   border-right: 3px solid #ffd700;
   border-bottom: 1px solid rgba(255, 215, 0, 0.25);
   white-space: nowrap;
@@ -3268,7 +3582,7 @@ body.royal-body {
 .royal-matrix-table tbody td.td-matrix-num {
   color: #ffe066;
   font-weight: 900;
-  font-size: 26px;
+  font-size: 38px;
 }
 
 .matrix-pill {
@@ -3280,7 +3594,7 @@ body.royal-body {
   border: 1.5px solid rgba(255, 215, 0, 0.5);
   color: #ffe066;
   font-weight: 900;
-  font-size: 26px;
+  font-size: 38px;
   box-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
   transition: all 0.15s ease;
 }
@@ -3443,6 +3757,19 @@ body.royal-body {
 
 /* Mobile Devices & Phones (max-width: 768px) */
 @media (max-width: 768px) {
+
+  /* Header WhatsApp Icon Mobile */
+  .header-whatsapp-btn {
+    margin-right: 12px !important;
+  }
+  .whatsapp-icon-circle {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .whatsapp-svg {
+    width: 25px !important;
+    height: 25px !important;
+  }
 
   /* Frame & Layout proportions */
   .royal-main-frame {
@@ -3770,6 +4097,21 @@ body.royal-body {
 
 /* Extra-Small Mobile Screens (max-width: 480px) */
 @media (max-width: 480px) {
+  .header-whatsapp-btn {
+    margin-right: 6px !important;
+  }
+
+  .whatsapp-icon-circle {
+    width: 36px !important;
+    height: 36px !important;
+    border-width: 1.5px !important;
+  }
+
+  .whatsapp-svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
   .royal-sidebar-col {
     width: 33% !important;
     padding-left: 2px !important;

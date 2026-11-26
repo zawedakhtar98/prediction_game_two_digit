@@ -100,7 +100,7 @@ if ($conn) {
                                         Your browser does not support the video tag.
                                     </video>
                                 </div>
-                                <div class="small d-flex flex-column gap-1 text-secondary">
+                                <div class="small d-flex flex-column gap-1">
                                     <div class="d-flex justify-content-between">
                                         <span>Scheduled Play Time:</span>
                                         <strong class="text-warning"><?= ($r['play_time']) ? date('h:i A', strtotime($r['play_time'])) : '-' ?></strong>
