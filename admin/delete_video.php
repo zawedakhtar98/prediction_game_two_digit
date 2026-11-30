@@ -1,47 +1,39 @@
 <?php
-// Database connection
+// admin/delete_video.php - Delete video handler
 ob_start();
-require  '../connection.php';
+require '../connection.php';
 
-// Check if video ID is passed
-if(isset($_GET['id'])) {
-    $video_id = intval($_GET['id']);
+header('Content-Type: application/json; charset=utf-8');
 
-    // Fetch video details (to get file path)
-    $sql = "SELECT filename FROM videos WHERE id = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $video_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
+$is_ajax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') 
+    || (isset($_REQUEST['format']) && $_REQUEST['format'] === 'json');
 
-    // If video found
-    if ($result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-        $video_path = __DIR__ . '/uploads/videos/'.$row['filename'];
-      
-        $delete_sql = "DELETE FROM videos WHERE id = ?";
-        $delete_stmt = $conn->prepare($delete_sql);
-        $delete_stmt->bind_param("i", $video_id);
+if (isset($_REQUEST['id'])) {
+    $video_id = intval($_REQUEST['id']);
+    
+    // Use the central deletion helper with force=true for admin manual deletion
+    $result = delete_single_video($conn, $video_id, 1, true);
 
-        if ($delete_stmt->execute()) {
-            // Delete file from server
-            if (file_exists($video_path)) {
-                unlink($video_path); // Delete the video file
-                echo "✅ Video deleted successfully from database and server.";
-                header("Location: {$base_url}/list.php");
-            } else {
-                header("Location: {$base_url}/list.php");
-                echo "⚠️ Video record deleted, but file not found on server.";
-            }
-        } else {
-            echo "❌ Error deleting video from database.";
-        }
-    } else {
-        echo "⚠️ Video not found.";
+    if ($is_ajax) {
+        echo json_encode($result);
+        exit;
     }
+
+    if ($result['status']) {
+        header("Location: list.php?deleted=1");
+    } else {
+        header("Location: list.php?error=" . urlencode($result['msg']));
+    }
+    exit;
 } else {
-    echo "❌ No video ID provided.";
+    if ($is_ajax) {
+        echo json_encode(['status' => false, 'msg' => 'No video ID provided.']);
+        exit;
+    }
+    header("Location: list.php");
+    exit;
 }
 
-$conn->close();
-?>
+if ($conn) {
+    $conn->close();
+}

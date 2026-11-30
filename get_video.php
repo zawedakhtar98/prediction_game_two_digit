@@ -5,6 +5,9 @@ if (!$conn || mysqli_connect_errno()) {
     exit;
 }
 try {
+    // Automatically sweep and delete videos that played full 2+ minutes ago
+    cleanup_played_videos($conn);
+
     $smt = $conn->prepare("
         SELECT * FROM (
             SELECT 

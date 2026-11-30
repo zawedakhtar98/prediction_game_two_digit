@@ -57,3 +57,6 @@ if (!function_exists('normalizeDate')) {
     return ($d && $d->format('Y-m-d') === $date) ? $date : date('Y-m-d');
   }
 }
+
+require_once(__DIR__ . '/video_cleanup_helper.php');
+

@@ -11,6 +11,7 @@ $current_time = date('H:i:s');
 // 1. Initial Live Video Query (P1: videos, P2: bhutan_3d_result)
 $rows = [];
 if ($conn) {
+  cleanup_played_videos($conn);
   $stmt = $conn->prepare("
             SELECT * FROM (
               SELECT 
@@ -496,9 +497,9 @@ if ($conn) {
                 </div>
 
                 <!-- 7. Status Text Pill (Bottom Center) -->
-                <div class="lp-status-pill">
-                  <span class="lp-status-text">VIDEO IS COMING SOON</span>
-                </div>
+                <!--<div class="lp-status-pill">-->
+                <!--  <span class="lp-status-text">VIDEO IS COMING SOON</span>-->
+                <!--</div>-->
 
                 <!-- 8. Sparkle (Bottom-Right 4-Point Star) -->
                 <div class="lp-sparkle-star">
@@ -576,7 +577,7 @@ if ($conn) {
                   </div>
                 </div>
                 <div class="pred-grid-row ms-5 ps-3">
-                  <button class="btn btn-royal-about w-100 ms-4 me-4" style="font-size: 41px; font-weight: 700;">Save</button>
+                  <button class="btn btn-royal-about w-100 ms-4 me-4 mt-2" style="font-size: 1.87rem; font-weight: 700;">Save</button>
                 </div>
               </div>
 
@@ -595,6 +596,10 @@ if ($conn) {
 
                 <div class="lakshmi-img-card">
                   <img src="images/GoddessLakshmi.png" alt="Maa Lakshmi" class="lakshmi-img">
+                </div>
+                <div class="otp-entry-row">
+                  <button type="button" class="btn btn-royal-about otp-request-button" style="font-size: 1.87rem; font-weight: 700;">Get OTP</button>
+                  <input type="text" id="otp_code" name="otp_code" class="form-control" style="font-size: 1.87rem; font-weight: 500;" placeholder="Enter OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-label="Enter OTP">
                 </div>
               </div>
             </div>
@@ -960,13 +965,49 @@ if ($conn) {
         video.style.display = 'none';
         $('#no-video-placeholder').removeAttr('style');
 
-        updateVideoStatus();
+        // Capture source IDs before state reset
+        const finishedSourceId = parseInt($('#video_duration').data('id'), 10);
+        const finishedSourceType = parseInt($('#video_duration').data('source'), 10);
+
+        // 1. Immediately update status (live = 1) and refresh results so winners display instantly
+        updateVideoStatus(finishedSourceId, finishedSourceType);
+
+        // 2. Schedule video deletion 2 minutes (120,000 ms) after full playback
+        if (!isNaN(finishedSourceId) && finishedSourceId > 0) {
+          scheduleVideoDeletion(finishedSourceId, finishedSourceType, 120000);
+        }
       });
     }
 
-    function updateVideoStatus() {
-      let source_id = parseInt($('#video_duration').data('id'), 10);
-      let source_type = parseInt($('#video_duration').data('source'), 10);
+    function scheduleVideoDeletion(sourceId, sourceType, delayMs) {
+      const waitTime = (typeof delayMs === 'number' && delayMs > 0) ? delayMs : 120000;
+      setTimeout(function() {
+        $.ajax({
+          url: 'update_video_live_status.php',
+          type: 'post',
+          data: {
+            action: 'delete_video',
+            source_id: sourceId,
+            source_type: sourceType
+          },
+          dataType: 'json',
+          success: function(res) {
+            console.log('Video deletion 2 min post-play response:', res);
+          },
+          error: function(err) {
+            console.warn('Failed to delete video after 2 minutes:', err);
+          }
+        });
+      }, waitTime);
+    }
+
+    function updateVideoStatus(srcId, srcType) {
+      let source_id = (srcId !== undefined && !isNaN(srcId) && srcId > 0)
+        ? srcId
+        : parseInt($('#video_duration').data('id'), 10);
+      let source_type = (srcType !== undefined && !isNaN(srcType) && srcType > 0)
+        ? srcType
+        : parseInt($('#video_duration').data('source'), 10);
 
       activeVideoKey = null;
       maxPlayedTime = 0;
