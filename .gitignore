@@ -1,0 +1,3 @@
+admin/uploads/*
+/connection.php
+/config.php
