@@ -308,7 +308,7 @@ if ($conn) {
 
                             // Auto-refresh the page to update the list cleanly
                             setTimeout(function() {
-                                window.location.href = 'list.php?deleted=1';
+                                window.location.href = 'list.php?deleted=1&t=' + Date.now();
                             }, 350);
                         } else {
                             alert(data && data.msg ? data.msg : 'Error deleting video.');

@@ -24,22 +24,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['source_id']) && isset
     $message = "Failed to update record.";
 
     if ($source_type === 1) {
-        // Update videos table: when live_status = 1 (ended), set ended_at = NOW()
-        if ($live_status === 1) {
+        $has_col = false;
+        $chk = @$conn->query("SHOW COLUMNS FROM `videos` LIKE 'ended_at'");
+        if ($chk && $chk->num_rows > 0) {
+            $has_col = true;
+        }
+
+        if ($live_status === 1 && $has_col) {
             $stmt = $conn->prepare("UPDATE videos SET live = 1, ended_at = IFNULL(ended_at, NOW()) WHERE id = ?");
-            $stmt->bind_param("i", $id);
+            if ($stmt) $stmt->bind_param("i", $id);
         } else {
             $stmt = $conn->prepare("UPDATE videos SET live = ? WHERE id = ?");
-            $stmt->bind_param("ii", $live_status, $id);
+            if ($stmt) $stmt->bind_param("ii", $live_status, $id);
         }
     } else {
-        // Update bhutan_3d_result table: when live_status = 1 (ended), set ended_at = NOW()
-        if ($live_status === 1) {
+        $has_lucky_col = false;
+        $chk2 = @$conn->query("SHOW COLUMNS FROM `bhutan_3d_result` LIKE 'ended_at'");
+        if ($chk2 && $chk2->num_rows > 0) {
+            $has_lucky_col = true;
+        }
+
+        if ($live_status === 1 && $has_lucky_col) {
             $stmt = $conn->prepare("UPDATE bhutan_3d_result SET live_staus = 1, ended_at = IFNULL(ended_at, NOW()) WHERE id = ?");
-            $stmt->bind_param("i", $id);
+            if ($stmt) $stmt->bind_param("i", $id);
         } else {
             $stmt = $conn->prepare("UPDATE bhutan_3d_result SET live_staus = ? WHERE id = ?");
-            $stmt->bind_param("ii", $live_status, $id);
+            if ($stmt) $stmt->bind_param("ii", $live_status, $id);
         }
     }
 

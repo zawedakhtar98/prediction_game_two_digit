@@ -3,10 +3,12 @@
 ob_start();
 require '../connection.php';
 
-header('Content-Type: application/json; charset=utf-8');
-
 $is_ajax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') 
     || (isset($_REQUEST['format']) && $_REQUEST['format'] === 'json');
+
+if ($is_ajax) {
+    header('Content-Type: application/json; charset=utf-8');
+}
 
 if (isset($_REQUEST['id'])) {
     $video_id = intval($_REQUEST['id']);

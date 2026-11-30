@@ -38,7 +38,9 @@ else if (ENV === 'stage') {
 mysqli_report(MYSQLI_REPORT_OFF);
 try {
   $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
-  // $conn->query("SET time_zone = '+05:45'");
+  if ($conn) {
+    @$conn->query("SET time_zone = '+05:30'");
+  }
 } catch (Throwable $e) {
   $conn = false;
 }
@@ -59,4 +61,7 @@ if (!function_exists('normalizeDate')) {
 }
 
 require_once(__DIR__ . '/video_cleanup_helper.php');
+if ($conn) {
+  ensure_video_columns($conn);
+}
 
