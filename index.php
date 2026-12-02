@@ -624,6 +624,41 @@ if ($conn) {
         </section>
 
       </div>
+
+      <?php
+      $promo_video_file = '';
+      $promo_video_mime = 'video/mp4';
+      $promo_dir = __DIR__ . '/video';
+      if (is_dir($promo_dir)) {
+        if (is_file($promo_dir . '/video.mp4')) {
+          $promo_video_file = 'video.mp4';
+        } else {
+          $mime_map = ['mp4' => 'video/mp4', 'm4v' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime'];
+          foreach ((@scandir($promo_dir) ?: []) as $df) {
+            if ($df === '.' || $df === '..') continue;
+            $ext = strtolower(pathinfo($df, PATHINFO_EXTENSION));
+            if (isset($mime_map[$ext]) && is_file($promo_dir . '/' . $df)) {
+              $promo_video_file = $df;
+              $promo_video_mime = $mime_map[$ext];
+              break;
+            }
+          }
+        }
+      }
+      if ($promo_video_file !== ''):
+      ?>
+        <!-- Single Auto-Play Video Panel (from video/ folder) -->
+        <div class="royal-promo-video-panel" id="promoVideoPanel">
+          <div class="royal-promo-video-frame">
+            <div class="royal-promo-video-screen">
+              <video id="promoVideo" class="royal-promo-video-player" autoplay loop playsinline controls preload="auto" controlslist="nodownload">
+                <source src="video/<?= rawurlencode($promo_video_file) ?>" type="<?= $promo_video_mime ?>">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </div>
+      <?php endif; ?>
     </main>
 
     <!-- Unified Royal Footer & Modals -->
@@ -1002,12 +1037,12 @@ if ($conn) {
     }
 
     function updateVideoStatus(srcId, srcType) {
-      let source_id = (srcId !== undefined && !isNaN(srcId) && srcId > 0)
-        ? srcId
-        : parseInt($('#video_duration').data('id'), 10);
-      let source_type = (srcType !== undefined && !isNaN(srcType) && srcType > 0)
-        ? srcType
-        : parseInt($('#video_duration').data('source'), 10);
+      let source_id = (srcId !== undefined && !isNaN(srcId) && srcId > 0) ?
+        srcId :
+        parseInt($('#video_duration').data('id'), 10);
+      let source_type = (srcType !== undefined && !isNaN(srcType) && srcType > 0) ?
+        srcType :
+        parseInt($('#video_duration').data('source'), 10);
 
       activeVideoKey = null;
       maxPlayedTime = 0;
@@ -1129,6 +1164,69 @@ if ($conn) {
           refreshResults(false);
         }
       });
+
+      // Auto-play promo video panel in full width with sound
+      const promoVideo = document.getElementById('promoVideo');
+      if (promoVideo) {
+        let fallbackAttached = false;
+
+        const attachAudioUnlock = function() {
+          if (fallbackAttached) return;
+          fallbackAttached = true;
+
+          const unlockAudio = function(ev) {
+            // Avoid double-toggling if the user clicked directly on the video's native controls
+            if (ev && ev.target === promoVideo && ev.type !== 'keydown') {
+              return;
+            }
+            promoVideo.muted = false;
+            promoVideo.defaultMuted = false;
+            promoVideo.volume = 1.0;
+            if (promoVideo.paused) {
+              promoVideo.play().catch(function() {});
+            }
+            document.removeEventListener('pointerdown', unlockAudio, true);
+            document.removeEventListener('click', unlockAudio, true);
+            document.removeEventListener('touchstart', unlockAudio, true);
+            document.removeEventListener('keydown', unlockAudio, true);
+          };
+          document.addEventListener('pointerdown', unlockAudio, true);
+          document.addEventListener('click', unlockAudio, true);
+          document.addEventListener('touchstart', unlockAudio, true);
+          document.addEventListener('keydown', unlockAudio, true);
+        };
+
+        const tryPlayWithSound = async function() {
+          try {
+            promoVideo.muted = false;
+            promoVideo.defaultMuted = false;
+            promoVideo.volume = 1.0;
+            await promoVideo.play();
+          } catch (e) {
+            if (e && e.name === 'NotAllowedError') {
+              // Browser autoplay policy blocked unmuted audio on refresh until gesture or Site Settings > Sound: Allow
+              promoVideo.muted = true;
+              promoVideo.play().catch(function() {});
+              attachAudioUnlock();
+            } else {
+              // Transient load interruption: retry unmuted once media is ready
+              promoVideo.addEventListener('canplay', function onCanPlayRetry() {
+                promoVideo.muted = false;
+                promoVideo.volume = 1.0;
+                promoVideo.play().catch(function() {
+                  promoVideo.muted = true;
+                  promoVideo.play().catch(function() {});
+                  attachAudioUnlock();
+                });
+              }, {
+                once: true
+              });
+            }
+          }
+        };
+
+        tryPlayWithSound();
+      }
     });
   </script>
 </body>

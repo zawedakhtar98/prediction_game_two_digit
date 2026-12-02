@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Video Cleanup & Lifecycle Helper
  * Highly resilient implementation designed for both local development and Linux shared hosting environments.
@@ -97,7 +98,7 @@ if (!function_exists('delete_video_file')) {
 if (!function_exists('cleanup_played_videos')) {
     /**
      * Sweeps and deletes video files and records that have completed
-     * full playback at least 2 minutes (120 seconds) ago.
+     * full playback at least 2 minutes (55 seconds) ago.
      *
      * @param mysqli $conn
      * @return array
@@ -130,8 +131,8 @@ if (!function_exists('cleanup_played_videos')) {
                      FROM `videos` 
                      WHERE filename IS NOT NULL AND filename != '' 
                        AND (
-                         (ended_at IS NOT NULL AND TIMESTAMPDIFF(SECOND, ended_at, NOW()) >= 120)
-                         OR (play_time IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(DATE(created_at), play_time), NOW()) >= (duration_seconds + 120))
+                         (ended_at IS NOT NULL AND TIMESTAMPDIFF(SECOND, ended_at, NOW()) >= 55)
+                         OR (play_time IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(DATE(created_at), play_time), NOW()) >= (duration_seconds + 55))
                          OR (DATE(created_at) < CURRENT_DATE())
                        )";
         } else {
@@ -139,7 +140,7 @@ if (!function_exists('cleanup_played_videos')) {
                      FROM `videos` 
                      WHERE filename IS NOT NULL AND filename != '' 
                        AND (
-                         (play_time IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(DATE(created_at), play_time), NOW()) >= (duration_seconds + 120))
+                         (play_time IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(DATE(created_at), play_time), NOW()) >= (duration_seconds + 55))
                          OR (DATE(created_at) < CURRENT_DATE())
                        )";
         }
@@ -175,8 +176,8 @@ if (!function_exists('cleanup_played_videos')) {
                      WHERE lr.video IS NOT NULL AND lr.video != '' 
                        AND (lr.is_video_deleted = 0 OR lr.is_video_deleted IS NULL)
                        AND (
-                         (lr.ended_at IS NOT NULL AND TIMESTAMPDIFF(SECOND, lr.ended_at, NOW()) >= 120)
-                         OR (lm.time_slot IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(lr.result_date, lm.time_slot), NOW()) >= (lr.video_duration + 120))
+                         (lr.ended_at IS NOT NULL AND TIMESTAMPDIFF(SECOND, lr.ended_at, NOW()) >= 55)
+                         OR (lm.time_slot IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(lr.result_date, lm.time_slot), NOW()) >= (lr.video_duration + 55))
                          OR (lr.result_date < CURRENT_DATE())
                        )";
         } else {
@@ -186,7 +187,7 @@ if (!function_exists('cleanup_played_videos')) {
                      WHERE lr.video IS NOT NULL AND lr.video != '' 
                        AND (lr.is_video_deleted = 0 OR lr.is_video_deleted IS NULL)
                        AND (
-                         (lm.time_slot IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(lr.result_date, lm.time_slot), NOW()) >= (lr.video_duration + 120))
+                         (lm.time_slot IS NOT NULL AND TIMESTAMPDIFF(SECOND, TIMESTAMP(lr.result_date, lm.time_slot), NOW()) >= (lr.video_duration + 55))
                          OR (lr.result_date < CURRENT_DATE())
                        )";
         }
@@ -299,7 +300,7 @@ if (!function_exists('delete_single_video')) {
                         return [
                             'status' => false,
                             'msg' => 'Video deletion is pending. Two minutes have not yet elapsed since full play.',
-                            'remaining_seconds' => max(0, 120 - $seconds_since_end)
+                            'remaining_seconds' => max(0, 55 - $seconds_since_end)
                         ];
                     }
 
@@ -382,7 +383,7 @@ if (!function_exists('delete_single_video')) {
                         return [
                             'status' => false,
                             'msg' => 'Video deletion is pending. Two minutes have not yet elapsed since full play.',
-                            'remaining_seconds' => max(0, 120 - $seconds_since_end)
+                            'remaining_seconds' => max(0, 55 - $seconds_since_end)
                         ];
                     }
 
